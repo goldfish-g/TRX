@@ -123,6 +123,17 @@ jobs:
       target: debug
       zip: false
 
+  package_webgl:
+    name: WebGL
+    needs:
+      - gate
+    if: needs.gate.outputs.build == 'true'
+    uses: ./.github/workflows/job_build.yml
+    with:
+      platform: webgl
+      target: debug
+      zip: false
+
   package_win_te:
     name: Build Tomb Editor bundle
     needs:
