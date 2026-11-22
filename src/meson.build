@@ -1093,9 +1093,10 @@ elif host_machine.system() == 'emscripten'
     # it hand control back to the page while it waits.
     '-sASYNCIFY',
     '-sASYNCIFY_STACK_SIZE=131072',
-    # FFmpeg and rubberband never call back into code that waits, so Asyncify
-    # leaves them as they are, which halves what it adds to the binary.
-    '-sASYNCIFY_REMOVE=["ff_*","av_*","avio_*","avcodec_*","avformat_*","avfilter_*","sws_*","swr_*","*RubberBand*"]',
+    # Code that never waits, such as FFmpeg, Lua and PCRE2, stays as it is:
+    # this halves what Asyncify adds to the binary, and keeps the frames
+    # small enough for the stack of a browser that interprets WebAssembly.
+    '-sASYNCIFY_REMOVE=@' + (meson.project_source_root() / '../tools/shared/emscripten/asyncify_remove.txt'),
     '-sALLOW_MEMORY_GROWTH',
     '-sINITIAL_MEMORY=268435456',
     '-sSTACK_SIZE=2097152',
