@@ -147,6 +147,31 @@ static bool m_CaptureActive = false;
 // Uses recorded input when no controller is attached.
 static bool m_AssumeAttached = false;
 
+// The button at the given button's place on a device that names its face
+// buttons by their Nintendo labels, as SDL does for such devices: A on the
+// right, B at the bottom. Swapping A with B and X with Y keeps Lara's moves
+// where the original controllers had them; menus keep A to confirm.
+static SDL_GameControllerButton M_FaceButton(
+    const SDL_GameControllerButton button)
+{
+#ifdef TRX_NINTENDO_FACE_BUTTONS
+    switch (button) {
+    case SDL_CONTROLLER_BUTTON_A:
+        return SDL_CONTROLLER_BUTTON_B;
+    case SDL_CONTROLLER_BUTTON_B:
+        return SDL_CONTROLLER_BUTTON_A;
+    case SDL_CONTROLLER_BUTTON_X:
+        return SDL_CONTROLLER_BUTTON_Y;
+    case SDL_CONTROLLER_BUTTON_Y:
+        return SDL_CONTROLLER_BUTTON_X;
+    default:
+        return button;
+    }
+#else
+    return button;
+#endif
+}
+
 static const char *M_GetButtonName(const SDL_GameControllerButton button)
 {
     // First switch: Handle platform-specific deviations from defaults
@@ -540,6 +565,21 @@ static void M_HandleBuiltInDefaults(void)
         .bind.axis = SDL_CONTROLLER_AXIS_TRIGGERRIGHT,
         .axis_dir = 1,
     };
+
+    for (int32_t i = 0; m_BuiltinLayout[i].role != (INPUT_ROLE)-1; i++) {
+        const INPUT_ROLE role = m_BuiltinLayout[i].role;
+        if (role != INPUT_ROLE_JUMP && role != INPUT_ROLE_ACTION
+            && role != INPUT_ROLE_DRAW_WEAPON && role != INPUT_ROLE_ROLL) {
+            continue;
+        }
+        CONTROLLER_BINDING *const bind = &m_BuiltinLayout[i].bind;
+        for (int32_t k = 0; k < bind->key_count; k++) {
+            if (bind->keys[k].type == BT_BUTTON) {
+                bind->keys[k].bind.button =
+                    M_FaceButton(bind->keys[k].bind.button);
+            }
+        }
+    }
 
     if (g_TRVersion >= 2) {
         M_GetBuiltInLayout(INPUT_ROLE_USE_FLARE)->bind =

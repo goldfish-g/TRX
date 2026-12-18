@@ -132,6 +132,7 @@ class BuildOptions(BaseOptions):
                 "--cross",
                 "/app/tools/shared/docker/game-portmaster/meson_linux_aarch64.txt",
                 "-Dgl_api=gles",
+                "-Dface_buttons=nintendo",
             ]
         return []
 
