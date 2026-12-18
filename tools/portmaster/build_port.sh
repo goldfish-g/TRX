@@ -26,7 +26,9 @@ else
 fi
 
 version="$(sed -n 's/^DOCKER_IMAGE_VERSION := "\(.*\)"$/\1/p' justfile)"
-image="rrdash/trx-portmaster:${version}"
+# The tag follows the image's own files too, so changing them builds anew.
+recipe="$(cat tools/shared/docker/game-portmaster/* | sha256sum | cut -c1-8)"
+image="rrdash/trx-portmaster:${version}-${recipe}"
 
 if ! "$engine" image inspect "$image" > /dev/null 2>&1; then
     echo "Building image $image"

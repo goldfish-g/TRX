@@ -1,16 +1,16 @@
 # Cross-compiles for 64-bit ARM Linux, from the PortMaster image.
 
 [binaries]
-c = 'aarch64-linux-gnu-gcc-14'
-cpp = 'aarch64-linux-gnu-g++-14'
+c = 'aarch64-linux-gnu-gcc'
+cpp = 'aarch64-linux-gnu-g++'
 ar = 'aarch64-linux-gnu-ar'
 strip = 'aarch64-linux-gnu-strip'
 pkg-config = 'pkg-config'
 
 [properties]
-# What was built for the image comes first, then the device libraries that
-# Ubuntu's arm64 packages stand in for.
-pkg_config_libdir = ['/ext/lib/pkgconfig', '/usr/lib/aarch64-linux-gnu/pkgconfig', '/usr/share/pkgconfig']
+# What was built for the image comes first, then OpenGL ES from the
+# compiler's sysroot (see cross-toolchain.sh).
+pkg_config_libdir = ['/ext/lib/pkgconfig', '/opt/cross/sysroot/usr/lib/aarch64-linux-gnu/pkgconfig']
 
 [built-in options]
 # FFmpeg's time stretching is C++. Its runtime goes in with it, as handheld

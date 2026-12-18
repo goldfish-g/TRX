@@ -8,24 +8,36 @@
 # know its display and controllers, so the image only carries what links
 # against them.
 
+# The cross compiler: GCC 14 on a sysroot of Debian 10's glibc 2.28, so the
+# game runs on older PortMaster systems as well as current ones. See
+# cross-toolchain.sh.
+FROM ubuntu:24.04 AS toolchain
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        wget \
+        xz-utils \
+        make \
+        gcc \
+        g++ \
+        libc6-dev \
+        libgmp-dev \
+        libmpfr-dev \
+        libmpc-dev \
+        binutils-aarch64-linux-gnu \
+        libgles-dev
+COPY tools/shared/docker/game-portmaster/cross-toolchain.sh /cross-toolchain.sh
+RUN /cross-toolchain.sh
+
+
+
 FROM ubuntu:24.04 AS base
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Europe/Warsaw
 
-# The arm64 packages come from Ubuntu's ports mirror, the amd64 ones from the
-# main archive.
-RUN sed -i '/^Components:/a Architectures: amd64' /etc/apt/sources.list.d/ubuntu.sources \
-    && printf '%s\n' \
-        'Types: deb' \
-        'URIs: http://ports.ubuntu.com/ubuntu-ports/' \
-        'Suites: noble noble-updates noble-security' \
-        'Components: main universe' \
-        'Architectures: arm64' \
-        'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg' \
-        > /etc/apt/sources.list.d/ubuntu-ports.sources \
-    && dpkg --add-architecture arm64 \
-    && apt-get update \
+RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         git \
@@ -37,18 +49,21 @@ RUN sed -i '/^Components:/a Architectures: amd64' /etc/apt/sources.list.d/ubuntu
         python3 \
         python3-pip \
         wget \
-        gcc-14-aarch64-linux-gnu \
-        g++-14-aarch64-linux-gnu \
         binutils-aarch64-linux-gnu \
         gcc \
         libc6-dev \
+        libgmp10 \
+        libmpfr6 \
+        libmpc3 \
     && python3 -m pip install --break-system-packages \
         meson \
         ninja
 
+COPY --from=toolchain /opt/cross/ /opt/cross/
+ENV PATH=/opt/cross/bin:$PATH
 ENV CROSS=aarch64-linux-gnu
-ENV CC=aarch64-linux-gnu-gcc-14
-ENV CXX=aarch64-linux-gnu-g++-14
+ENV CC=aarch64-linux-gnu-gcc
+ENV CXX=aarch64-linux-gnu-g++
 ENV AR=aarch64-linux-gnu-ar
 ENV RANLIB=aarch64-linux-gnu-ranlib
 ENV STRIP=aarch64-linux-gnu-strip
@@ -144,6 +159,7 @@ RUN cd FFmpeg \
         --pkg-config-flags=--static \
         --extra-cflags=-I/ext/include \
         --extra-ldflags=-L/ext/lib \
+        --extra-libs=-lpthread \
         $(cat /tmp/ffmpeg_flags.txt) \
     && make -j 4 \
     && make install
@@ -178,6 +194,8 @@ RUN wget https://www.lua.org/ftp/lua-5.4.8.tar.gz \
 # Provide pkg-config file for Lua
 RUN mkdir -p /ext/lib/pkgconfig
 COPY tools/shared/docker/lua.pc /ext/lib/pkgconfig/lua.pc
+# Lua loads C modules with dlopen, which glibc 2.28 keeps in libdl.
+RUN sed -i 's/^Libs: .*/& -ldl/' /ext/lib/pkgconfig/lua.pc
 
 
 
@@ -190,13 +208,12 @@ FROM base
 RUN mkdir /app
 WORKDIR /app
 
-# OpenGL ES to link against, as the device provides it. (Ubuntu's arm64 SDL
-# package pulls in an arm64 Python that cannot install here, so SDL comes from
-# its own stage.)
+# uthash is headers only; they go in the sysroot, where the cross compiler
+# looks. (OpenGL ES to link against is in the sysroot already.)
 RUN apt-get install -y --no-install-recommends \
-        libgles-dev:arm64 \
         uthash-dev \
         ccache \
+    && cp /usr/include/ut*.h /opt/cross/sysroot/usr/include/ \
     && python3 -m pip install --break-system-packages \
         pyjson5
 
