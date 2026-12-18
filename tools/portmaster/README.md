@@ -41,10 +41,23 @@ ports/trx/games/
 │   │                  undersea.tr2, willsden.tr2, zoo.tr2, title.tr2
 │   └── main.sfx
 └── tr4/
-    ├── levels/        *.tr4 (from the original data/ folder)
+    ├── levels/        *.tr4, *.pak (the original data/ folder)
     ├── audio/         *.wav
-    └── fmv/           fmv00.avi … (as TRX names them)
+    ├── fmv/           *.bik
+    └── images/        logo.png, logo-en-us.png, logo-de.png, logo-fr.png
 ```
+
+The TR4 title logos are not files the game ships as images. Make them
+from the `*logo.pak` files on a computer with Python and Pillow:
+
+```sh
+tools/tr4/convert_logos path/to/tr4/data -o images/
+```
+
+Keep the videos close to the screen's size. The handheld's CPU decodes
+them in software, and a video it cannot decode in time plays as sound
+over a black screen: the upscaled 1920x720 TR1 videos some packs ship
+are too much, while the original game's videos play fine.
 
 You only need to populate the games you actually own — TRX will detect
 which mods are available at startup and offer them in the in-app menu.
