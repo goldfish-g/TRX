@@ -1,0 +1,16 @@
+# Minimal gptokeyb fallback for TRX.
+#
+# TRX speaks SDL2 game controllers natively, so this mapping is a safety
+# net only — it stays out of the way during gameplay (no key emulation
+# bound to gameplay buttons) and only emulates a hotkey to terminate the
+# game on systems where the SDL controller subsystem misbehaves.
+#
+# Hotkey: hold L3 + R3 (left stick + right stick clicks) to send ESC,
+# which TRX maps to "exit to title / quit".
+
+back = esc
+guide = esc
+
+[hotkey]
+left_analog_button = esc
+right_analog_button = esc
