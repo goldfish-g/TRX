@@ -19,6 +19,7 @@
 #include <trx/game/level/cache.h>
 #include <trx/game/level/format/format.h>
 #include <trx/game/lua.h>
+#include <trx/game/lua/guard.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/property.h>
 #include <trx/game/rooms.h>
@@ -349,6 +350,11 @@ void Stats_CalculateMaxStats(void)
             Creature_Reset();
             Rules_Reset();
 
+            // The engine has control between levels, however long loading
+            // the last one took: on a slow device the whole scan outlasts
+            // the script budget, and the clock started by the first level's
+            // script must not fail a later one.
+            LUA_Guard_Heartbeat();
             LUA_RunLevelScript(level);
 
             Inject_InitLevel(level, INJECTION_MODE_STATS);
