@@ -54,9 +54,30 @@ class PackageOptions(BaseOptions):
         return [Path("/app/data/trx/ship/")]
 
     @property
+    def ship_prefix(self) -> str:
+        # PortMaster unpacks a launcher next to a directory of the port's own.
+        if self.platform == "portmaster":
+            return "trx/"
+        return ""
+
+    @property
     def release_zip_files(self) -> list[tuple[Path, str]]:
         if self.platform == "linux":
             return [(self.build_root / "TRX", "TRX")]
+        elif self.platform == "portmaster":
+            port_dir = TOOLS_DIR / "portmaster"
+            return [
+                (port_dir / "TRX.sh", "TRX.sh"),
+                (self.build_root / "TRX", "trx/TRX"),
+                (port_dir / "README.md", "trx/README.md"),
+                (port_dir / "port.json", "trx/port.json"),
+                (port_dir / "gameinfo.xml", "trx/gameinfo.xml"),
+                (port_dir / "screenshot.png", "trx/screenshot.png"),
+                (port_dir / "cover.png", "trx/cover.png"),
+                (port_dir / "trx.gptk", "trx/trx.gptk"),
+                (port_dir / "licenses/README.md", "trx/licenses/README.md"),
+                (REPO_DIR / "COPYING.md", "trx/licenses/TRX-COPYING.md"),
+            ]
 
         elif self.platform == "win":
             return [(self.build_root / "TRX.exe", "TRX.exe")]
@@ -104,6 +125,20 @@ class BuildOptions(BaseOptions):
                 "--cross",
                 "/app/tools/shared/docker/game-webgl/meson_emscripten.txt",
             ]
+        if self.platform == "portmaster":
+            return [
+                "--cross",
+                "/app/tools/shared/docker/game-portmaster/meson_linux_aarch64.txt",
+                "-Dgl_api=gles",
+            ]
+        return []
+
+    @property
+    def strippable_exes(self) -> list[Path]:
+        # UPX leaves the handhelds a slower start for little room saved, so
+        # their release only loses its symbols.
+        if self.platform == "portmaster":
+            return [self.build_root / "TRX"]
         return []
 
     @property
@@ -177,6 +212,10 @@ class BuildCommand(BaseCommand):
         if options.target == "release":
             for exe_path in options.compressable_exes:
                 compress_exe(options, exe_path)
+            for exe_path in options.strippable_exes:
+                check_call(
+                    [os.environ.get("STRIP", options.strip_tool), str(exe_path)]
+                )
 
 
 class PackageCommand(BaseCommand):
@@ -218,7 +257,13 @@ def run_package(
                 except FileNotFoundError:
                     continue  # broken link, ignore
                 if real.is_file():
-                    source_files.append((real, str(item.relative_to(ship_dir))))
+                    source_files.append(
+                        (
+                            real,
+                            options.ship_prefix
+                            + str(item.relative_to(ship_dir)),
+                        )
+                    )
                 elif real.is_dir():
                     stack.append(item)
 
@@ -229,7 +274,9 @@ def run_package(
         for ship_dir in options.ship_dirs:
             tombstones_path = Path(tmp_dir) / TOMBSTONES_PATH
             write_tombstones(REPO_DIR, ship_dir, tombstones_path)
-            source_files.append((tombstones_path, TOMBSTONES_PATH))
+            source_files.append(
+                (tombstones_path, options.ship_prefix + TOMBSTONES_PATH)
+            )
 
         if no_zip:
             for src_path, dst_name in source_files:

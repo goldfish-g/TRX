@@ -21,5 +21,6 @@ def generate_package_name(engine_version: str, platform: str) -> str:
         "win": "Windows",
         "win-installer": "Windows_Installer",
         "webgl": "WebGL",
+        "portmaster": "PortMaster",
     }.get(platform, platform.title())
     return "-".join(["TRX", engine_version, platform])

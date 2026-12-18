@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<gameList>
+  <game>
+    <path>./TRX.sh</path>
+    <name>TRX (Tomb Raider 1-4)</name>
+    <desc>Open-source reimplementation of Tomb Raider 1, 2, 3 and 4, with restored cut features, photo mode, customisable draw distance, developer console, expanded options, and a unified PS1/PC UI. One binary handles all four games and their expansions; switch between installed games from the in-app menu.</desc>
+    <releasedate>19961025T000000</releasedate>
+    <developer>Core Design / TRX team</developer>
+    <publisher>Eidos / TRX team</publisher>
+    <genre>Adventure / Action</genre>
+    <players>1</players>
+    <image>./trx/cover.png</image>
+  </game>
+</gameList>
