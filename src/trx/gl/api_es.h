@@ -1,15 +1,16 @@
 #pragma once
 
-// OpenGL ES 3.0, which the browser offers as WebGL 2. It lacks parts of the
-// desktop core profile that the renderer calls, so the definitions below
-// stand in for them: with the ES way of doing the same where there is one, or
-// with nothing where the renderer only calls them behind a TRX_GL_HAS_* flag
-// that rules them out here.
+// OpenGL ES 3.0, which the browser offers as WebGL 2 and handhelds offer
+// natively. It lacks parts of the desktop core profile that the renderer
+// calls, so the definitions below stand in for them: with the ES way of doing
+// the same where there is one, or with nothing where the renderer only calls
+// them behind a TRX_GL_HAS_* flag that rules them out here.
 
 #include <GLES3/gl3.h>
 #include <string.h>
 
 // The context the renderer asks SDL for, and how its shaders start.
+#define TRX_GL_NAME "OpenGL ES 3.0"
 #define TRX_GL_CONTEXT_MAJOR_VERSION 3
 #define TRX_GL_CONTEXT_MINOR_VERSION 0
 #define TRX_GL_CONTEXT_PROFILE SDL_GL_CONTEXT_PROFILE_ES
@@ -21,14 +22,20 @@
     "precision highp sampler2DArray;\n"                                        \
     "precision highp sampler3D;\n"
 
-// WebGL has neither buffer textures nor base vertex draws to batch with.
+// OpenGL ES 3.0 has neither buffer textures nor base vertex draws to batch
+// with.
 #define TRX_GL_HAS_BATCHING 0
 #define TRX_GL_HAS_GEOMETRY_SHADERS 0
 #define TRX_GL_HAS_MULTISAMPLING 0
 #define TRX_GL_HAS_TIMER_QUERIES 0
 #define TRX_GL_HAS_DEBUG_OUTPUT 0
-// The browser shows each frame in step with the display.
-#define TRX_GL_HAS_SWAP_INTERVAL 0
+// The browser shows each frame in step with the display. A handheld lets the
+// game pick, as the desktop does.
+#ifdef __EMSCRIPTEN__
+    #define TRX_GL_HAS_SWAP_INTERVAL 0
+#else
+    #define TRX_GL_HAS_SWAP_INTERVAL 1
+#endif
 // WebGL answers glGetError only once the GPU has caught up with every call
 // before it, which asking after every call cannot afford.
 #define TRX_GL_HAS_CHEAP_ERROR_CHECKS 0
@@ -48,11 +55,11 @@
 #define GL_MULTISAMPLE 0x809D
 #define GL_TEXTURE_2D_MULTISAMPLE 0x9100
 
-// WebAssembly is little-endian, so the packed type lays out its bytes as the
-// format names them, the same as unsigned bytes do.
+// WebAssembly and the ARM handhelds are little-endian, so the packed type lays
+// out its bytes as the format names them, the same as unsigned bytes do.
 #define GL_UNSIGNED_INT_8_8_8_8_REV GL_UNSIGNED_BYTE
 
-// Emscripten links the GL functions directly, so there is nothing to load.
+// OpenGL ES links its functions directly, so there is nothing to load.
 #define GLEW_OK 0
 #define GLEW_ARB_texture_filter_anisotropic false
 #define GLEW_EXT_texture_filter_anisotropic TRX_GL_ES_HasAnisotropy()

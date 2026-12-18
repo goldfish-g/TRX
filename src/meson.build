@@ -232,6 +232,17 @@ build_opts = (
   common_build_opts + c_compiler.get_supported_arguments(compiler_specific_warning_opts)
 )
 
+# The renderer draws with desktop OpenGL 3.3, or with OpenGL ES 3.0 where that
+# is all there is: in the browser, and on the handhelds PortMaster runs on.
+gl_api = get_option('gl_api')
+if gl_api == 'auto'
+  gl_api = host_machine.system() == 'emscripten' ? 'gles' : 'gl'
+endif
+use_gles = gl_api == 'gles'
+if use_gles
+  build_opts += ['-DTRX_GL_ES']
+endif
+
 add_project_arguments(build_opts, language: 'c')
 
 null_dep = dependency('', required: false)
@@ -252,6 +263,12 @@ dep_mathlibrary = c_compiler.find_library('m', static: staticdeps, required: fal
 if host_machine.system() == 'emscripten'
   dep_sdl2 = null_dep
   dep_glew = null_dep
+elif use_gles
+  # OpenGL ES links its functions directly, with no loader to go through. SDL
+  # comes from the device, whose build knows the display and the controllers
+  # it has, so it is never linked in.
+  dep_sdl2 = dependency('SDL2', static: false)
+  dep_glew = null_dep
 else
   dep_sdl2 = dependency('SDL2', static: staticdeps)
   dep_glew = dependency('glew', static: staticdeps)
@@ -264,6 +281,8 @@ endif
 
 if host_machine.system() == 'emscripten'
   dep_opengl = null_dep
+elif use_gles
+  dep_opengl = dependency('glesv2')
 elif host_machine.system() == 'windows'
   dep_opengl = c_compiler.find_library('opengl32')
 else

@@ -5,8 +5,8 @@
 #include <libavutil/pixfmt.h>
 #include <stdint.h>
 
-#ifdef __EMSCRIPTEN__
-    #include <trx/av/video_emscripten.h>
+#ifdef TRX_GL_ES
+    #include <trx/av/video_es.h>
 #else
     #include <trx/av/video_generic.h>
 #endif

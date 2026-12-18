@@ -1,3 +1,4 @@
 option('staticdeps', type: 'boolean', value: true, description: 'Try to build against static dependencies. default: true')
 option('trx_version', type: 'string', value: '', description: 'Override the TRX version string used by Meson and generated build files.')
 option('lua_dep', type: 'string', value: 'lua', description: 'Override the dependency() name used for Lua.')
+option('gl_api', type: 'combo', choices: ['auto', 'gl', 'gles'], value: 'auto', description: 'The OpenGL the renderer draws with: desktop OpenGL 3.3 (gl), or OpenGL ES 3.0 (gles), as handhelds offer it. auto picks OpenGL ES for the browser and desktop OpenGL elsewhere.')
