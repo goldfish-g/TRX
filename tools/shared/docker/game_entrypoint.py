@@ -12,6 +12,9 @@ from shared.paths import REPO_DIR, TOOLS_DIR
 from shared.tombstones import TOMBSTONES_PATH, write_tombstones
 from shared.versioning import generate_package_name, generate_version
 
+# Lists the files a PortMaster package ships, one path per line.
+SHIP_LIST_PATH = "ship-files.txt"
+
 
 @dataclass
 class BaseOptions:
@@ -277,6 +280,25 @@ def run_package(
             write_tombstones(REPO_DIR, ship_dir, tombstones_path)
             source_files.append(
                 (tombstones_path, options.ship_prefix + TOMBSTONES_PATH)
+            )
+
+        # The files the port ships, as opposed to the game data the player
+        # adds next to them, for tools that mirror the engine's own files.
+        if options.platform == "portmaster":
+            ship_list_path = Path(tmp_dir) / SHIP_LIST_PATH
+            ship_list_path.write_text(
+                "".join(
+                    name.removeprefix(options.ship_prefix) + "\n"
+                    for name in sorted(
+                        entry[1]
+                        for entry in source_files
+                        if isinstance(entry, tuple)
+                        and entry[1].startswith(options.ship_prefix)
+                    )
+                )
+            )
+            source_files.append(
+                (ship_list_path, options.ship_prefix + SHIP_LIST_PATH)
             )
 
         if no_zip:
