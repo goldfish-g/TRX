@@ -43,6 +43,12 @@ if [ "$target" = release ]; then
     rm -rf build/trx/portmaster
 fi
 
+# Releases ship the pictures and levels the repository keeps out of git, as
+# the other platforms' releases do.
+if [ ! -d data/trx/ship/games/tr1/images ]; then
+    PYTHONPATH=tools python3 tools/download_assets all
+fi
+
 run build --target "$target"
 mkdir -p tools/portmaster/out
 run package -o tools/portmaster/out/trx.zip
