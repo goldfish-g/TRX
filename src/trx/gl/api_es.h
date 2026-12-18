@@ -37,8 +37,13 @@
     #define TRX_GL_HAS_SWAP_INTERVAL 1
 #endif
 // WebGL answers glGetError only once the GPU has caught up with every call
-// before it, which asking after every call cannot afford.
-#define TRX_GL_HAS_CHEAP_ERROR_CHECKS 0
+// before it, which asking after every call cannot afford. A native driver
+// answers it from its own state, as the desktop's does.
+#ifdef __EMSCRIPTEN__
+    #define TRX_GL_HAS_CHEAP_ERROR_CHECKS 0
+#else
+    #define TRX_GL_HAS_CHEAP_ERROR_CHECKS 1
+#endif
 // WebGL writes into a buffer only once no draw reads it any more, and on the
 // tiled GPUs of phones the wait also splits the frame being drawn in two.
 #define TRX_GL_HAS_UNSYNCHRONIZED_WRITES 0
