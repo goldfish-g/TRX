@@ -77,8 +77,8 @@ static RESULT M_FailUnsupportedGraphics(const RESULT cause)
 #endif
 
     char *message = String_Format(
-        "TRX needs OpenGL 3.3 to draw the game, and the graphics driver on "
-        "this computer does not offer it.\n"
+        "TRX needs " TRX_GL_NAME " to draw the game, and the graphics driver "
+        "on this device does not offer it.\n"
         "\n"
         "Graphics driver: %s\n"
         "\n"

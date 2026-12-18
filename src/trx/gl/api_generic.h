@@ -6,6 +6,7 @@
 #include <string.h>
 
 // The context the renderer asks SDL for, and how its shaders start.
+#define TRX_GL_NAME "OpenGL 3.3"
 #define TRX_GL_CONTEXT_MAJOR_VERSION 3
 #define TRX_GL_CONTEXT_MINOR_VERSION 3
 #define TRX_GL_CONTEXT_PROFILE SDL_GL_CONTEXT_PROFILE_CORE
