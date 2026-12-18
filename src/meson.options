@@ -1,5 +1,5 @@
 option('staticdeps', type: 'boolean', value: true, description: 'Try to build against static dependencies. default: true')
 option('trx_version', type: 'string', value: '', description: 'Override the TRX version string used by Meson and generated build files.')
 option('lua_dep', type: 'string', value: 'lua', description: 'Override the dependency() name used for Lua.')
-option('face_buttons', type: 'combo', choices: ['xbox', 'nintendo'], value: 'xbox', description: 'Which way round the controller face buttons are labelled. nintendo swaps A with B and X with Y in the default layout, and names each button by the label it carries, as on handhelds that print A on the right.')
+option('face_buttons', type: 'combo', choices: ['xbox', 'nintendo'], value: 'xbox', description: 'How the controller names its face buttons. nintendo is for devices that name them by Nintendo labels, A on the right: Lara\'s moves swap A with B and X with Y to stay where the original controllers had them, and menus confirm with A.')
 option('gl_api', type: 'combo', choices: ['auto', 'gl', 'gles'], value: 'auto', description: 'The OpenGL the renderer draws with: desktop OpenGL 3.3 (gl), or OpenGL ES 3.0 (gles), as handhelds offer it. auto picks OpenGL ES for the browser and desktop OpenGL elsewhere.')

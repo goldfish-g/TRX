@@ -147,9 +147,10 @@ static bool m_CaptureActive = false;
 // Uses recorded input when no controller is attached.
 static bool m_AssumeAttached = false;
 
-// The button in the given button's place on a device whose face buttons are
-// labelled the Nintendo way round. SDL names buttons by position, south being
-// A, while such a device prints A on the east button.
+// The button at the given button's place on a device that names its face
+// buttons by their Nintendo labels, as SDL does for such devices: A on the
+// right, B at the bottom. Swapping A with B and X with Y keeps Lara's moves
+// where the original controllers had them; menus keep A to confirm.
 static SDL_GameControllerButton M_FaceButton(
     const SDL_GameControllerButton button)
 {
@@ -171,29 +172,10 @@ static SDL_GameControllerButton M_FaceButton(
 #endif
 }
 
-// The controller type whose button labels to show. A build for Nintendo-style
-// devices names the face buttons by their printed labels unless the device
-// says it is a PlayStation controller.
-static SDL_GameControllerType M_GetLabelType(void)
-{
-#ifdef TRX_NINTENDO_FACE_BUTTONS
-    switch (m_ControllerType) {
-    case SDL_CONTROLLER_TYPE_PS3:
-    case SDL_CONTROLLER_TYPE_PS4:
-    case SDL_CONTROLLER_TYPE_PS5:
-        return m_ControllerType;
-    default:
-        return SDL_CONTROLLER_TYPE_NINTENDO_SWITCH_PRO;
-    }
-#else
-    return m_ControllerType;
-#endif
-}
-
 static const char *M_GetButtonName(const SDL_GameControllerButton button)
 {
     // First switch: Handle platform-specific deviations from defaults
-    switch (M_GetLabelType()) {
+    switch (m_ControllerType) {
     case SDL_CONTROLLER_TYPE_PS3:
     case SDL_CONTROLLER_TYPE_PS4:
     case SDL_CONTROLLER_TYPE_PS5:
@@ -585,6 +567,11 @@ static void M_HandleBuiltInDefaults(void)
     };
 
     for (int32_t i = 0; m_BuiltinLayout[i].role != (INPUT_ROLE)-1; i++) {
+        const INPUT_ROLE role = m_BuiltinLayout[i].role;
+        if (role != INPUT_ROLE_JUMP && role != INPUT_ROLE_ACTION
+            && role != INPUT_ROLE_DRAW_WEAPON && role != INPUT_ROLE_ROLL) {
+            continue;
+        }
         CONTROLLER_BINDING *const bind = &m_BuiltinLayout[i].bind;
         for (int32_t k = 0; k < bind->key_count; k++) {
             if (bind->keys[k].type == BT_BUTTON) {
@@ -651,7 +638,7 @@ static bool M_CustomUpdate(INPUT_STATE *const result, const INPUT_LAYOUT layout)
     if (!M_HasDevice()) {
         return false;
     }
-    result->menu_back |= M_JoyBtn(M_FaceButton(SDL_CONTROLLER_BUTTON_Y));
+    result->menu_back |= M_JoyBtn(SDL_CONTROLLER_BUTTON_Y);
     return true;
 }
 
