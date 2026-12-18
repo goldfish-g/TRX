@@ -147,10 +147,53 @@ static bool m_CaptureActive = false;
 // Uses recorded input when no controller is attached.
 static bool m_AssumeAttached = false;
 
+// The button in the given button's place on a device whose face buttons are
+// labelled the Nintendo way round. SDL names buttons by position, south being
+// A, while such a device prints A on the east button.
+static SDL_GameControllerButton M_FaceButton(
+    const SDL_GameControllerButton button)
+{
+#ifdef TRX_NINTENDO_FACE_BUTTONS
+    switch (button) {
+    case SDL_CONTROLLER_BUTTON_A:
+        return SDL_CONTROLLER_BUTTON_B;
+    case SDL_CONTROLLER_BUTTON_B:
+        return SDL_CONTROLLER_BUTTON_A;
+    case SDL_CONTROLLER_BUTTON_X:
+        return SDL_CONTROLLER_BUTTON_Y;
+    case SDL_CONTROLLER_BUTTON_Y:
+        return SDL_CONTROLLER_BUTTON_X;
+    default:
+        return button;
+    }
+#else
+    return button;
+#endif
+}
+
+// The controller type whose button labels to show. A build for Nintendo-style
+// devices names the face buttons by their printed labels unless the device
+// says it is a PlayStation controller.
+static SDL_GameControllerType M_GetLabelType(void)
+{
+#ifdef TRX_NINTENDO_FACE_BUTTONS
+    switch (m_ControllerType) {
+    case SDL_CONTROLLER_TYPE_PS3:
+    case SDL_CONTROLLER_TYPE_PS4:
+    case SDL_CONTROLLER_TYPE_PS5:
+        return m_ControllerType;
+    default:
+        return SDL_CONTROLLER_TYPE_NINTENDO_SWITCH_PRO;
+    }
+#else
+    return m_ControllerType;
+#endif
+}
+
 static const char *M_GetButtonName(const SDL_GameControllerButton button)
 {
     // First switch: Handle platform-specific deviations from defaults
-    switch (m_ControllerType) {
+    switch (M_GetLabelType()) {
     case SDL_CONTROLLER_TYPE_PS3:
     case SDL_CONTROLLER_TYPE_PS4:
     case SDL_CONTROLLER_TYPE_PS5:
@@ -541,6 +584,16 @@ static void M_HandleBuiltInDefaults(void)
         .axis_dir = 1,
     };
 
+    for (int32_t i = 0; m_BuiltinLayout[i].role != (INPUT_ROLE)-1; i++) {
+        CONTROLLER_BINDING *const bind = &m_BuiltinLayout[i].bind;
+        for (int32_t k = 0; k < bind->key_count; k++) {
+            if (bind->keys[k].type == BT_BUTTON) {
+                bind->keys[k].bind.button =
+                    M_FaceButton(bind->keys[k].bind.button);
+            }
+        }
+    }
+
     if (g_TRVersion >= 2) {
         M_GetBuiltInLayout(INPUT_ROLE_USE_FLARE)->bind =
             (CONTROLLER_BINDING) { .key_count = 2, .keys = { r1, select } };
@@ -598,7 +651,7 @@ static bool M_CustomUpdate(INPUT_STATE *const result, const INPUT_LAYOUT layout)
     if (!M_HasDevice()) {
         return false;
     }
-    result->menu_back |= M_JoyBtn(SDL_CONTROLLER_BUTTON_Y);
+    result->menu_back |= M_JoyBtn(M_FaceButton(SDL_CONTROLLER_BUTTON_Y));
     return true;
 }
 

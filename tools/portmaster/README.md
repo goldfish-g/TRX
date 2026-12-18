@@ -72,7 +72,9 @@ upstream guides at:
 ## Controls
 
 TRX speaks SDL2 game controllers natively, so any controller PortMaster
-sees should Just Work. Default mappings are configurable in-game from
+sees should Just Work. The default layout follows the Nintendo labels
+handhelds print, with A on the right: A is Action, B is Roll, Y is Jump
+and X draws weapons. Mappings are configurable in-game from
 *Options → Controls*. The on-disk `trx.gptk` is only a safety net for
 menu navigation if the SDL controller subsystem misbehaves on your CFW.
 

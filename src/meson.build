@@ -234,6 +234,10 @@ build_opts = (
 
 # The renderer draws with desktop OpenGL 3.3, or with OpenGL ES 3.0 where that
 # is all there is: in the browser, and on the handhelds PortMaster runs on.
+if get_option('face_buttons') == 'nintendo'
+  build_opts += ['-DTRX_NINTENDO_FACE_BUTTONS']
+endif
+
 gl_api = get_option('gl_api')
 if gl_api == 'auto'
   gl_api = host_machine.system() == 'emscripten' ? 'gles' : 'gl'
