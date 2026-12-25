@@ -35,6 +35,7 @@ mkdir -p "$TRX_SAVES_DIR" "$TRX_CACHE_DIR" "$TRX_SCREENSHOTS_DIR"
 
 # Sanity-check: the user must have placed at least one TR install in the
 # games dir. Bail out with a friendly message if not.
+shopt -s nocaseglob
 if ! compgen -G "$TRX_GAMES_DIR/tr*/levels/*.phd" > /dev/null \
    && ! compgen -G "$TRX_GAMES_DIR/tr*/levels/*.tr2" > /dev/null \
    && ! compgen -G "$TRX_GAMES_DIR/tr*/levels/*.tr4" > /dev/null; then
@@ -57,6 +58,7 @@ fi
 # "sprint" controller binding AND a keyboard scancode that TRX's
 # keyboard backend interprets as "roll". Letting SDL2 own the gamepad
 # end-to-end avoids the double-input.
+[ -x ./TRX ] || $ESUDO chmod +x ./TRX
 pm_platform_helper "$GAMEDIR/TRX"
 ./TRX > "$GAMEDIR/TRX.log" 2>&1
 pm_finish
