@@ -9,13 +9,13 @@
     "attr": {
         "title": "TRX (Tomb Raider 1-4)",
         "desc": "Open-source reimplementation of Tomb Raider 1, 2, 3 and 4, with restored cut features, photo mode, customisable draw distance, developer console, expanded options, and a unified PS1/PC UI. One binary handles all four games and their expansions; switch between installed games from the in-app menu.",
-        "inst": "After install, place your original Tomb Raider game data into:\n  ports/trx/games/tr1/levels/*.phd\n  ports/trx/games/tr2/levels/*.tr2  (and main.sfx, fmv/, music/)\n  ports/trx/games/tr3/levels/*.tr2  (and main.sfx, audio/, cuts/, fmv/)\n  ports/trx/games/tr4/levels/*.tr4  (and audio/, fmv/)\nSee README.md for the full per-game layout.",
+        "inst": "After install, place your original Tomb Raider game data into:\n  ports/trx/games/tr1/levels/*.phd\n  ports/trx/games/tr2/levels/*.tr2  (and main.sfx, fmv/, music/)\n  ports/trx/games/tr3/levels/*.tr2  (and main.sfx, audio/, cuts/, fmv/)\n  ports/trx/games/tr4/levels/*.tr4  (and audio/, fmv/)\nSee README.md for the full layout of each game.",
         "genres": [
             "adventure",
             "action"
         ],
         "porter": [
-            "TRX team"
+            "goldfish-g"
         ],
         "thanks": [
             "LostArtefacts and all TRX upstream contributors"

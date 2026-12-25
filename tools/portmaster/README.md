@@ -1,109 +1,91 @@
-# TRX (Tomb Raider 1-4)
+# TRX for PortMaster handhelds
 
-TRX is an open-source reimplementation of *Tomb Raider 1*, *Tomb Raider 2*,
-*Tomb Raider 3* and *Tomb Raider 4* (plus the *Unfinished Business*,
-*Golden Mask*, and *The Lost Artefact* expansions). One binary handles all
-four games and their expansions; switch between installed games from the
-in-app menu.
+*Tomb Raider I* to *IV* and their expansions on 64-bit ARM handhelds, with
+[TRX](https://github.com/LostArtefacts/TRX), the open-source engine by the
+TRX team. One port plays all the games; the menu switches between them.
 
-This is a **port**, not the games themselves. You must supply your own
-copies of the original Tomb Raider data files (Steam, GOG, or original
-disc installs all work).
+This is a build of its own by
+[goldfish-g](https://github.com/goldfish-g/TRX), not one of the TRX team's
+releases. The games are not in it: you bring your own copies, from Steam, GOG
+or the original discs.
 
-## Installing your game data
+<!-- instructions -->
+## What you need
 
-After the port is installed, drop your original game files into:
+- A handheld with [PortMaster](https://portmaster.games), a 64-bit ARM
+  processor and OpenGL ES 3.0. Its system must have glibc 2.28 or newer, as
+  current versions of muOS, ArkOS, ROCKNIX and Knulli do.
+- About 400 MB on the card, and room for your games.
+- Your own copies of the games.
 
-```
-ports/trx/games/
-├── tr1/
-│   ├── levels/        *.phd
-│   ├── fmv/           *.rpl, *.avi
-│   └── music/         *.flac (or original CD-rip)
-├── tr1-ub/
-│   └── levels/        cat.phd, egypt.phd, end.phd, end2.phd
-├── tr2/
-│   ├── levels/        *.tr2
-│   ├── main.sfx
-│   ├── fmv/           *.rpl
-│   └── music/         *.mp3
-├── tr2-gm/
-│   ├── levels/        level1..5.tr2, title.tr2
-│   └── main.sfx
-├── tr3/
-│   ├── levels/        *.tr2
-│   ├── main.sfx
-│   ├── audio/cdaudio.wad
-│   ├── cuts/          *.tr2
-│   └── fmv/           *.rpl
-├── tr3-la/
-│   ├── levels/        chunnel.tr2, scotland.tr2, slinc.tr2,
-│   │                  undersea.tr2, willsden.tr2, zoo.tr2, title.tr2
-│   └── main.sfx
-└── tr4/
-    ├── levels/        *.tr4, *.pak (the original data/ folder)
-    ├── audio/         *.wav
-    ├── fmv/           *.bik
-    └── images/        logo.png, logo-en-us.png, logo-de.png, logo-fr.png
-```
+## Install
 
-The TR4 title logos are not files the game ships as images. Make them
-from the `*logo.pak` files on a computer with Python and Pillow:
+1. Download `trx-portmaster-….zip` from the release. Leave it zipped.
+2. Copy it into the `ports/autoinstall` folder on the handheld's card.
+   PortMaster makes that folder when it starts; an older PortMaster looks in
+   the `autoinstall` folder inside its own folder instead, on muOS
+   `MUOS/PortMaster/autoinstall`.
+3. Open PortMaster on the handheld. It installs the port and tells you so.
+   Quit PortMaster.
+4. Copy your games into `ports/trx/games`, laid out as below. Only the games
+   you own; TRX offers the ones it finds.
+5. Start **TRX** from the Ports list.
 
-```sh
-tools/tr4/convert_logos path/to/tr4/data -o images/
-```
+| Game | Folder in `ports/trx/games` | What goes in it |
+| --- | --- | --- |
+| Tomb Raider | `tr1` | `levels/` with the `.phd` files, `fmv/`, `music/` |
+| Unfinished Business | `tr1-ub` | `levels/` with `cat.phd`, `egypt.phd`, `end.phd`, `end2.phd`; needs Tomb Raider too |
+| Tomb Raider II | `tr2` | `levels/` with the `.tr2` files, `main.sfx`, `fmv/`, `music/` |
+| The Golden Mask | `tr2-gm` | `levels/` with `level1.tr2` to `level5.tr2` and `title.tr2`, `main.sfx` |
+| Tomb Raider III | `tr3` | `levels/` and `cuts/` with the `.tr2` files, `main.sfx`, `audio/cdaudio.wad`, `fmv/` |
+| The Lost Artifact | `tr3-la` | `levels/` with its `.tr2` files, `main.sfx` |
+| The Last Revelation | `tr4` | `levels/` with the original `data` folder's files, `audio/`, `fmv/` |
 
-Keep the videos close to the screen's size. The handheld's CPU decodes
-them in software, and a video it cannot decode in time plays as sound
-over a black screen: the upscaled 1920x720 TR1 videos some packs ship
-are too much, while the original game's videos play fine.
+TRX's own guide says
+[which file of each edition goes where](https://github.com/LostArtefacts/TRX/blob/trx-1.13/docs/trx/INSTALLING.md#manually-copying-original-game-files).
 
-You only need to populate the games you actually own — TRX will detect
-which mods are available at startup and offer them in the in-app menu.
+## Update
 
-For the full per-game file mapping (Steam install ↔ TRX layout), see the
-upstream guides at:
+Install the newer package the same way. Your games, saves and settings stay.
 
-- <https://github.com/LostArtefacts/TRX/blob/develop/docs/tr1/INSTALLING.md>
-- <https://github.com/LostArtefacts/TRX/blob/develop/docs/tr2/INSTALLING.md>
-- <https://github.com/LostArtefacts/TRX/blob/develop/docs/tr3/INSTALLING.md>
+## Remove
 
-## Controls
+In PortMaster, open **Manage Ports**, pick TRX and choose **Uninstall**. This
+deletes `ports/trx` with your games and saves in it, so copy
+`ports/trx/saves` elsewhere first if you want to keep them.
+<!-- /instructions -->
 
-TRX speaks SDL2 game controllers natively, so any controller PortMaster
-sees should Just Work. Menus confirm with A and go back with B. In the
-game, Lara's moves sit where the original controllers had them: on a
-handheld labelled the Nintendo way, B (bottom) is Action, A (right) is
-Roll, Y (left) is Jump and X (top) draws weapons. Mappings are configurable in-game from
-*Options → Controls*. The on-disk `trx.gptk` is only a safety net for
-menu navigation if the SDL controller subsystem misbehaves on your CFW.
+## Good to know
 
-## Saves, config, screenshots, logs
+- **Controls.** Menus confirm with A and go back with B. In the game, Lara's
+  moves sit where the original controllers had them: on a handheld labelled
+  the Nintendo way, B is Action, A is Roll, Y is Jump and X draws weapons.
+  Everything can be changed in Options → Controls.
+- **Videos.** The processor decodes them, so keep them near the screen's
+  size. The original videos play fine; upscaled ones, such as 1920x720
+  packs, can play as sound over a black screen.
+- **The Last Revelation's logo.** The game ships it packed. On a computer
+  with Python and Pillow,
+  `tools/tr4/convert_logos path/to/tr4/data -o images/` in the TRX source
+  makes the pictures for `games/tr4/images/`.
+- **Where things are**, in `ports/trx`: `saves/`, `cfg/`, `screenshots/`, and
+  `TRX.log`, the log of the last run.
+- [Tombs Nexus for handhelds](https://github.com/goldfish-g/tombs-nexus-portmaster)
+  plays with this port too, and keeps its games and saves apart from it.
 
-All written under the port directory:
+## Building
 
-- Saves: `ports/trx/saves/`
-- Config: `ports/trx/cfg/`
-- Screenshots: `ports/trx/screenshots/`
-- Cache: `ports/trx/cache/`
-- Crash log: `ports/trx/TRX.log`
+`tools/portmaster/build_port.sh` makes `tools/portmaster/out/trx.zip` with
+Docker or Podman, and `tools/portmaster/deploy.sh` puts it on a handheld over
+SSH. `tools/portmaster/release.sh` makes the package of a release.
 
-## Credits
+## Credits and licenses
 
-- Engine: the [TRX team](https://github.com/LostArtefacts/TRX/) and the
-  countless contributors to the original
-  [TR1X](https://github.com/LostArtefacts/TR1X) /
-  [TR2X](https://github.com/LostArtefacts/TR2X) /
-  [TR3X](https://github.com/LostArtefacts/TR3X) projects.
-- Original games: Core Design / Eidos Interactive.
-- PortMaster integration: TRX team.
+- Engine: the [TRX team](https://github.com/LostArtefacts/TRX/) and everyone
+  who contributed to it.
+- Original games: Core Design and Eidos Interactive.
+- Handheld port: goldfish-g.
 
-Big thanks to the LostArtefacts community for keeping these classics
-playable on modern hardware.
-
-## Licenses
-
-See `trx/licenses/` for the full text of each component's license:
-TRX (GPL-3.0), SDL2 (zlib), FFmpeg (LGPL-2.1+/GPL-2+), Lua (MIT),
-PCRE2 (BSD-3), zlib (zlib), gptokeyb (GPL-2.0+).
+TRX is free software under the GNU General Public License, version 3.
+`licenses/` holds its text, the licenses of the libraries inside, and the
+commit this package was built from.

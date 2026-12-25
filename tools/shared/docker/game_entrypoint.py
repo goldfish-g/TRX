@@ -15,6 +15,15 @@ from shared.versioning import generate_package_name, generate_version
 # Lists the files a PortMaster package ships, one path per line.
 SHIP_LIST_PATH = "ship-files.txt"
 
+# Files of the original games among the assets the other platforms ship. The
+# PortMaster package leaves them out: players bring their own copies.
+ORIGINAL_GAME_FILES = (
+    "games/tr1-demo-pc/levels/",
+    "games/tr2/music/",
+    "games/tr2-gm/levels/",
+    "games/tr2-gm/main.sfx",
+)
+
 
 @dataclass
 class BaseOptions:
@@ -63,6 +72,11 @@ class PackageOptions(BaseOptions):
             return "trx/"
         return ""
 
+    def is_left_out(self, ship_path: str) -> bool:
+        return self.platform == "portmaster" and ship_path.startswith(
+            ORIGINAL_GAME_FILES
+        )
+
     @property
     def release_zip_files(self) -> list[tuple[Path, str]]:
         if self.platform == "linux":
@@ -78,8 +92,11 @@ class PackageOptions(BaseOptions):
                 (port_dir / "screenshot.png", "trx/screenshot.png"),
                 (port_dir / "cover.png", "trx/cover.png"),
                 (port_dir / "trx.gptk", "trx/trx.gptk"),
-                (port_dir / "licenses/README.md", "trx/licenses/README.md"),
                 (REPO_DIR / "COPYING.md", "trx/licenses/TRX-COPYING.md"),
+                (port_dir / "out/SOURCE.txt", "trx/licenses/SOURCE.txt"),
+            ] + [
+                (path, f"trx/licenses/{path.name}")
+                for path in sorted((port_dir / "licenses").iterdir())
             ]
 
         elif self.platform in ("win", "win32"):
@@ -262,14 +279,12 @@ def run_package(
                     real = item.resolve(strict=True)
                 except FileNotFoundError:
                     continue  # broken link, ignore
+                ship_path = str(item.relative_to(ship_dir))
                 if real.is_file():
-                    source_files.append(
-                        (
-                            real,
-                            options.ship_prefix
-                            + str(item.relative_to(ship_dir)),
+                    if not options.is_left_out(ship_path):
+                        source_files.append(
+                            (real, options.ship_prefix + ship_path)
                         )
-                    )
                 elif real.is_dir():
                     stack.append(item)
 
@@ -310,7 +325,13 @@ def run_package(
                 shutil.copy(src_path, dst_path)
         else:
             zip_path.parent.mkdir(parents=True, exist_ok=True)
-            create_zip(zip_path, source_files)
+            # Handhelds have slow Wi-Fi and unpack once, so their package is
+            # packed small.
+            create_zip(
+                zip_path,
+                source_files,
+                compresslevel=9 if options.platform == "portmaster" else None,
+            )
     print(f"Created {zip_path}")
 
 

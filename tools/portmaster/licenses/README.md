@@ -1,20 +1,25 @@
 # Licenses
 
-The TRX engine itself is licensed under GPL-3.0; the upstream license text
-is in `COPYING.md` at the root of the source tree and is copied into this
-directory as `TRX-COPYING.md` when the port is packaged.
+The TRX engine is licensed under the GNU General Public License, version 3:
+see `TRX-COPYING.md`. The source this package was built from, with the scripts
+that build it, is the commit named in `SOURCE.txt` of
+<https://github.com/goldfish-g/TRX>.
 
-Bundled third-party components (linked into `TRX`; SDL2 and OpenGL ES come
-from the device):
+These libraries are linked into `TRX`. SDL2 and OpenGL ES come from the
+device.
 
-- **FFmpeg / libav*** — built with `--enable-gpl`, so GPL-2+.
-  <https://ffmpeg.org/legal.html>
-- **Rubber Band** — GPL-2+, used by FFmpeg to stretch audio.
-  <https://breakfastquay.com/rubberband/>
-- **Lua 5.4** — MIT. <https://www.lua.org/license.html>
-- **PCRE2** — BSD-3-Clause. <https://github.com/PCRE2Project/pcre2/blob/master/LICENCE>
-- **zlib** — zlib license. <https://zlib.net/zlib_license.html>
-- **uthash** — BSD-1-Clause. <https://github.com/troydhanson/uthash/blob/master/LICENSE>
+| Library | Version | License | Text | Source |
+| --- | --- | --- | --- | --- |
+| FFmpeg, built with `--enable-gpl` | 066432ebcf | GPL-2.0-or-later | `FFmpeg-COPYING.GPLv2.txt` | <https://github.com/FFmpeg/FFmpeg> |
+| Rubber Band, which FFmpeg stretches audio with | 4.0.0 | GPL-2.0-or-later | `RubberBand-COPYING.txt` | <https://github.com/breakfastquay/rubberband> |
+| Lua | 5.4.8 | MIT | `Lua-LICENSE.txt` | <https://www.lua.org/ftp/> |
+| PCRE2 | 10.45 | BSD-3-Clause | `PCRE2-LICENCE.md` | <https://github.com/PCRE2Project/pcre2> |
+| zlib | 1.3.1 | Zlib | `zlib-LICENSE.txt` | <https://zlib.net/fossils/> |
+| libbacktrace | LostArtefacts' fork | BSD-3-Clause | `libbacktrace-LICENSE.txt` | <https://github.com/LostArtefacts/libbacktrace> |
+| uthash | 2.3 | BSD-1-Clause | `uthash-LICENSE.txt` | <https://github.com/troydhanson/uthash> |
 
-The original Tomb Raider 1-4 game data is **not** bundled — users must
-supply their own copies, see `README.md` in the port root.
+`tools/shared/docker/game-portmaster/Dockerfile` in the source fetches and
+builds each of them the way this package has it.
+
+The original Tomb Raider games are not part of this package. Bring your own
+copies: see `README.md` one folder up.
