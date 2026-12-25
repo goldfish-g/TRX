@@ -44,6 +44,22 @@ or the original discs.
 TRX's own guide says
 [which file of each edition goes where](https://github.com/LostArtefacts/TRX/blob/trx-1.13/docs/trx/INSTALLING.md#manually-copying-original-game-files).
 
+### What this package leaves out
+
+TRX's releases for computers also carry a few files of the original games.
+This package does not, and everything else plays without them:
+
+- **The Golden Mask** and **Tomb Raider's PC demo**: the menu offers them once
+  their levels are there.
+- One short piece of **Tomb Raider II**'s music, `57.mp3`, which some editions
+  of the game lack. Without it, the game is silent where it would play.
+
+To add them, download `TRX-1.13-Linux.zip` from the
+[TRX team's release](https://github.com/LostArtefacts/TRX/releases/tag/trx-1.13)
+and copy these out of its `games` folder to the same places in
+`ports/trx/games`: `tr2-gm/levels`, `tr2-gm/main.sfx`, `tr1-demo-pc/levels` and
+`tr2/music/57.mp3`.
+
 ## Update
 
 Install the newer package the same way. Your games, saves and settings stay.

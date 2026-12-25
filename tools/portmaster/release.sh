@@ -4,6 +4,7 @@
 # Usage:
 #   tools/portmaster/release.sh           build the package, its checksum and
 #                                         the release's text into out/release
+#   tools/portmaster/release.sh notes     write the release's text anew
 #   tools/portmaster/release.sh publish "<consoles>"
 #                                         publish what is in out/release, naming
 #                                         the consoles it was tried on
@@ -23,6 +24,19 @@ port_dir="$(cd "$(dirname "$0")" && pwd)"
 cd "$port_dir/../.."
 out="$port_dir/out/release"
 
+# The release's text: the notes, and the README's instructions as they are now,
+# so that a change of words does not need a new package.
+write_notes() {
+    local commit
+    commit="$(cat "$out/commit")"
+    {
+        cat "$port_dir/release-notes.md"
+        sed -n '/^<!-- instructions -->$/,/^<!-- \/instructions -->$/p' "$port_dir/README.md" | grep -v '^<!-- /\?instructions -->$'
+        printf '\n## Source\n\nBuilt from commit [%s](https://github.com/%s/tree/%s). The package holds the licenses of what is inside in `trx/licenses`.\n' \
+            "${commit:0:9}" "$repo" "$commit"
+    } > "$out/notes.md"
+}
+
 case "${1:-build}" in
     build)
         if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
@@ -35,17 +49,15 @@ case "${1:-build}" in
         cp tools/portmaster/out/trx.zip "$out/$zip"
         (cd "$out" && sha256sum "$zip" > "$zip.sha256")
         git rev-parse HEAD > "$out/commit"
-        {
-            cat "$port_dir/release-notes.md"
-            # The same instructions as in the README.
-            sed -n '/^<!-- instructions -->$/,/^<!-- \/instructions -->$/p' "$port_dir/README.md" | grep -v '^<!-- /\?instructions -->$'
-            printf '\n## Source\n\nBuilt from commit [%s](https://github.com/%s/tree/%s). The package holds the licenses of what is inside in `trx/licenses`.\n' \
-                "$(git rev-parse --short=9 HEAD)" "$repo" "$(git rev-parse HEAD)"
-        } > "$out/notes.md"
+        write_notes
         ls -l "$out"
+        ;;
+    notes)
+        write_notes
         ;;
     publish)
         tried_on="${2:?name the consoles it was tried on}"
+        write_notes
         notes="$(sed "s|@TRIED_ON@|$tried_on|" "$out/notes.md")"
         (cd "$out" && sha256sum -c "$zip.sha256")
         gh release create "$tag" "$out/$zip" "$out/$zip.sha256" --repo "$repo" \

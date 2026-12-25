@@ -13,7 +13,8 @@ of the TRX team's. The games are not in it: you bring your own copies.
 ## Known limits
 
 - Upscaled videos, larger than the screen, can play as sound over black.
-- The Golden Mask and Tomb Raider's PC demo, which TRX's desktop releases
-  bring along, are not in this package.
+- A few files of the original games that the TRX team's own releases carry, such
+  as The Golden Mask's levels, are not in this package: see below how to add
+  them.
 - Tried on: @TRIED_ON@
 
