@@ -4,14 +4,15 @@
 # Usage:
 #   tools/portmaster/release.sh           build the package, its checksum and
 #                                         the release's text into out/release
-#   tools/portmaster/release.sh publish   publish what is in out/release
+#   tools/portmaster/release.sh publish "<consoles>"
+#                                         publish what is in out/release, naming
+#                                         the consoles it was tried on
 #
 # The tag is not named trx-…: those are the TRX team's own, which this
 # repository carries, and which the build takes its version from.
 set -euo pipefail
 
 name=1.13-r1
-tried_on="a muOS handheld"
 repo=goldfish-g/TRX
 
 tag="portmaster-$name"
@@ -35,7 +36,7 @@ case "${1:-build}" in
         (cd "$out" && sha256sum "$zip" > "$zip.sha256")
         git rev-parse HEAD > "$out/commit"
         {
-            sed "s/@TRIED_ON@/$tried_on/" "$port_dir/release-notes.md"
+            cat "$port_dir/release-notes.md"
             # The same instructions as in the README.
             sed -n '/^<!-- instructions -->$/,/^<!-- \/instructions -->$/p' "$port_dir/README.md" | grep -v '^<!-- /\?instructions -->$'
             printf '\n## Source\n\nBuilt from commit [%s](https://github.com/%s/tree/%s). The package holds the licenses of what is inside in `trx/licenses`.\n' \
@@ -44,9 +45,11 @@ case "${1:-build}" in
         ls -l "$out"
         ;;
     publish)
+        tried_on="${2:?name the consoles it was tried on}"
+        notes="$(sed "s|@TRIED_ON@|$tried_on|" "$out/notes.md")"
         (cd "$out" && sha256sum -c "$zip.sha256")
         gh release create "$tag" "$out/$zip" "$out/$zip.sha256" --repo "$repo" \
-            --target "$(cat "$out/commit")" --title "$title" --notes-file "$out/notes.md"
+            --target "$(cat "$out/commit")" --title "$title" --notes "$notes"
         ;;
     *)
         echo "Unknown action: $1" >&2
