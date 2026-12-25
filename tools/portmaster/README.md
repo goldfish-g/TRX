@@ -20,16 +20,20 @@ or the original discs.
 
 ## Install
 
-1. Download `trx-portmaster-….zip` from the release. Leave it zipped.
-2. Copy it into the `ports/autoinstall` folder on the handheld's card.
-   PortMaster makes that folder when it starts; an older PortMaster looks in
-   the `autoinstall` folder inside its own folder instead, on muOS
-   `MUOS/PortMaster/autoinstall`.
-3. Open PortMaster on the handheld. It installs the port and tells you so.
-   Quit PortMaster.
-4. Copy your games into `ports/trx/games`, laid out as below. Only the games
-   you own; TRX offers the ones it finds.
-5. Start **TRX** from the Ports list.
+1. Download `trx-portmaster-….zip` from the
+   [release](https://github.com/goldfish-g/TRX/releases). Leave it zipped.
+2. Copy it to the handheld's card, into the folder PortMaster installs from:
+   - muOS: `MUOS/PortMaster/autoinstall` on the first card, the one with muOS
+     on it, also when a second card is in.
+   - Other systems: `ports/autoinstall`, next to your other ports.
+
+   Make the `autoinstall` folder if it is not there.
+3. Open PortMaster on the handheld, on muOS under **Applications**. It
+   installs the port and tells you so. Quit PortMaster.
+4. Copy your games into `ports/trx/games`, laid out as below. On muOS with two
+   cards, that folder is on the second one. Only the games you own; TRX offers
+   the ones it finds.
+5. Start **TRX** from the ports, on muOS under **Explore Content**, **Ports**.
 
 | Game | Folder in `ports/trx/games` | What goes in it |
 | --- | --- | --- |

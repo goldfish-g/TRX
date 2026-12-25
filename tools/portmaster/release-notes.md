@@ -16,5 +16,8 @@ of the TRX team's. The games are not in it: you bring your own copies.
 - A few files of the original games that the TRX team's own releases carry, such
   as The Golden Mask's levels, are not in this package: see below how to add
   them.
+- Saves of TRX 1.12 work here. Saves made here work in 1.12 too, at the same
+  place with the same items. One thing is lost in The Last Revelation: what you
+  did in levels you left and can go back to.
 - Tried on: @TRIED_ON@
 
