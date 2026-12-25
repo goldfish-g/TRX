@@ -14,7 +14,8 @@ or the original discs.
 
 - A handheld with [PortMaster](https://portmaster.games), a 64-bit ARM
   processor and OpenGL ES 3.0. Its system must have glibc 2.28 or newer, as
-  current versions of muOS, ArkOS, ROCKNIX and Knulli do.
+  current versions of muOS, ArkOS, ROCKNIX and Knulli do. Tried on the
+  Anbernic RG34SP with muOS.
 - About 400 MB on the card, and room for your games.
 - Your own copies of the games.
 
@@ -22,18 +23,16 @@ or the original discs.
 
 1. Download `trx-portmaster-….zip` from the
    [release](https://github.com/goldfish-g/TRX/releases). Leave it zipped.
-2. Copy it to the handheld's card, into the folder PortMaster installs from:
-   - muOS: `MUOS/PortMaster/autoinstall` on the first card, the one with muOS
-     on it, also when a second card is in.
-   - Other systems: `ports/autoinstall`, next to your other ports.
+2. Copy the zip, still zipped, into this folder on the handheld's card. Make it if
+   it is not there.
+   - muOS: `MUOS/PortMaster/autoinstall` on the first card, even with two.
+   - Others: `ports/autoinstall`.
 
-   Make the `autoinstall` folder if it is not there.
-3. Open PortMaster on the handheld, on muOS under **Applications**. It
-   installs the port and tells you so. Quit PortMaster.
-4. Copy your games into `ports/trx/games`, laid out as below. On muOS with two
-   cards, that folder is on the second one. Only the games you own; TRX offers
-   the ones it finds.
-5. Start **TRX** from the ports, on muOS under **Explore Content**, **Ports**.
+3. Open **PortMaster**, on muOS under Applications. It installs TRX. Then quit
+   it.
+4. Copy your games into `ports/trx/games`, laid out as below. With two cards on
+   muOS, that is on the second. TRX offers the games it finds.
+5. Start **TRX** from your ports, on muOS under Explore Content.
 
 | Game | Folder in `ports/trx/games` | What goes in it |
 | --- | --- | --- |
@@ -73,6 +72,13 @@ Install the newer package the same way. Your games, saves and settings stay.
 In PortMaster, open **Manage Ports**, pick TRX and choose **Uninstall**. This
 deletes `ports/trx` with your games and saves in it, so copy
 `ports/trx/saves` elsewhere first if you want to keep them.
+
+## If something goes wrong
+
+- **PortMaster installs nothing.** The zip was unpacked, or it is not in the
+  folder of step 2.
+- **TRX closes at once.** It found no games. Check that the levels are in
+  `ports/trx/games/tr1/levels` and the like.
 <!-- /instructions -->
 
 ## Good to know

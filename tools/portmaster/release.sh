@@ -5,11 +5,10 @@
 #   tools/portmaster/release.sh           build the package, its checksum and
 #                                         the release's text into out/release
 #   tools/portmaster/release.sh notes     write the release's text anew
-#   tools/portmaster/release.sh publish   publish it as a pre-release, which says
-#                                         that no console has tried it yet
-#   tools/portmaster/release.sh tried "<consoles>"
-#                                         make it a full release, naming the
-#                                         consoles it was tried on
+#   tools/portmaster/release.sh publish   publish it: as a pre-release while
+#                                         tried_on is empty, else as the latest
+#                                         release. Run again, it changes the
+#                                         text and the mark, not the files
 #
 # The tag is not named trx-…: those are the TRX team's own, which this
 # repository carries, and which the build takes its version from.
@@ -17,6 +16,8 @@ set -euo pipefail
 
 name=1.13-r1
 repo=goldfish-g/TRX
+# The consoles this package was tried on; empty for a new one.
+tried_on="Anbernic RG34SP with muOS"
 
 tag="portmaster-$name"
 title="TRX 1.13 for PortMaster handhelds (r1)"
@@ -32,14 +33,12 @@ write_notes() {
     local commit
     commit="$(cat "$out/commit")"
     {
-        sed "s|@TRIED_ON@|$1|" "$port_dir/release-notes.md"
+        sed "s|@TRIED_ON@|${tried_on:-not yet on a real console}|" "$port_dir/release-notes.md"
         sed -n '/^<!-- instructions -->$/,/^<!-- \/instructions -->$/p' "$port_dir/README.md" | grep -v '^<!-- /\?instructions -->$'
         printf '\n## Source\n\nBuilt from commit [%s](https://github.com/%s/tree/%s). The package holds the licenses of what is inside in `trx/licenses`.\n' \
             "${commit:0:9}" "$repo" "$commit"
     } > "$out/notes.md"
 }
-
-untried="not yet on a real console."
 
 case "${1:-build}" in
     build)
@@ -53,21 +52,23 @@ case "${1:-build}" in
         cp tools/portmaster/out/trx.zip "$out/$zip"
         (cd "$out" && sha256sum "$zip" > "$zip.sha256")
         git rev-parse HEAD > "$out/commit"
-        write_notes "$untried"
+        write_notes
         ls -l "$out"
         ;;
     notes)
-        write_notes "$untried"
+        write_notes
         ;;
     publish)
-        write_notes "$untried"
+        write_notes
+        mark=(--prerelease=false --latest)
+        [ -n "$tried_on" ] || mark=(--prerelease)
+        if gh release view "$tag" --repo "$repo" > /dev/null 2>&1; then
+            gh release edit "$tag" --repo "$repo" "${mark[@]}" --notes-file "$out/notes.md"
+            exit
+        fi
         (cd "$out" && sha256sum -c "$zip.sha256")
-        gh release create "$tag" "$out/$zip" "$out/$zip.sha256" --repo "$repo" --prerelease \
+        gh release create "$tag" "$out/$zip" "$out/$zip.sha256" --repo "$repo" "${mark[@]}" \
             --target "$(cat "$out/commit")" --title "$title" --notes-file "$out/notes.md"
-        ;;
-    tried)
-        write_notes "${2:?name the consoles it was tried on}"
-        gh release edit "$tag" --repo "$repo" --prerelease=false --latest --notes-file "$out/notes.md"
         ;;
     *)
         echo "Unknown action: $1" >&2
