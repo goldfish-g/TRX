@@ -6,9 +6,6 @@
 - Fixed the game closing at the start of a level that has a door at the edge of its room facing out of it
 - Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
 
-**TR3**
-- Fixed an outfit made of the level's own Lara meshes, and Lara in a level without outfits, showing the stand-ins of her skeleton instead of her body
-
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
