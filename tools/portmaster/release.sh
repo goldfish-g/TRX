@@ -33,8 +33,8 @@ write_notes() {
     local commit
     commit="$(cat "$out/commit")"
     {
-        sed "s        echo
-|@TRIED_ON@|${tried_on:-not yet on a real console}|" "$port_dir/release-notes.md"
+        sed "s|@TRIED_ON@|${tried_on:-not yet on a real console}|" "$port_dir/release-notes.md"
+        echo
         sed -n '/^<!-- instructions -->$/,/^<!-- \/instructions -->$/p' "$port_dir/README.md" | grep -v '^<!-- /\?instructions -->$'
         printf '\n## Source\n\nBuilt from commit [%s](https://github.com/%s/tree/%s). The package holds the licenses of what is inside in `trx/licenses`.\n' \
             "${commit:0:9}" "$repo" "$commit"
