@@ -2,6 +2,10 @@
 **Platforms**
 - Added a build for web browsers, which runs the games through WebGL 2 in a web page that hosts them (see BUILDING_FOR_WEB.md)
 
+**Objects**
+- Fixed the game closing at the start of a level that has a door at the edge of its room facing out of it
+- Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
