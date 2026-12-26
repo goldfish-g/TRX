@@ -71,6 +71,8 @@ static bool M_ShowCrowbarInventory(void)
     return true;
 }
 
+// Returns the sector next to the door, or nullptr where the room has none:
+// levels can hold a door at the edge of its room that faces away from it.
 static SECTOR *M_GetRoomRelSector(
     const ROOM *const room, const ITEM *item, const int32_t sector_dx,
     const int32_t sector_dz)
@@ -79,7 +81,11 @@ static SECTOR *M_GetRoomRelSector(
         .x = ((item->pos.x - room->pos.x) >> WALL_SHIFT) + sector_dx,
         .z = ((item->pos.z - room->pos.z) >> WALL_SHIFT) + sector_dz,
     };
-    return Room_GetUnitSector(room, sector.x, sector.z);
+    const int32_t idx = sector.z + sector.x * room->size.z;
+    if (idx < 0 || idx >= room->size.x * room->size.z) {
+        return nullptr;
+    }
+    return &room->sectors[idx];
 }
 
 static bool M_TestBlockedSector(
@@ -180,18 +186,21 @@ static void M_InitialisePortal(
     const int32_t sector_dz, M_DOOR_POS *const door_pos)
 {
     door_pos->sector = M_GetRoomRelSector(room, item, sector_dx, sector_dz);
+    door_pos->box_num = NO_BOX;
+    if (door_pos->sector == nullptr) {
+        return;
+    }
 
     const SECTOR *sector = door_pos->sector;
-
     const int16_t room_num = door_pos->sector->portal_room.wall;
     if (room_num != NO_ROOM) {
         sector =
             M_GetRoomRelSector(Room_Get(room_num), item, sector_dx, sector_dz);
     }
 
-    int16_t box_num = sector->box;
+    int16_t box_num = sector != nullptr ? sector->box : NO_BOX;
     const BOX_INFO *const box = Box_GetBox(box_num);
-    if (box != nullptr && (box->overlap_index & BOX_BLOCKABLE) == 0) {
+    if (box == nullptr || (box->overlap_index & BOX_BLOCKABLE) == 0) {
         box_num = NO_BOX;
     }
     door_pos->box_num = box_num;
@@ -369,7 +378,8 @@ void Door_Initialise(const int16_t item_num)
         M_InitialisePortal(room, item, dx, dz, &p->d1flip);
     }
 
-    room_num = p->d1.sector->portal_room.wall;
+    room_num =
+        p->d1.sector != nullptr ? p->d1.sector->portal_room.wall : NO_ROOM;
     p->draw_room_num = g_TRVersion >= 2 ? room_num : NO_ROOM;
     M_Shut(&p->d1);
     M_Shut(&p->d1flip);

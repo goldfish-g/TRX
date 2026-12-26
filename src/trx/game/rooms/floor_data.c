@@ -441,8 +441,10 @@ void Room_PopulateSectorData(
             break;
 
         case FT_DOOR:
+            // Old levels name room 255 for none, or a room they do not have.
             const int16_t portal_room = *data++;
-            if (sector->portal_room.wall == NO_ROOM) {
+            if (sector->portal_room.wall == NO_ROOM && portal_room >= 0
+                && portal_room < Room_GetCount()) {
                 sector->portal_room.wall = portal_room;
             }
             break;

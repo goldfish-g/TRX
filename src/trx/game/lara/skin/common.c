@@ -513,6 +513,14 @@ void Lara_Skin_Initialise(void)
     m_UseCombatFace = false;
     m_SpeechFace = M_NO_MESH;
 
+    // A TR3 level keeps the meshes she is seen in under an object of their own
+    // and gives her stand-ins. Before anything below reads hers: an outfit of
+    // the level's own meshes, or no outfit at all, takes them from there.
+    const OBJECT *const level_skin_obj = Object_Get(O_LARA_SKIN);
+    if (level_skin_obj->loaded) {
+        Object_Get(O_LARA)->mesh_idx = level_skin_obj->mesh_idx;
+    }
+
     m_HolstersVisible = true;
     for (int32_t i = 0; i < LM_NUMBER_OF; i++) {
         m_Equipment[i].visible = true;
