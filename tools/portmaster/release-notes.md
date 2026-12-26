@@ -20,4 +20,3 @@ of the TRX team's. The games are not in it: you bring your own copies.
   place with the same items. One thing is lost in The Last Revelation: what you
   did in levels you left and can go back to.
 - Tried on: @TRIED_ON@.
-
