@@ -130,6 +130,9 @@ typedef struct {
     struct {
         OUTPUT_QUAD *renderer;
         M_SNAPSHOT_STATE state;
+        // The size the game was last captured at.
+        int32_t game_width;
+        int32_t game_height;
         M_SNAPSHOT_STATE slots[OUTPUT_OVERLAY_SNAPSHOT_SLOTS];
         bool slot_in_use[OUTPUT_OVERLAY_SNAPSHOT_SLOTS];
         // Counts the captures of the snapshot, so that its blur is redrawn
@@ -991,6 +994,8 @@ void Output_Overlay_CaptureGameSnapshot(void)
     }
 
     M_PRIV *const p = &m_Priv;
+    p->snapshot.game_width = Viewport_GetWidth(VIEWPORT_SCENE);
+    p->snapshot.game_height = Viewport_GetHeight(VIEWPORT_SCENE);
     p->snapshot.state.has_content = false;
 
     // The scene is resolved at VIEWPORT_SCENE's resolution, which is lower
@@ -1001,6 +1006,10 @@ void Output_Overlay_CaptureGameSnapshot(void)
     if (!p->snapshot.state.texture.initialized) {
         return;
     }
+
+    // A window that has just been resized is followed by the framebuffers only
+    // at the end of the frame.
+    TRX_GL_Renderer_SyncFboSizes();
 
     Interpolation_Disable();
     Output_SwitchViewport(VIEWPORT_GAME);
@@ -1018,6 +1027,15 @@ void Output_Overlay_CaptureGameSnapshot(void)
         p->snapshot.state.height);
     p->snapshot.state.has_content = true;
     p->snapshot.generation++;
+}
+
+bool Output_Overlay_IsGameSnapshotStale(void)
+{
+    const M_PRIV *const p = &m_Priv;
+    // An FMV cannot be captured without what is drawn over it.
+    return p->snapshot.game_width > 0 && !FMV_IsPlaying()
+        && (p->snapshot.game_width != Viewport_GetWidth(VIEWPORT_SCENE)
+            || p->snapshot.game_height != Viewport_GetHeight(VIEWPORT_SCENE));
 }
 
 int32_t Output_Overlay_CaptureSnapshotSlot(void)
