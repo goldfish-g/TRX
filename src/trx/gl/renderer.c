@@ -70,6 +70,7 @@ typedef struct {
     int32_t palette_lut_size;
     GLuint composite_fbo;
     bool is_output_blank;
+    void (*draw_over_window)(void);
 } M_CONTEXT;
 
 static void M_Blit(const M_CONTEXT *const p, const TRX_GL_FBO *const fbo)
@@ -299,6 +300,18 @@ static void M_Render(TRX_GL_RENDERER *renderer)
     }
 }
 
+static void M_DrawOverWindow(M_CONTEXT *const p)
+{
+    void (*const draw)(void) = p->draw_over_window;
+    p->draw_over_window = nullptr;
+    if (draw == nullptr || p->is_output_blank) {
+        return;
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    TRX_GL_Context_SwitchToViewport(VIEWPORT_WINDOW);
+    draw();
+}
+
 // The framebuffers keep the frame that was just presented until the next one
 // draws over them, so that frame can be composited a second time for a
 // snapshot. Output_BeginScene is what prepares them for the next frame.
@@ -312,6 +325,7 @@ static void M_SwapBuffers(TRX_GL_RENDERER *const renderer)
         TRX_GL_Context_SwitchToViewport(VIEWPORT_WINDOW);
         TRX_GL_Context_Clear();
     }
+    M_DrawOverWindow(p);
     SDL_GL_SwapWindow(TRX_GL_Context_GetWindowHandle());
     M_UpdateFBOSizes(renderer);
 
@@ -486,6 +500,12 @@ void TRX_GL_Renderer_SetOutputBlank(const bool is_blank)
 {
     M_CONTEXT *const p = (M_CONTEXT *)g_TRX_GL_Renderer.priv;
     p->is_output_blank = is_blank;
+}
+
+void TRX_GL_Renderer_DrawOverWindow(void (*const draw)(void))
+{
+    M_CONTEXT *const p = (M_CONTEXT *)g_TRX_GL_Renderer.priv;
+    p->draw_over_window = draw;
 }
 
 void TRX_GL_Renderer_CompositeToTexture(
