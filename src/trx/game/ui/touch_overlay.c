@@ -9,11 +9,11 @@
 #include <trx/game/input/common.h>
 #include <trx/game/lara/common.h>
 #include <trx/game/objects.h>
+#include <trx/game/output/common.h>
 #include <trx/game/output/const.h>
+#include <trx/game/output/state.h>
 #include <trx/game/output/textures.h>
 #include <trx/game/ui/common.h>
-#include <trx/game/output/common.h>
-#include <trx/game/output/state.h>
 #include <trx/game/ui/draw.h>
 #include <trx/game/viewport.h>
 #include <trx/gl/renderer.h>
@@ -101,11 +101,12 @@ typedef struct {
 
 typedef struct {
     SDL_FingerID id;
-    // Fractions of the window, as the events carry them, so that a finger that
-    // rests while the window changes size stays where it is on the layout.
     float x;
     float y;
     bool active;
+    // The window has changed size since the finger last moved, so where it is
+    // now is not known.
+    bool lost;
 } M_FINGER_STATE;
 
 static bool M_IsSprintEnabled(void);
@@ -143,6 +144,8 @@ static const M_TOUCH_BUTTON_DEF m_ButtonDefs[] = {
 static bool m_Visible = false;
 static M_TOUCH_BUTTON m_Buttons[M_MAX_BUTTONS];
 static int32_t m_NumButtons = 0;
+static int32_t m_LayoutWidth = 0;
+static int32_t m_LayoutHeight = 0;
 static M_FINGER_STATE m_Fingers[M_MAX_FINGERS];
 static float m_FingerRadius = 0.0f;
 static float m_BorderThickness = 0.0f;
@@ -211,6 +214,16 @@ static void M_ComputeButtonLayout(void)
     if (vw <= 0 || vh <= 0) {
         m_NumButtons = 0;
         return;
+    }
+
+    // Turning or unfolding a phone moves the buttons under a resting finger.
+    // It must not press the ones it happens to end up on.
+    if (vw != m_LayoutWidth || vh != m_LayoutHeight) {
+        m_LayoutWidth = vw;
+        m_LayoutHeight = vh;
+        for (int32_t i = 0; i < M_MAX_FINGERS; i++) {
+            m_Fingers[i].lost = true;
+        }
     }
 
     const float ref = (float)(vw < vh ? vw : vh);
@@ -497,14 +510,14 @@ static void M_SyncButtonStates(void)
     // finger's contact circle (radius m_FingerRadius), allowing a single
     // finger to press two adjacent buttons at once.
     for (int32_t f = 0; f < M_MAX_FINGERS; f++) {
-        if (!m_Fingers[f].active) {
+        if (!m_Fingers[f].active || m_Fingers[f].lost) {
             continue;
         }
         if (m_DpadActive && m_Fingers[f].id == m_DpadFingerId) {
             continue;
         }
-        const float fx = m_Fingers[f].x * Viewport_GetWidth(VIEWPORT_WINDOW);
-        const float fy = m_Fingers[f].y * Viewport_GetHeight(VIEWPORT_WINDOW);
+        const float fx = m_Fingers[f].x;
+        const float fy = m_Fingers[f].y;
         for (int32_t i = 0; i < m_NumButtons; i++) {
             M_TOUCH_BUTTON *btn = &m_Buttons[i];
             if (!btn->visible || btn->is_dpad) {
@@ -598,9 +611,10 @@ static void M_HandleFingerDown(const SDL_TouchFingerEvent *const ev)
         return;
     }
     finger->id = ev->fingerId;
-    finger->x = ev->x;
-    finger->y = ev->y;
+    finger->x = px;
+    finger->y = py;
     finger->active = true;
+    finger->lost = false;
 
     M_TOUCH_BUTTON *dpad = M_FindDpad();
     if (dpad != nullptr && !m_DpadActive && M_IsInDpad(dpad, px, py)) {
@@ -625,8 +639,9 @@ static void M_HandleFingerMotion(const SDL_TouchFingerEvent *const ev)
     if (finger == nullptr) {
         return;
     }
-    finger->x = ev->x;
-    finger->y = ev->y;
+    finger->x = px;
+    finger->y = py;
+    finger->lost = false;
 
     if (m_DpadActive && ev->fingerId == m_DpadFingerId) {
         M_TOUCH_BUTTON *dpad = M_FindDpad();
