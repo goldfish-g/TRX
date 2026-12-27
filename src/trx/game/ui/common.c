@@ -14,8 +14,6 @@
 
 static int32_t m_Layer = -1;
 
-extern void UI_ClearDraw(void);
-
 static void M_Init(void)
 {
     UI_InitEvents();
