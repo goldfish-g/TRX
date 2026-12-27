@@ -5,10 +5,14 @@ of the TRX team's. The games are not in it: you bring your own copies.
 
 ## What is new
 
-- The first release of the port, with everything in
+- Custom levels that closed TRX at the start or on the way now play: those with
+  a door at the edge of its room, such as Cape Fear, or a passage to a room the
+  level does not have.
+- In levels that reach very far out, Lara and other moving figures no longer flicker
+  or vanish.
+- The games are still on
   [TRX 1.13](https://github.com/LostArtefacts/TRX/releases/tag/trx-1.13).
-- Buttons follow the console's labels: A confirms and B goes back in menus,
-  and Lara's moves sit where the original controllers had them.
+  Install it over the first release: games, saves and settings stay.
 
 ## Known limits
 
