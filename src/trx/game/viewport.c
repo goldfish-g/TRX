@@ -178,6 +178,15 @@ VIEWPORT_RECT Viewport_GetRect(const VIEWPORT_SPACE space)
     return m_Rects[space];
 }
 
+bool Viewport_HasBars(void)
+{
+    // Fitting the picture into the window can round off a pixel.
+    const VIEWPORT_RECT *const window = &m_Rects[VIEWPORT_WINDOW];
+    const VIEWPORT_RECT *const target = &m_Rects[VIEWPORT_TARGET];
+    return window->width - target->width > 1
+        || window->height - target->height > 1;
+}
+
 void Viewport_Reset(void)
 {
     const SHELL_SIZE size = Shell_GetWindowSize();

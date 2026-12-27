@@ -62,6 +62,12 @@ void TRX_GL_Renderer_BlankWindow(void);
 // and put together in full, so the graphics card does the same work.
 void TRX_GL_Renderer_SetOutputBlank(bool is_blank);
 
+// Calls the function once, when the next frame is in the window and before it
+// is shown, with the whole window bound as VIEWPORT_WINDOW. What it draws lies
+// over the picture and the bars around it, and is part of neither snapshots nor
+// screenshots. A frame that is presented black leaves it out.
+void TRX_GL_Renderer_DrawOverWindow(void (*draw)(void));
+
 // Resolve the geometry framebuffer down to VIEWPORT_SCENE and return the GL
 // object id holding the result (3D scene only, no UI). Multisampling and
 // supersampling both need this before the scene can be sampled or read back;

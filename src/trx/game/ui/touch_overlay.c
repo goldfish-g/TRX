@@ -9,11 +9,14 @@
 #include <trx/game/input/common.h>
 #include <trx/game/lara/common.h>
 #include <trx/game/objects.h>
+#include <trx/game/output/common.h>
 #include <trx/game/output/const.h>
+#include <trx/game/output/state.h>
 #include <trx/game/output/textures.h>
 #include <trx/game/ui/common.h>
 #include <trx/game/ui/draw.h>
 #include <trx/game/viewport.h>
+#include <trx/gl/renderer.h>
 
 #include <SDL2/SDL_events.h>
 #include <math.h>
@@ -101,13 +104,18 @@ typedef struct {
     float x;
     float y;
     bool active;
+    // The window has changed size since the finger last moved, so where it is
+    // now is not known.
+    bool lost;
 } M_FINGER_STATE;
 
 static bool M_IsSprintEnabled(void);
 static bool M_IsCrouchEnabled(void);
 
 // Button layout matching the WebGL implementation.
-// Sizes/offsets are fractions of viewport min(width, height).
+// Sizes/offsets are fractions of the window's min(width, height). The buttons
+// use the whole window, bars included, because that is what the events of a
+// touch screen refer to.
 // Draw-weapon's offset is resolved at layout time: when sprint is enabled it
 // moves out of the way so sprint can take the slot right of jump.
 // clang-format off
@@ -136,6 +144,8 @@ static const M_TOUCH_BUTTON_DEF m_ButtonDefs[] = {
 static bool m_Visible = false;
 static M_TOUCH_BUTTON m_Buttons[M_MAX_BUTTONS];
 static int32_t m_NumButtons = 0;
+static int32_t m_LayoutWidth = 0;
+static int32_t m_LayoutHeight = 0;
 static M_FINGER_STATE m_Fingers[M_MAX_FINGERS];
 static float m_FingerRadius = 0.0f;
 static float m_BorderThickness = 0.0f;
@@ -199,11 +209,21 @@ static void M_GetDefOffset(
 
 static void M_ComputeButtonLayout(void)
 {
-    const int32_t vw = Viewport_GetWidth(VIEWPORT_UI);
-    const int32_t vh = Viewport_GetHeight(VIEWPORT_UI);
+    const int32_t vw = Viewport_GetWidth(VIEWPORT_WINDOW);
+    const int32_t vh = Viewport_GetHeight(VIEWPORT_WINDOW);
     if (vw <= 0 || vh <= 0) {
         m_NumButtons = 0;
         return;
+    }
+
+    // Turning or unfolding a phone moves the buttons under a resting finger.
+    // It must not press the ones it happens to end up on.
+    if (vw != m_LayoutWidth || vh != m_LayoutHeight) {
+        m_LayoutWidth = vw;
+        m_LayoutHeight = vh;
+        for (int32_t i = 0; i < M_MAX_FINGERS; i++) {
+            m_Fingers[i].lost = true;
+        }
     }
 
     const float ref = (float)(vw < vh ? vw : vh);
@@ -344,13 +364,13 @@ static RGBA_8888 M_ApplyOpacity(const RGBA_8888 color, const float opacity)
     };
 }
 
-static void M_DrawButton(const M_TOUCH_BUTTON *const btn, const int32_t z)
+static void M_DrawButton(
+    const M_TOUCH_BUTTON *const btn, const int32_t z, const float opacity)
 {
     if (!btn->visible) {
         return;
     }
 
-    const float opacity = g_Config.input.touch_opacity;
     const RGBA_8888 disc_raw = btn->active ? m_DiscActive : m_DiscNormal;
     const RGBA_8888 ring_raw = btn->active ? m_RingActive : m_RingNormal;
     const RGBA_8888 border_raw = btn->active ? m_BorderActive : m_BorderNormal;
@@ -380,7 +400,7 @@ static void M_DrawButton(const M_TOUCH_BUTTON *const btn, const int32_t z)
     M_DrawTouchSprite(cx, cy, z + 1, glyph_idx, icon_d, icon_colors);
 }
 
-static void M_DrawDpad(const int32_t z)
+static void M_DrawDpad(const int32_t z, const float opacity)
 {
     const M_TOUCH_BUTTON *dpad = nullptr;
     for (int32_t i = 0; i < m_NumButtons; i++) {
@@ -393,7 +413,6 @@ static void M_DrawDpad(const int32_t z)
         return;
     }
 
-    const float opacity = g_Config.input.touch_opacity;
     const RGBA_8888 bg_disc = M_ApplyOpacity(m_DiscNormal, opacity);
     const RGBA_8888 bg_ring = M_ApplyOpacity(m_RingNormal, opacity);
     const RGBA_8888 thumb_col = M_ApplyOpacity(
@@ -491,7 +510,7 @@ static void M_SyncButtonStates(void)
     // finger's contact circle (radius m_FingerRadius), allowing a single
     // finger to press two adjacent buttons at once.
     for (int32_t f = 0; f < M_MAX_FINGERS; f++) {
-        if (!m_Fingers[f].active) {
+        if (!m_Fingers[f].active || m_Fingers[f].lost) {
             continue;
         }
         if (m_DpadActive && m_Fingers[f].id == m_DpadFingerId) {
@@ -573,13 +592,12 @@ static int32_t M_HitTestPosition(const float px, const float py)
 
 static void M_HandleFingerDown(const SDL_TouchFingerEvent *const ev)
 {
-    const int32_t vw = Viewport_GetWidth(VIEWPORT_UI);
-    const int32_t vh = Viewport_GetHeight(VIEWPORT_UI);
-    const float px = ev->x * vw;
-    const float py = ev->y * vh;
+    const float px = ev->x * Viewport_GetWidth(VIEWPORT_WINDOW);
+    const float py = ev->y * Viewport_GetHeight(VIEWPORT_WINDOW);
 
+    // The window may have changed size since the last frame.
+    M_ComputeButtonLayout();
     if (m_SelectionMode) {
-        M_ComputeButtonLayout();
         m_SelectionFingerCount++;
         const int32_t pos = M_HitTestPosition(px, py);
         if (pos >= 0) {
@@ -596,6 +614,7 @@ static void M_HandleFingerDown(const SDL_TouchFingerEvent *const ev)
     finger->x = px;
     finger->y = py;
     finger->active = true;
+    finger->lost = false;
 
     M_TOUCH_BUTTON *dpad = M_FindDpad();
     if (dpad != nullptr && !m_DpadActive && M_IsInDpad(dpad, px, py)) {
@@ -613,10 +632,8 @@ static void M_HandleFingerMotion(const SDL_TouchFingerEvent *const ev)
         return;
     }
 
-    const int32_t vw = Viewport_GetWidth(VIEWPORT_UI);
-    const int32_t vh = Viewport_GetHeight(VIEWPORT_UI);
-    const float px = ev->x * vw;
-    const float py = ev->y * vh;
+    const float px = ev->x * Viewport_GetWidth(VIEWPORT_WINDOW);
+    const float py = ev->y * Viewport_GetHeight(VIEWPORT_WINDOW);
 
     M_FINGER_STATE *finger = M_FindFinger(ev->fingerId);
     if (finger == nullptr) {
@@ -624,6 +641,7 @@ static void M_HandleFingerMotion(const SDL_TouchFingerEvent *const ev)
     }
     finger->x = px;
     finger->y = py;
+    finger->lost = false;
 
     if (m_DpadActive && ev->fingerId == m_DpadFingerId) {
         M_TOUCH_BUTTON *dpad = M_FindDpad();
@@ -664,23 +682,35 @@ static void M_ApplyConfig(void)
     TouchOverlay_SetVisible(g_Config.input.enable_touch_controls);
 }
 
-static void M_DrawControls(void)
+static void M_DrawControls(const float opacity)
 {
-    M_ComputeButtonLayout();
-    if (m_NumButtons == 0) {
-        return;
-    }
-    M_SyncButtonStates();
-
     const int32_t z = 0;
 
-    M_DrawDpad(z);
-
+    UI_BeginLayer(UI_LAYER_INTERFACE);
+    M_DrawDpad(z, opacity);
     for (int32_t i = 0; i < m_NumButtons; i++) {
         if (!m_Buttons[i].is_dpad) {
-            M_DrawButton(&m_Buttons[i], z);
+            M_DrawButton(&m_Buttons[i], z, opacity);
         }
     }
+    UI_EndLayer(UI_LAYER_INTERFACE);
+}
+
+// Draws the controls over the finished picture and the bars around it. The
+// fades are part of the picture, so the controls take on how dark those are.
+static void M_DrawControlsOverWindow(void)
+{
+    const float opacity =
+        g_Config.input.touch_opacity * UI_GetInterfaceVisibility();
+    UI_ClearDraw();
+    if (!m_Visible || opacity <= 0.0f) {
+        return;
+    }
+    M_DrawControls(opacity);
+    Output_SetOrthoSpace(VIEWPORT_WINDOW);
+    UI_Draw();
+    Output_Flush();
+    Output_SetOrthoSpace(VIEWPORT_UI);
 }
 
 bool TouchOverlay_HasAnyFingerDown(void)
@@ -741,9 +771,19 @@ void TouchOverlay_Draw(void)
     if (!m_Visible) {
         return;
     }
-    UI_BeginLayer(UI_LAYER_INTERFACE);
-    M_DrawControls();
-    UI_EndLayer(UI_LAYER_INTERFACE);
+    M_ComputeButtonLayout();
+    if (m_NumButtons == 0) {
+        return;
+    }
+    M_SyncButtonStates();
+
+    // The interface is drawn inside the bars, so where there are any, the
+    // controls wait until the picture is in the window.
+    if (Viewport_HasBars()) {
+        TRX_GL_Renderer_DrawOverWindow(M_DrawControlsOverWindow);
+    } else {
+        M_DrawControls(g_Config.input.touch_opacity);
+    }
 }
 
 bool TouchOverlay_ProcessEvent(const SDL_Event *const event)
