@@ -43,6 +43,7 @@ static RGB_F m_WaterColor = {};
 static float m_DepthFactor = 0.0f;
 static float m_DepthUnits = 0.0f;
 
+static VIEWPORT_SPACE m_OrthoSpace = VIEWPORT_UI;
 static const ROOM *m_CurrentRoom = nullptr;
 static VIEWPORT_RECT m_ObjectScissor = {};
 static bool m_ObjectScissorEnabled = false;
@@ -352,12 +353,17 @@ void Output_GetPerspProjectionMatrix(GLfloat output[][4])
     output[3][3] = 0.0f;
 }
 
+void Output_SetOrthoSpace(const VIEWPORT_SPACE space)
+{
+    m_OrthoSpace = space;
+}
+
 void Output_GetOrthoProjectionMatrix(GLfloat output[][4])
 {
     const float left = 0.0f;
     const float top = 0.0f;
-    const float right = Viewport_GetWidth(VIEWPORT_UI);
-    const float bottom = Viewport_GetHeight(VIEWPORT_UI);
+    const float right = Viewport_GetWidth(m_OrthoSpace);
+    const float bottom = Viewport_GetHeight(m_OrthoSpace);
     const float near = OUTPUT_UI_NEAR_Z;
     const float far = OUTPUT_UI_FAR_Z;
 
