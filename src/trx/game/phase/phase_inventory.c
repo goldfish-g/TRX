@@ -68,6 +68,17 @@ static void M_AdjustMusicVolume(const M_PRIV *const p)
     Sound_UpdateEffects();
 }
 
+// Takes the picture of the game behind the menu again once its size has changed.
+static void M_FollowWindowSize(const M_PRIV *const p)
+{
+    if (p->mode == INV_TITLE_MODE || !Output_Overlay_IsGameSnapshotStale()) {
+        return;
+    }
+    Output_SetInventoryLightingMode(false);
+    Output_Overlay_CaptureGameSnapshot();
+    Output_SetInventoryLightingMode(true);
+}
+
 // The entry the menu opens on: the gym's on the title of a game that asks for
 // it, and otherwise the one asked for, which is asked for once.
 static OBJECT_ID M_TakeRequestedObject(const M_PRIV *const p)
@@ -175,6 +186,7 @@ static PHASE_CONTROL M_Control(PHASE *const phase)
     if (Shell_IsExiting()) {
         return M_Leave(p, (GF_COMMAND) { .action = GF_EXIT_GAME });
     }
+    M_FollowWindowSize(p);
 
     if (g_Config.gameplay.enable_timer_in_inventory
         && !(Game_IsInGym() && Gym_TrackManager_HasStats(GYM_TRACK_ASSAULT))) {
