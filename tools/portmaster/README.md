@@ -14,8 +14,8 @@ or the original discs.
 
 - A handheld with [PortMaster](https://portmaster.games), a 64-bit ARM
   processor and OpenGL ES 3.0. Its system must have glibc 2.28 or newer, as
-  current versions of muOS, ArkOS, ROCKNIX and Knulli do. Tried on the
-  Anbernic RG34SP with muOS.
+  current versions of muOS, ArkOS, ROCKNIX and Knulli do. The first
+  release was tried on the Anbernic RG34SP with muOS.
 - About 400 MB on the card, and room for your games.
 - Your own copies of the games.
 
