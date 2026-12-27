@@ -461,9 +461,11 @@ static void M_Interpolate(
         M_ScaleZ(result, scale);
     }
 
-    result->_03 = (int32_t)llround(m1->_03 + (m2->_03 - m1->_03) * rate);
-    result->_13 = (int32_t)llround(m1->_13 + (m2->_13 - m1->_13) * rate);
-    result->_23 = (int32_t)llround(m1->_23 + (m2->_23 - m1->_23) * rate);
+    // The world matrix holds a position times 1 << W2V_SHIFT, which needs more
+    // than 32 bits from 128 squares on.
+    result->_03 = llround(m1->_03 + (m2->_03 - m1->_03) * rate);
+    result->_13 = llround(m1->_13 + (m2->_13 - m1->_13) * rate);
+    result->_23 = llround(m1->_23 + (m2->_23 - m1->_23) * rate);
 }
 
 void Matrix_Mul3x3_M(
