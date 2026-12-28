@@ -293,8 +293,9 @@ static void M_ImageCandidates_Free(M_IMAGE_CACHE_ENTRY *const e)
     Memory_FreePointer(&e->scan_path);
 }
 
-// TRX has the title of the first game in one shape only, 16:9. Beside it lies the
-// original title widened at the sides, whose middle is the original 4:3 picture.
+// TRX has the title of the first game in one shape only, 16:9. Beside it lies
+// the original title widened at the sides, whose middle is the original 4:3
+// picture.
 static void M_ImageCandidates_AddOriginalTitle(
     VECTOR *const candidates, const char *const dir_path,
     const char *const file_name)

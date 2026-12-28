@@ -68,7 +68,8 @@ static void M_AdjustMusicVolume(const M_PRIV *const p)
     Sound_UpdateEffects();
 }
 
-// Takes the picture of the game behind the menu again once its size has changed.
+// Takes the picture of the game behind the menu again once its size has
+// changed.
 static void M_FollowWindowSize(const M_PRIV *const p)
 {
     if (p->mode == INV_TITLE_MODE || !Output_Overlay_IsGameSnapshotStale()) {

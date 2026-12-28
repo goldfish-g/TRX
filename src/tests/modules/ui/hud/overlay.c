@@ -213,6 +213,11 @@ int32_t Viewport_GetHeight(const VIEWPORT_SPACE space)
     return 480;
 }
 
+VIEWPORT_RECT Viewport_GetRect(const VIEWPORT_SPACE space)
+{
+    return (VIEWPORT_RECT) { .w = 640, .h = 480 };
+}
+
 void UI_Text_Draw(
     const char *const text, const float x, const float y,
     const UI_TEXT_SETTINGS settings)
