@@ -171,6 +171,10 @@ static int32_t m_SelectedPosition = -1;
 static bool m_WasVisibleBeforeSelection = false;
 static int32_t m_SelectionFingerCount = 0;
 
+// Whether a finger anywhere on the screen counts as a tap, and one came down.
+static bool m_AreTapsWanted = false;
+static bool m_HasTap = false;
+
 // Dark centre of each button.
 static const RGBA_8888 m_DiscNormal = { .r = 30, .g = 30, .b = 30, .a = 120 };
 static const RGBA_8888 m_DiscActive = { .r = 30, .g = 30, .b = 30, .a = 210 };
@@ -717,6 +721,7 @@ static void M_HandleFingerDown(const SDL_TouchFingerEvent *const ev)
         return;
     }
 
+    m_HasTap = m_AreTapsWanted;
     M_FINGER_STATE *finger = M_AllocFinger();
     if (finger == nullptr) {
         return;
@@ -835,6 +840,19 @@ bool TouchOverlay_HasAnyFingerDown(void)
         }
     }
     return false;
+}
+
+void TouchOverlay_SetTapsWanted(const bool wanted)
+{
+    m_AreTapsWanted = wanted;
+    m_HasTap = false;
+}
+
+bool TouchOverlay_TakeTap(void)
+{
+    const bool result = m_HasTap;
+    m_HasTap = false;
+    return result;
 }
 
 void TouchOverlay_Init(void)
