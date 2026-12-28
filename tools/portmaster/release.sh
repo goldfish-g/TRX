@@ -14,13 +14,13 @@
 # repository carries, and which the build takes its version from.
 set -euo pipefail
 
-name=1.13-r2
+name=1.13-r3
 repo=goldfish-g/TRX
 # The consoles this package was tried on; empty for a new one.
 tried_on=
 
 tag="portmaster-$name"
-title="TRX 1.13 for PortMaster handhelds (r2)"
+title="TRX 1.13 for PortMaster handhelds (r3)"
 zip="trx-portmaster-$name.zip"
 
 port_dir="$(cd "$(dirname "$0")" && pwd)"
