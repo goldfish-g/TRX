@@ -14,6 +14,7 @@
 #include <trx/game/objects/ids.h>
 #include <trx/game/ui/common.h>
 #include <trx/game/ui/text.h>
+#include <trx/game/ui/touch_overlay.h>
 #include <trx/game/viewport.h>
 #include <trx/version.h>
 
@@ -175,6 +176,16 @@ int32_t Viewport_GetWidth(const VIEWPORT_SPACE space)
 int32_t Viewport_GetHeight(const VIEWPORT_SPACE space)
 {
     return 480;
+}
+
+VIEWPORT_RECT Viewport_GetRect(const VIEWPORT_SPACE space)
+{
+    return (VIEWPORT_RECT) { .w = 640, .h = 480 };
+}
+
+float TouchOverlay_GetTopCenterBottom(void)
+{
+    return 0.0f;
 }
 
 void UI_InitText(void)

@@ -100,8 +100,7 @@ static void M_MeasureRegion(
         h += (count - 1) * M_SPACING * scale;
     }
     *out_w = w + 2.0f * M_PAD_X * scale;
-    *out_h =
-        h + (count > 0 ? M_GetPaddingTop(region) : M_PAD_Y * scale)
+    *out_h = h + (count > 0 ? M_GetPaddingTop(region) : M_PAD_Y * scale)
         + M_PAD_Y * scale;
 }
 
