@@ -416,6 +416,7 @@ static bool M_CustomUpdate(INPUT_STATE *const result, const INPUT_LAYOUT layout)
 {
     result->menu_confirm |= M_IsHeld(layout, INPUT_ROLE_ACTION);
     result->menu_back |= M_IsHeld(layout, INPUT_ROLE_JUMP);
+    result->menu_skip |= TouchOverlay_TakeTap();
     return true;
 }
 

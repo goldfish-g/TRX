@@ -7,6 +7,7 @@
 #include <trx/game/output.h>
 #include <trx/game/shell.h>
 #include <trx/game/ui/takeover.h>
+#include <trx/game/ui/touch_overlay.h>
 
 // The picture is timed, faded and skipped by a script, which ends it with a
 // choice. Without one the picture is skipped.
@@ -57,12 +58,15 @@ static PHASE_CONTROL M_Start(PHASE *const phase)
             .gf_cmd = { .action = GF_NOOP },
         };
     }
+    // Nothing on the screen says what to press, so a tap anywhere will do.
+    TouchOverlay_SetTapsWanted(true);
     return (PHASE_CONTROL) {};
 }
 
 static void M_End(PHASE *const phase)
 {
     M_PRIV *const p = phase->priv;
+    TouchOverlay_SetTapsWanted(false);
     if (p->is_held) {
         UI_Takeover_Release(UI_TAKEOVER_PICTURE);
         p->is_held = false;
