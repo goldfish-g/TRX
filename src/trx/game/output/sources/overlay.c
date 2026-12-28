@@ -554,6 +554,20 @@ static void M_DrawOp_BlackRectangle(const M_DRAW_OP *const base)
     Output_Quad_RenderWithBlend(p->renderer);
 }
 
+// Keep the whole picture on the screen. The smart fit crops the sides of a
+// picture that is wider than the screen, which on a phone held upright leaves
+// a narrow strip of it.
+static OUTPUT_QUAD_FIT_MODE M_GetImageFit(
+    const int32_t width, const int32_t height)
+{
+    const float ratio = (width / (float)height) / M_GetScreenAspectRatio();
+    if (ratio <= 1.0f) {
+        return OUTPUT_QUAD_FIT_SMART;
+    }
+    // Stretch a slight difference away, as the smart fit does.
+    return ratio <= 1.1f ? OUTPUT_QUAD_FIT_STRETCH : OUTPUT_QUAD_FIT_LETTERBOX;
+}
+
 static void M_DrawOp_Image(const M_DRAW_OP *const base)
 {
     const M_DRAW_OP_IMAGE *const op = (const M_DRAW_OP_IMAGE *)base;
@@ -580,8 +594,8 @@ static void M_DrawOp_Image(const M_DRAW_OP *const base)
         p->image.renderer, g_Config.visuals.background_brightness);
     if (op->use_fit) {
         Output_Quad_SetFit(
-            p->image.renderer, OUTPUT_QUAD_FIT_SMART, (float)op->width,
-            (float)op->height);
+            p->image.renderer, M_GetImageFit(op->width, op->height),
+            (float)op->width, (float)op->height);
     } else {
         Output_Quad_ClearFit(p->image.renderer);
     }
