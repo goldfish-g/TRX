@@ -67,6 +67,10 @@ void Output_Overlay_DrawImageInBox(
     const char *file_name, OUTPUT_OVERLAY_BOX box, float opacity);
 void Output_Overlay_CaptureSnapshot(void);
 void Output_Overlay_CaptureGameSnapshot(void);
+// Whether the picture has another size than when the game was last captured:
+// the phone was turned or unfolded, or the window resized. Drawing the snapshot
+// would stretch it to the new shape.
+bool Output_Overlay_IsGameSnapshotStale(void);
 void Output_Overlay_DrawSnapshot(float opacity);
 
 #define OUTPUT_OVERLAY_SNAPSHOT_SLOTS 4
