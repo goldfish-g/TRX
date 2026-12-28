@@ -14,6 +14,9 @@
 
 static int32_t M_ClampSamples(const int32_t samples)
 {
+    if (!TRX_GL_HAS_MULTISAMPLING) {
+        return 1;
+    }
     GLint max_samples = 1;
     glGetIntegerv(GL_MAX_SAMPLES, &max_samples);
     return MAX(1, MIN(samples, (int32_t)max_samples));
