@@ -32,6 +32,7 @@
 - Fixed the Share/Create and Options buttons of PlayStation controllers showing each other's names in the controls menu (#7080 / TRX1970)
 - Fixed touch buttons reacting beside the place where they are drawn when the picture has black bars around it
 - Fixed a resting finger pressing another touch button after the window changes its size, such as when the player turns a phone
+- Fixed the touch stick and the touch buttons lying on top of each other in a narrow window with a large touch size
 
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to
