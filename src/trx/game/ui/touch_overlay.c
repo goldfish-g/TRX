@@ -253,7 +253,8 @@ static float M_GetLift(
 }
 
 // Whether the buttons at the right have room at these sizes. Where they moved
-// up, they have to stay below those at the top.
+// up, they have to stay below the area in which those at the top react, or a
+// press on the highest one would open a menu as well.
 static bool M_TryFit(
     const float vw, const float vh, const float ref, M_TOUCH_FIT *const fit)
 {
@@ -274,11 +275,12 @@ static bool M_TryFit(
         float offset_x;
         float offset_y;
         M_GetDefOffset(def, &offset_x, &offset_y);
-        const float reach = (offset_y + def->radius) * btn_ref;
         if (def->anchor == M_ANCHOR_TOP_CENTER) {
-            top_bar = MAX(top_bar, reach);
+            const float reach =
+                def->radius * M_HIT_GENEROSITY + M_FINGER_RADIUS;
+            top_bar = MAX(top_bar, (offset_y + reach) * btn_ref);
         } else if (def->anchor == M_ANCHOR_BOTTOM_RIGHT) {
-            highest = MAX(highest, reach);
+            highest = MAX(highest, (offset_y + def->radius) * btn_ref);
         }
     }
     return highest + fit->lift <= vh - top_bar;
