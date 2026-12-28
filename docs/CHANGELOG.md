@@ -109,6 +109,9 @@
 - Fixed the lens flare showing through the walls of two rooms in Coastal Ruins (OG bug) (TRX2289)
 - Fixed one of the two lying skeletons in the Temple of Poseidon not waking up (OG bug) (TRX2285)
 
+**Web browsers**
+- Added a build of TRX for web browsers, for web pages that host the game (see BUILDING_FOR_WEB.md)
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
