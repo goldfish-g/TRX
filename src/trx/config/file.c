@@ -11,6 +11,7 @@
 #include <trx/core/subsystem.h>
 #include <trx/core/vfs.h>
 #include <trx/debug.h>
+#include <trx/game/shell/host.h>
 
 #include <string.h>
 
@@ -208,6 +209,9 @@ RESULT ConfigFile_Write(
 
     JSON_VALUE *const new_root = JSON_ValueFromObject(root_obj);
     const RESULT result = JSONFile_Write(default_path, new_root);
+    if (IS_OK(result)) {
+        Shell_Host_SyncStorage();
+    }
 
     JSON_ValueFree(new_root);
     return result;
