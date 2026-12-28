@@ -71,6 +71,7 @@
 - Fixed flare sparks, fire and smoke near Lara disappearing while she looks through the binoculars (#7251 / TRX2156)
 - Fixed some fast projectiles, such as the plasma balls of the Claw Mutants, stuttering at high frame rates
 - Fixed a stretched picture of the game behind the inventory, the pause screen and the save and load screens after the window changes its size
+- Fixed Lara and other animated models disappearing more than 128 squares away from the zero point of a level
 
 **Lara's movement**
 - Added an option to bring back the original TR4 flare jump and the keyhole and slot glitches when animated interactions are on (Gameplay → Fixes → Fix flare and keyhole glitches) (TRX2220)
