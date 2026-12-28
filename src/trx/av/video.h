@@ -50,4 +50,6 @@ void Video_SetPaused(VIDEO *video, bool paused);
 void Video_Start(VIDEO *video);
 void Video_Stop(VIDEO *video);
 void Video_PumpEvents(VIDEO *video);
+// Returns the time until the next frame is due, in seconds.
+double Video_GetTimeToNextFrame(const VIDEO *video);
 void Video_Close(VIDEO *video);

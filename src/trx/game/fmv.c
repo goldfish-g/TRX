@@ -28,6 +28,7 @@
 #include <trx/game/ui/touch_overlay.h>
 #include <trx/game/viewport.h>
 
+#include <math.h>
 #include <string.h>
 
 typedef struct {
@@ -275,6 +276,9 @@ static RESULT M_Play(const char *const file_name)
         }
 
         Video_PumpEvents(video);
+        // Waits through the clock, so that a browser can play sound and take
+        // input between two frames.
+        Clock_Delay((int32_t)ceil(Video_GetTimeToNextFrame(video) * 1000.0));
 
         // At 60 FPS a tick lasts two frames, as it does in play, so the pause
         // screen draws a frame between two ticks before the next one.
