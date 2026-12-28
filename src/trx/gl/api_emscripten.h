@@ -44,6 +44,7 @@
 #define GL_MAX_TEXTURE_BUFFER_SIZE 0x8C2B
 #define GL_TIME_ELAPSED 0x88BF
 #define GL_TEXTURE_MAX_ANISOTROPY_EXT 0x84FE
+#define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 0x84FF
 #define GL_GEOMETRY_SHADER 0x8DD9
 #define GL_MULTISAMPLE 0x809D
 #define GL_TEXTURE_2D_MULTISAMPLE 0x9100
@@ -132,6 +133,26 @@ static inline void TRX_GL_ES_GetIntegerv(GLenum pname, GLint *data)
 }
 
 #define glGetIntegerv TRX_GL_ES_GetIntegerv
+
+// A desktop driver takes its highest anisotropy for any value above it. The
+// browser refuses such a value and leaves the filter off, so it gets the
+// highest it offers.
+static inline void TRX_GL_ES_SamplerParameterf(
+    GLuint sampler, GLenum pname, GLfloat param)
+{
+    if (pname == GL_TEXTURE_MAX_ANISOTROPY_EXT) {
+        static GLfloat max_anisotropy = 0.0f;
+        if (max_anisotropy < 1.0f) {
+            glGetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &max_anisotropy);
+        }
+        if (max_anisotropy >= 1.0f && param > max_anisotropy) {
+            param = max_anisotropy;
+        }
+    }
+    glSamplerParameterf(sampler, pname, param);
+}
+
+#define glSamplerParameterf TRX_GL_ES_SamplerParameterf
 
 static inline void glTexBuffer(GLenum, GLenum, GLuint)
 {
