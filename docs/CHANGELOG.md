@@ -62,6 +62,7 @@
 - Changed `game.Level.script_path` and `Track:path()` to return a path in the game folder, such as `scripts/gym.lua`, instead of a path on the disk
 - Removed `trx.path.resolve`, `trx.path.resolve_all` and `trx.path.kinds` in favor of `trx.files`
 - Removed `trx.path.new`, `trx.path.trx_dir`, `trx.path.games_dir`, `trx.path.legacy_saves_dir` and the `%token%` text of paths
+- Fixed the game freezing before the title screen on slow devices, in games with scripts in many levels
 
 **TR3**
 - Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)

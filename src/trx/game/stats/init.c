@@ -20,6 +20,7 @@
 #include <trx/game/level/cache.h>
 #include <trx/game/level/format/format.h>
 #include <trx/game/lua.h>
+#include <trx/game/lua/guard.h>
 #include <trx/game/objects.h>
 #include <trx/game/objects/property.h>
 #include <trx/game/paths.h>
@@ -351,6 +352,8 @@ void Stats_CalculateMaxStats(void)
             Creature_Reset();
             Rules_Reset();
 
+            // No frame passes between the levels to reset the script budget.
+            LUA_Guard_Heartbeat();
             LUA_RunLevelScript(level);
 
             Inject_InitLevel(level, INJECTION_MODE_STATS);
