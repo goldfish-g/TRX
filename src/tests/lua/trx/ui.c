@@ -17,6 +17,7 @@
 #include <trx/game/ui/regions.h>
 #include <trx/game/ui/scaler.h>
 #include <trx/game/ui/text.h>
+#include <trx/game/ui/touch_overlay.h>
 #include <trx/game/viewport.h>
 
 #include <lauxlib.h>
@@ -202,6 +203,16 @@ int32_t Viewport_GetWidth(const VIEWPORT_SPACE space)
 int32_t Viewport_GetHeight(const VIEWPORT_SPACE space)
 {
     return m_ViewportH;
+}
+
+VIEWPORT_RECT Viewport_GetRect(const VIEWPORT_SPACE space)
+{
+    return (VIEWPORT_RECT) { .w = m_ViewportW, .h = m_ViewportH };
+}
+
+float TouchOverlay_GetTopCenterBottom(void)
+{
+    return 0.0f;
 }
 
 int main(void)

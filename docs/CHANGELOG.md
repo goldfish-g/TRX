@@ -34,6 +34,7 @@
 - Fixed a resting finger pressing another touch button after the window changes its size, such as when the player turns a phone
 - Fixed the touch stick and the touch buttons lying on top of each other in a narrow window with a large touch size
 - Fixed a tap beside the touch buttons not skipping full-screen pictures
+- Fixed the touch buttons covering the heading of the inventory
 
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to

@@ -5,6 +5,8 @@
 #include <trx/debug.h>
 #include <trx/game/ui/common.h>
 #include <trx/game/ui/scaler.h>
+#include <trx/game/ui/touch_overlay.h>
+#include <trx/game/viewport.h>
 
 // Maximum reservations per scene.
 #define M_MAX_SLOTS 64
@@ -57,6 +59,27 @@ static M_BOX m_Boxes[UI_REGION_NUMBER_OF];
 static M_BOX m_CenterBox;
 static M_BOX m_Area;
 
+// The room above a region's slots. The touch buttons at the top center push
+// what that region shows below them, or they would cover it.
+static float M_GetPaddingTop(const UI_REGION region)
+{
+    const float scale = UI_Scaler_GetTextScale();
+    const float padding = M_PAD_Y * scale;
+    if (region != UI_REGION_TOP_CENTER) {
+        return padding;
+    }
+    const VIEWPORT_RECT picture = Viewport_GetRect(VIEWPORT_TARGET);
+    const float covered = TouchOverlay_GetTopCenterBottom() - picture.y;
+    if (covered <= 0.0f || picture.h <= 0) {
+        return padding;
+    }
+    // The canvas starts below the cinematic bars, the picture above them.
+    return MAX(
+        padding,
+        covered * UI_GetCanvasHeight() / picture.h - UI_GetWorkingCanvasTop()
+            + M_SPACING * scale);
+}
+
 // The size of a region's slots stacked with their padding, in canvas units.
 static void M_MeasureRegion(
     const UI_REGION region, float *const out_w, float *const out_h)
@@ -77,7 +100,8 @@ static void M_MeasureRegion(
         h += (count - 1) * M_SPACING * scale;
     }
     *out_w = w + 2.0f * M_PAD_X * scale;
-    *out_h = h + 2.0f * M_PAD_Y * scale;
+    *out_h = h + (count > 0 ? M_GetPaddingTop(region) : M_PAD_Y * scale)
+        + M_PAD_Y * scale;
 }
 
 // Stacks the slots of a region down its box, each set across it as the region
@@ -87,7 +111,7 @@ static void M_LayoutRegion(const UI_REGION region, const M_BOX box)
     const float scale = UI_Scaler_GetTextScale();
     const float inner_x = box.x + M_PAD_X * scale;
     const float inner_w = box.w - 2.0f * M_PAD_X * scale;
-    float y = box.y + M_PAD_Y * scale;
+    float y = box.y + M_GetPaddingTop(region);
     for (int32_t i = 0; i < m_SlotCount; i++) {
         M_SLOT *const slot = &m_Slots[i];
         if (slot->region != region) {
