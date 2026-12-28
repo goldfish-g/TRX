@@ -92,6 +92,7 @@ typedef struct {
     char *path;
     int32_t width;
     int32_t height;
+    bool is_middle; // Only the middle of the file, in this shape.
 } M_IMAGE_CANDIDATE;
 
 typedef struct {
@@ -292,6 +293,30 @@ static void M_ImageCandidates_Free(M_IMAGE_CACHE_ENTRY *const e)
     Memory_FreePointer(&e->scan_path);
 }
 
+// TRX has the title of the first game in one shape only, 16:9. Beside it lies the
+// original title widened at the sides, whose middle is the original 4:3 picture.
+static void M_ImageCandidates_AddOriginalTitle(
+    VECTOR *const candidates, const char *const dir_path,
+    const char *const file_name)
+{
+    if (!String_EndsWith(dir_path, "games/tr1/images")
+        || !String_Equivalent(file_name, "title.webp")) {
+        return;
+    }
+    const char *const path =
+        String_FormatStatic("%s/title_og_alt.webp", dir_path);
+    if (FS_Exists(path)) {
+        Vector_Add(
+            candidates,
+            &(M_IMAGE_CANDIDATE) {
+                .path = Memory_DupStr(path),
+                .width = 4,
+                .height = 3,
+                .is_middle = true,
+            });
+    }
+}
+
 static void M_ImageCandidates_Scan(
     M_IMAGE_CACHE_ENTRY *const e, const char *const base_image_path)
 {
@@ -347,6 +372,7 @@ static void M_ImageCandidates_Scan(
         }
     }
     FS_CloseDirectory(dir_handle);
+    M_ImageCandidates_AddOriginalTitle(candidates, dir_path, file_name);
 
     for (int32_t i = 0; i < candidates->count; i++) {
         const M_IMAGE_CANDIDATE *const candidate = Vector_Get(candidates, i);
@@ -379,8 +405,25 @@ static const M_IMAGE_CANDIDATE *M_ImageCandidates_PickBest(
     return best_idx >= 0 ? &raw[best_idx] : nullptr;
 }
 
+static void M_Image_KeepMiddle(
+    IMAGE *const img, const int32_t shape_width, const int32_t shape_height)
+{
+    const int32_t width = img->height * shape_width / shape_height;
+    if (width >= img->width) {
+        return;
+    }
+    const int32_t left = (img->width - width) / 2;
+    for (int32_t y = 0; y < img->height; y++) {
+        memmove(
+            &img->data[y * width], &img->data[y * img->width + left],
+            width * sizeof(img->data[0]));
+    }
+    img->width = width;
+}
+
 static bool M_Image_LoadIntoTexture(
-    M_IMAGE_CACHE_ENTRY *const e, const char *const path)
+    M_IMAGE_CACHE_ENTRY *const e, const char *const path,
+    const M_IMAGE_CANDIDATE *const candidate)
 {
     ASSERT(e != nullptr);
     ASSERT(path != nullptr);
@@ -388,6 +431,9 @@ static bool M_Image_LoadIntoTexture(
     IMAGE *img = nullptr;
     if (!SHOULD(Image_CreateFromFile(path, &img))) {
         return false;
+    }
+    if (candidate != nullptr && candidate->is_middle) {
+        M_Image_KeepMiddle(img, candidate->width, candidate->height);
     }
 
     const int32_t width = img->width;
@@ -481,7 +527,7 @@ static bool M_ImageCache_Load(M_IMAGE_CACHE_ENTRY *const e)
         const bool already_loaded = e->loaded_path != nullptr
             && String_Equivalent(best->path, e->loaded_path);
         if (!already_loaded || !e->texture.initialized) {
-            if (M_Image_LoadIntoTexture(e, best->path)) {
+            if (M_Image_LoadIntoTexture(e, best->path, best)) {
                 char *prev = e->loaded_path;
                 e->loaded_path = Memory_DupStr(best->path);
                 Memory_FreePointer(&prev);
@@ -497,7 +543,7 @@ static bool M_ImageCache_Load(M_IMAGE_CACHE_ENTRY *const e)
     const bool already_loaded = e->loaded_path != nullptr
         && String_Equivalent(e->file_name, e->loaded_path);
     if (!already_loaded || !e->texture.initialized) {
-        if (M_Image_LoadIntoTexture(e, e->file_name)) {
+        if (M_Image_LoadIntoTexture(e, e->file_name, nullptr)) {
             char *prev = e->loaded_path;
             e->loaded_path = Memory_DupStr(e->file_name);
             Memory_FreePointer(&prev);
