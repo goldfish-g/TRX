@@ -116,7 +116,7 @@ void Console_ShowImpl(
 
     va_list va;
     va_start(va, fmt);
-    M_Emit(level, file, line, func, true, fmt, va);
+    M_Emit(level, file, line, func, m_IsOpened, fmt, va);
     va_end(va);
 }
 
