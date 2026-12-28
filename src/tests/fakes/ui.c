@@ -101,6 +101,11 @@ int32_t Viewport_GetHeight(const VIEWPORT_SPACE space)
     return m_ViewportHeight;
 }
 
+VIEWPORT_RECT Viewport_GetRect(const VIEWPORT_SPACE space)
+{
+    return (VIEWPORT_RECT) { .w = m_ViewportWidth, .h = m_ViewportHeight };
+}
+
 const char *Input_GetKeyName(
     const INPUT_BACKEND backend, const INPUT_LAYOUT layout,
     const INPUT_ROLE role, const int32_t slot)
@@ -194,6 +199,11 @@ void TouchOverlay_EnterSelectionMode(void)
 
 void TouchOverlay_ExitSelectionMode(void)
 {
+}
+
+float TouchOverlay_GetTopCenterBottom(void)
+{
+    return 0.0f;
 }
 
 // Include only the secret glyph family because the shipped game text defines
