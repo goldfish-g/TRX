@@ -22,6 +22,11 @@ bool TouchOverlay_ProcessEvent(const union SDL_Event *event);
 // Returns true if any finger is currently touching the screen.
 bool TouchOverlay_HasAnyFingerDown(void);
 
+// While taps are wanted, a finger that comes down anywhere on the screen is
+// one, on a button or beside them all. Taking it returns true once for each.
+void TouchOverlay_SetTapsWanted(bool wanted);
+bool TouchOverlay_TakeTap(void);
+
 // Metadata exposed to the input backend for default binding generation.
 int32_t TouchOverlay_GetPositionCount(void);
 INPUT_ROLE TouchOverlay_GetPositionDefaultRole(int32_t position);
