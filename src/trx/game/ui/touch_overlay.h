@@ -12,6 +12,10 @@ bool TouchOverlay_IsVisible(void);
 
 void TouchOverlay_Draw(void);
 
+// How far the buttons at the top center reach down the window, in pixels: what
+// is drawn there has to start below them. 0 while the buttons are not shown.
+float TouchOverlay_GetTopCenterBottom(void);
+
 // Returns true if the event was consumed by the touch overlay.
 bool TouchOverlay_ProcessEvent(const union SDL_Event *event);
 

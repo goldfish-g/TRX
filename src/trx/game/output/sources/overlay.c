@@ -92,6 +92,7 @@ typedef struct {
     char *path;
     int32_t width;
     int32_t height;
+    bool is_middle; // Only the middle of the file, in this shape.
 } M_IMAGE_CANDIDATE;
 
 typedef struct {
@@ -130,6 +131,9 @@ typedef struct {
     struct {
         OUTPUT_QUAD *renderer;
         M_SNAPSHOT_STATE state;
+        // The size the game was last captured at.
+        int32_t game_width;
+        int32_t game_height;
         M_SNAPSHOT_STATE slots[OUTPUT_OVERLAY_SNAPSHOT_SLOTS];
         bool slot_in_use[OUTPUT_OVERLAY_SNAPSHOT_SLOTS];
         // Counts the captures of the snapshot, so that its blur is redrawn
@@ -289,6 +293,31 @@ static void M_ImageCandidates_Free(M_IMAGE_CACHE_ENTRY *const e)
     Memory_FreePointer(&e->scan_path);
 }
 
+// TRX has the title of the first game in one shape only, 16:9. Beside it lies
+// the original title widened at the sides, whose middle is the original 4:3
+// picture.
+static void M_ImageCandidates_AddOriginalTitle(
+    VECTOR *const candidates, const char *const dir_path,
+    const char *const file_name)
+{
+    if (!String_EndsWith(dir_path, "games/tr1/images")
+        || !String_Equivalent(file_name, "title.webp")) {
+        return;
+    }
+    const char *const path =
+        String_FormatStatic("%s/title_og_alt.webp", dir_path);
+    if (FS_Exists(path)) {
+        Vector_Add(
+            candidates,
+            &(M_IMAGE_CANDIDATE) {
+                .path = Memory_DupStr(path),
+                .width = 4,
+                .height = 3,
+                .is_middle = true,
+            });
+    }
+}
+
 static void M_ImageCandidates_Scan(
     M_IMAGE_CACHE_ENTRY *const e, const char *const base_image_path)
 {
@@ -344,6 +373,7 @@ static void M_ImageCandidates_Scan(
         }
     }
     FS_CloseDirectory(dir_handle);
+    M_ImageCandidates_AddOriginalTitle(candidates, dir_path, file_name);
 
     for (int32_t i = 0; i < candidates->count; i++) {
         const M_IMAGE_CANDIDATE *const candidate = Vector_Get(candidates, i);
@@ -376,8 +406,25 @@ static const M_IMAGE_CANDIDATE *M_ImageCandidates_PickBest(
     return best_idx >= 0 ? &raw[best_idx] : nullptr;
 }
 
+static void M_Image_KeepMiddle(
+    IMAGE *const img, const int32_t shape_width, const int32_t shape_height)
+{
+    const int32_t width = img->height * shape_width / shape_height;
+    if (width >= img->width) {
+        return;
+    }
+    const int32_t left = (img->width - width) / 2;
+    for (int32_t y = 0; y < img->height; y++) {
+        memmove(
+            &img->data[y * width], &img->data[y * img->width + left],
+            width * sizeof(img->data[0]));
+    }
+    img->width = width;
+}
+
 static bool M_Image_LoadIntoTexture(
-    M_IMAGE_CACHE_ENTRY *const e, const char *const path)
+    M_IMAGE_CACHE_ENTRY *const e, const char *const path,
+    const M_IMAGE_CANDIDATE *const candidate)
 {
     ASSERT(e != nullptr);
     ASSERT(path != nullptr);
@@ -385,6 +432,9 @@ static bool M_Image_LoadIntoTexture(
     IMAGE *img = nullptr;
     if (!SHOULD(Image_CreateFromFile(path, &img))) {
         return false;
+    }
+    if (candidate != nullptr && candidate->is_middle) {
+        M_Image_KeepMiddle(img, candidate->width, candidate->height);
     }
 
     const int32_t width = img->width;
@@ -478,7 +528,7 @@ static bool M_ImageCache_Load(M_IMAGE_CACHE_ENTRY *const e)
         const bool already_loaded = e->loaded_path != nullptr
             && String_Equivalent(best->path, e->loaded_path);
         if (!already_loaded || !e->texture.initialized) {
-            if (M_Image_LoadIntoTexture(e, best->path)) {
+            if (M_Image_LoadIntoTexture(e, best->path, best)) {
                 char *prev = e->loaded_path;
                 e->loaded_path = Memory_DupStr(best->path);
                 Memory_FreePointer(&prev);
@@ -494,7 +544,7 @@ static bool M_ImageCache_Load(M_IMAGE_CACHE_ENTRY *const e)
     const bool already_loaded = e->loaded_path != nullptr
         && String_Equivalent(e->file_name, e->loaded_path);
     if (!already_loaded || !e->texture.initialized) {
-        if (M_Image_LoadIntoTexture(e, e->file_name)) {
+        if (M_Image_LoadIntoTexture(e, e->file_name, nullptr)) {
             char *prev = e->loaded_path;
             e->loaded_path = Memory_DupStr(e->file_name);
             Memory_FreePointer(&prev);
@@ -551,6 +601,20 @@ static void M_DrawOp_BlackRectangle(const M_DRAW_OP *const base)
     Output_Quad_RenderWithBlend(p->renderer);
 }
 
+// Keep the whole picture on the screen. The smart fit crops the sides of a
+// picture that is wider than the screen, which on a phone held upright leaves
+// a narrow strip of it.
+static OUTPUT_QUAD_FIT_MODE M_GetImageFit(
+    const int32_t width, const int32_t height)
+{
+    const float ratio = (width / (float)height) / M_GetScreenAspectRatio();
+    if (ratio <= 1.0f) {
+        return OUTPUT_QUAD_FIT_SMART;
+    }
+    // Stretch a slight difference away, as the smart fit does.
+    return ratio <= 1.1f ? OUTPUT_QUAD_FIT_STRETCH : OUTPUT_QUAD_FIT_LETTERBOX;
+}
+
 static void M_DrawOp_Image(const M_DRAW_OP *const base)
 {
     const M_DRAW_OP_IMAGE *const op = (const M_DRAW_OP_IMAGE *)base;
@@ -577,8 +641,8 @@ static void M_DrawOp_Image(const M_DRAW_OP *const base)
         p->image.renderer, g_Config.visuals.background_brightness);
     if (op->use_fit) {
         Output_Quad_SetFit(
-            p->image.renderer, OUTPUT_QUAD_FIT_SMART, (float)op->width,
-            (float)op->height);
+            p->image.renderer, M_GetImageFit(op->width, op->height),
+            (float)op->width, (float)op->height);
     } else {
         Output_Quad_ClearFit(p->image.renderer);
     }
@@ -991,6 +1055,8 @@ void Output_Overlay_CaptureGameSnapshot(void)
     }
 
     M_PRIV *const p = &m_Priv;
+    p->snapshot.game_width = Viewport_GetWidth(VIEWPORT_SCENE);
+    p->snapshot.game_height = Viewport_GetHeight(VIEWPORT_SCENE);
     p->snapshot.state.has_content = false;
 
     // The scene is resolved at VIEWPORT_SCENE's resolution, which is lower
@@ -1001,6 +1067,10 @@ void Output_Overlay_CaptureGameSnapshot(void)
     if (!p->snapshot.state.texture.initialized) {
         return;
     }
+
+    // A window that has just been resized is followed by the framebuffers only
+    // at the end of the frame.
+    TRX_GL_Renderer_SyncFboSizes();
 
     Interpolation_Disable();
     Output_SwitchViewport(VIEWPORT_GAME);
@@ -1018,6 +1088,15 @@ void Output_Overlay_CaptureGameSnapshot(void)
         p->snapshot.state.height);
     p->snapshot.state.has_content = true;
     p->snapshot.generation++;
+}
+
+bool Output_Overlay_IsGameSnapshotStale(void)
+{
+    const M_PRIV *const p = &m_Priv;
+    // An FMV cannot be captured without what is drawn over it.
+    return p->snapshot.game_width > 0 && !FMV_IsPlaying()
+        && (p->snapshot.game_width != Viewport_GetWidth(VIEWPORT_SCENE)
+            || p->snapshot.game_height != Viewport_GetHeight(VIEWPORT_SCENE));
 }
 
 int32_t Output_Overlay_CaptureSnapshotSlot(void)
