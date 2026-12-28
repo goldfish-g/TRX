@@ -55,6 +55,10 @@ int32_t Viewport_GetCenterX(VIEWPORT_SPACE space);
 int32_t Viewport_GetCenterY(VIEWPORT_SPACE space);
 VIEWPORT_RECT Viewport_GetRect(VIEWPORT_SPACE space);
 
+// Returns whether bars surround the picture, because of the aspect mode or the
+// borders. VIEWPORT_UI and VIEWPORT_WINDOW are the same picture without them.
+bool Viewport_HasBars(void);
+
 // Returns how many rasterized pixels the scene draws per pixel the player
 // sees, along one axis. Anything sized in the pixels the driver rasterizes
 // with, such as the line width, has to be multiplied by it to keep the width

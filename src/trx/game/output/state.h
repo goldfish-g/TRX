@@ -17,6 +17,10 @@ bool Output_IsSkyboxEnabled(void);
 int16_t Output_GetVerticalHalfFOV(int16_t fov_angle, FOV_MODE fov_mode);
 
 void Output_GetPerspProjectionMatrix(GLfloat output[][4]);
+
+// Selects the viewport the interface is laid out in: VIEWPORT_UI, except while
+// something is drawn over the whole window.
+void Output_SetOrthoSpace(VIEWPORT_SPACE space);
 void Output_GetOrthoProjectionMatrix(GLfloat output[][4]);
 
 void Output_SetTime(float time);

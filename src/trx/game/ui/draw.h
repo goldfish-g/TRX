@@ -194,6 +194,13 @@ void UI_ShutdownDraw(void);
 // Execute all scheduled UI draw operations in order.
 void UI_Draw(void);
 
+// Drops the scheduled UI draw operations.
+void UI_ClearDraw(void);
+
+// Returns how much of the interface layer shows through the fades drawn over it
+// so far this frame, from 0 to 1.
+float UI_GetInterfaceVisibility(void);
+
 // Draws the mask Lara looks through while she holds binoculars to her eyes,
 // over a level that is being played.
 void UI_DrawBinocularMask(void);
