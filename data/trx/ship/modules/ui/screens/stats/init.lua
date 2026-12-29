@@ -116,10 +116,7 @@ end
 -- moves the rows on show without building the box again. The screen ending
 -- stops it, and so does the box closing.
 local function follow(ctx, state)
-  local sources = {
-    trx.ui.signals.layout,
-    trx.signal.config("input.enable_touch_controls"),
-  }
+  local sources = { trx.ui.signals.layout }
   for _, key in ipairs(ROW_SETTINGS) do
     sources[#sources + 1] = trx.signal.config(key)
   end
@@ -202,8 +199,7 @@ local function fades_run(ctx)
 end
 
 -- Brings in the backdrop the screen stands on: the picture that ends the
--- game, or the style the player picked. A level's statistics show the level in
--- that style, or a picture where the game names one, such as after a movie.
+-- game, or the style the player picked.
 local function enter_backdrop(ctx, on_done)
   local style = ctx.is_final and "image"
     or trx.config.get("ui.stats_background_style")

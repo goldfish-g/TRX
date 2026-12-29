@@ -140,6 +140,28 @@ test("the box stays clear of the touch buttons on an upright screen", function()
   assert(lowest(960, 480, true) == lowest(960, 480, false))
 end)
 
+test("the box makes room when the touch buttons come up", function()
+  fake.set_screen_size(480, 960)
+  fake.set_tr_version(2)
+  fake.set_current_level(CAVES)
+  trx.config.set("input.enable_touch_controls", false)
+  fake.offer(STATS, { level = 1 })
+  local function first()
+    for _, op in ipairs(fake.scene()) do
+      local y = op:match("^text x=%-?%d+ y=(%-?%d+)")
+      if y ~= nil then
+        return tonumber(y)
+      end
+    end
+  end
+  local before = first()
+  trx.config.set("input.enable_touch_controls", true)
+  assert(first() < before, "the box stayed where it was")
+  finish()
+  trx.config.reset("input.enable_touch_controls")
+  fake.set_screen_size(640, 480)
+end)
+
 test("the bare look draws its names in capitals", function()
   fake.set_current_level(CAVES)
   fake.offer(STATS, { level = 1, is_bare = true })
