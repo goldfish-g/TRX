@@ -21,6 +21,10 @@ local ASSAULT_ROW_SPACING = 3.0
 
 local HINT_SCALE = 0.7
 
+-- How far down the box may reach where the touch buttons take up the foot of
+-- the screen, as a share of its height.
+local ABOVE_TOUCH = 0.8
+
 local function scrolls(state)
   return state.mode == Mode.ASSAULT and state.visible:get() < #state.rows
 end
@@ -308,6 +312,20 @@ local function bare_box(state, spacing)
   })
 end
 
+-- On a screen that is wider than high the box stands between the stick and the
+-- buttons. On one that is held upright they meet in the middle, over the box.
+local function touch_covers_foot()
+  return trx.ui.canvas.height > trx.ui.canvas.width
+    and trx.config.get("input.enable_touch_controls")
+end
+
+-- The top left corner of a box of the given size that ends above the buttons.
+local function above_touch(w, h)
+  local area = trx.ui.safe_area_for(w)
+  return area.x + math.max(0, area.width - w) / 2,
+    area.y + math.max(0, area.height * ABOVE_TOUCH - h)
+end
+
 function M.build(state)
   local box = layout(state)
   state.anchor_y = box.squeezed and 0.5 or state.look.window_y
@@ -324,6 +342,9 @@ end
 
 -- The box stands in the safe area at the look's height.
 function M.place(state)
+  if state.anchor_y == 1.0 and touch_covers_foot() then
+    return above_touch
+  end
   return { y = state.anchor_y }
 end
 

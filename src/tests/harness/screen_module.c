@@ -33,8 +33,14 @@
 #include <stdio.h>
 #include <string.h>
 
+#define M_SCREEN_W 640
+#define M_SCREEN_H 480
+
 // Counts logged errors, because the dispatcher continues after them.
 static int32_t m_ErrorCount = 0;
+
+static int32_t m_ScreenW = M_SCREEN_W;
+static int32_t m_ScreenH = M_SCREEN_H;
 
 static SHELL_MOD m_Mods[] = {
     {
@@ -53,6 +59,16 @@ static int M_FakeReset(lua_State *const L)
     FakeCalls_Reset();
     FakeInput_Reset();
     m_ErrorCount = 0;
+    m_ScreenW = M_SCREEN_W;
+    m_ScreenH = M_SCREEN_H;
+    return 0;
+}
+
+// fake.set_screen_size(width: integer, height: integer)
+static int M_FakeSetScreenSize(lua_State *const L)
+{
+    m_ScreenW = luaL_checkinteger(L, 1);
+    m_ScreenH = luaL_checkinteger(L, 2);
     return 0;
 }
 
@@ -243,6 +259,8 @@ static void M_PushFake(lua_State *const L)
     FakeInput_PushLua(L);
     lua_pushcfunction(L, M_FakeErrors);
     lua_setfield(L, -2, "errors");
+    lua_pushcfunction(L, M_FakeSetScreenSize);
+    lua_setfield(L, -2, "set_screen_size");
     lua_pushcfunction(L, M_FakeTick);
     lua_setfield(L, -2, "tick");
     lua_pushcfunction(L, M_FakeScene);
@@ -397,17 +415,17 @@ void UI_ShutdownText(void)
 
 int32_t Viewport_GetWidth(const VIEWPORT_SPACE space)
 {
-    return 640;
+    return m_ScreenW;
 }
 
 int32_t Viewport_GetHeight(const VIEWPORT_SPACE space)
 {
-    return 480;
+    return m_ScreenH;
 }
 
 VIEWPORT_RECT Viewport_GetRect(const VIEWPORT_SPACE space)
 {
-    return (VIEWPORT_RECT) { .w = 640, .h = 480 };
+    return (VIEWPORT_RECT) { .w = m_ScreenW, .h = m_ScreenH };
 }
 
 void UI_Text_Draw(

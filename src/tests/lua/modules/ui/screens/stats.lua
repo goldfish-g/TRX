@@ -116,6 +116,30 @@ test("the later games count the hours too", function()
   finish()
 end)
 
+test("the box stays clear of the touch buttons on an upright screen", function()
+  -- How far down the last text of the box is, as a share of the screen.
+  local function lowest(w, h, touch)
+    fake.set_screen_size(w, h)
+    fake.set_tr_version(2)
+    fake.set_current_level(CAVES)
+    trx.config.set("input.enable_touch_controls", touch)
+    fake.offer(STATS, { level = 1 })
+    local height = trx.ui.canvas.height
+    local result = 0
+    for _, op in ipairs(fake.scene()) do
+      local y = op:match("^text x=%-?%d+ y=(%-?%d+)")
+      result = math.max(result, tonumber(y or 0))
+    end
+    finish()
+    trx.config.reset("input.enable_touch_controls")
+    fake.set_screen_size(640, 480)
+    return result / height
+  end
+  assert(lowest(480, 960, false) > 0.85, "the box left the foot of the screen")
+  assert(lowest(480, 960, true) < 0.8, "the box stands under the buttons")
+  assert(lowest(960, 480, true) == lowest(960, 480, false))
+end)
+
 test("the bare look draws its names in capitals", function()
   fake.set_current_level(CAVES)
   fake.offer(STATS, { level = 1, is_bare = true })
