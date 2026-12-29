@@ -259,6 +259,7 @@ void Output_ApplyLevelSettings(void)
     Output_SetBackgroundColor(Level_GetBackgroundColor());
     Output_SetFogStart(Level_GetFogStart() * WALL_L);
     Output_SetFogEnd(Level_GetFogEnd() * WALL_L);
+    Output_SetNearLimit(Level_GetNearLimit());
 }
 
 void Output_DispatchLevelLoad(void)

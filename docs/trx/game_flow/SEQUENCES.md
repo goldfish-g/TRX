@@ -34,10 +34,14 @@ default game flow for examples.
   </tr>
   <tr valign="top">
     <td><code>level_stats</code></td>
-    <td colspan="2" align="center">N/A</td>
+    <td><code>background_path</code></td>
+    <td>String</td>
     <td>
         Displays the end of level statistics for the current level. In a Gym
-        level, this fades the screen to black.
+        level, this fades the screen to black.<br/>
+        The optional picture takes the place of the level behind the
+        statistics, in the style the player picked for them. Use it after a
+        movie, which leaves nothing of the level on the screen.
     </td>
   </tr>
   <tr valign="top">
@@ -107,6 +111,15 @@ default game flow for examples.
     <td>Double</td>
     <td>
       Number of seconds to do the fade-out animation, if enabled (default: 0.33).
+    </td>
+  </tr>
+  <tr valign="top">
+    <td><code>stats_backdrop</code></td>
+    <td>Boolean</td>
+    <td>
+      Shows the picture the way the statistics of a level show what is behind
+      them, such as in grey. Without a <code>path</code>, shows the level as
+      the player left it (default: false).
     </td>
   </tr>
   <tr valign="top">

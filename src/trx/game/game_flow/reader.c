@@ -64,6 +64,7 @@ typedef RESULT (*M_LOAD_ARRAY_FUNC)(
 
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleIntEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandlePictureEvent);
+static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleLevelStatsEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleTotalStatsEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleAddItemEvent);
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleRemoveItemEvent);
@@ -85,7 +86,6 @@ static M_SEQUENCE_EVENT_HANDLER m_SequenceEventHandlers[] = {
     { GFS_REMOVE_MEDIPACKS,  nullptr, nullptr },
     { GFS_REMOVE_BINOCULARS,  nullptr, nullptr },
     { GFS_LEVEL_COMPLETE,    nullptr, nullptr },
-    { GFS_LEVEL_STATS,       nullptr, nullptr },
     { GFS_EXIT_TO_TITLE,     nullptr, nullptr },
     { GFS_GLOBE_SELECT,      M_HandleGlobeSelectEvent, nullptr },
 
@@ -102,6 +102,7 @@ static M_SEQUENCE_EVENT_HANDLER m_SequenceEventHandlers[] = {
     // Special cases with custom handlers
     { GFS_LOADING_SCREEN,    M_HandlePictureEvent, nullptr },
     { GFS_DISPLAY_PICTURE,   M_HandlePictureEvent, nullptr },
+    { GFS_LEVEL_STATS,       M_HandleLevelStatsEvent, nullptr },
     { GFS_TOTAL_STATS,       M_HandleTotalStatsEvent, nullptr },
     { GFS_ADD_ITEM,          M_HandleAddItemEvent, nullptr },
     { GFS_ADD_SECRET_REWARD, M_HandleAddItemEvent, nullptr },
@@ -127,9 +128,14 @@ static const M_SETTING_KEY m_SettingKeys[] = {
       .setting = LEVEL_SETTING_##name_,                                        \
       .json_type = TVT_ENUM,                                                   \
       .json_param = ENUM_MAP_NAME(enum_) },
+#define X_SETTING_INT(name_, field_, fallback_)                                \
+    { .key = #field_,                                                          \
+      .setting = LEVEL_SETTING_##name_,                                        \
+      .json_type = TVT_S32 },
 #include <trx/game/level/settings.def>
 #undef X_SETTING
 #undef X_SETTING_ENUM
+#undef X_SETTING_INT
 };
 // clang-format on
 
@@ -502,6 +508,8 @@ static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandlePictureEvent)
         GF_DISPLAY_PICTURE_DATA *const event_data = extra_data;
         SHOULD(JSON_READ_D(io, "legal", &event_data->is_legal, false));
         SHOULD(JSON_READ_D(io, "credit", &event_data->is_credit, false));
+        SHOULD(JSON_READ_D(
+            io, "stats_backdrop", &event_data->is_stats_backdrop, false));
         const double default_display_time = event->type == GFS_LOADING_SCREEN
             ? M_LOADING_SCREEN_DISPLAY_TIME
             : M_DISPLAY_PICTURE_DISPLAY_TIME;
@@ -532,12 +540,15 @@ fail:
     return 0;
 }
 
-static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleTotalStatsEvent)
+// Reads the picture that statistics stand on into the event.
+static int32_t M_ReadStatsBackground(
+    const M_CONTEXT *const ctx, GF_SEQUENCE_EVENT *const event,
+    void *const extra_data, const bool is_optional)
 {
     JSON_READ_IO *const io = ctx->io;
     char *expanded_path = nullptr;
     SHOULD(M_ReadPath(
-        io, "background_path", false, GAME_DYNAMIC_PATH_IMAGE_FILE,
+        io, "background_path", is_optional, GAME_DYNAMIC_PATH_IMAGE_FILE,
         &expanded_path, event == nullptr));
     if (expanded_path == nullptr) {
         if (event != nullptr) {
@@ -553,6 +564,16 @@ static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleTotalStatsEvent)
     const int32_t out_size = strlen(expanded_path) + 1;
     Memory_FreePointer(&expanded_path);
     return out_size;
+}
+
+static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleLevelStatsEvent)
+{
+    return M_ReadStatsBackground(ctx, event, extra_data, true);
+}
+
+static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleTotalStatsEvent)
+{
+    return M_ReadStatsBackground(ctx, event, extra_data, false);
 }
 
 static M_DECLARE_SEQUENCE_EVENT_HANDLER_FUNC(M_HandleAddItemEvent)

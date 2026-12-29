@@ -474,6 +474,7 @@ lights its font.
     - <a id="ui.PictureContext.can_cross_fade_in" name="ui.PictureContext.can_cross_fade_in"></a>**`can_cross_fade_in`**: boolean. Whether the picture may fade in from the frame shown before it, rather than from black. *(read-only)*
     - <a id="ui.PictureContext.is_legal" name="ui.PictureContext.is_legal"></a>**`is_legal`**: boolean. Whether the picture is a legal notice, which the Legal screens setting hides. *(read-only)*
     - <a id="ui.PictureContext.is_loading" name="ui.PictureContext.is_loading"></a>**`is_loading`**: boolean. Whether the picture shows while a level loads. *(read-only)*
+    - <a id="ui.PictureContext.is_stats_backdrop" name="ui.PictureContext.is_stats_backdrop"></a>**`is_stats_backdrop`**: boolean. Whether the picture is drawn as the statistics of a level draw what is behind them, and shows the level itself where there is no picture. *(read-only)*
 
 - <a id="ui.MenuContext" name="ui.MenuContext"></a>[lua]`trx.ui.MenuContext`
 
@@ -876,7 +877,7 @@ lights its font.
     - <a id="ui.layers.fade.settings.fill" name="ui.layers.fade.settings.fill"></a>**`fill`** ([trx.math.Color](MATH.md#math.Color), optional). The colour that the layer holds.
     - <a id="ui.layers.fade.settings.snapshot" name="ui.layers.fade.settings.snapshot"></a>**`snapshot`** (boolean, optional). Whether the layer holds the frame on screen now, in place of a colour.
     - <a id="ui.layers.fade.settings.backdrop" name="ui.layers.fade.settings.backdrop"></a>**`backdrop`** (string, optional). The backdrop style that the layer holds, in place of a colour, by the names that the `ui.stats_background_style` setting takes.
-    - <a id="ui.layers.fade.settings.path" name="ui.layers.fade.settings.path"></a>**`path`** (string, optional). The picture of an `image` backdrop, as [`trx.ui.primitive.background`](#ui.primitive.background) takes it.
+    - <a id="ui.layers.fade.settings.path" name="ui.layers.fade.settings.path"></a>**`path`** (string, optional). The picture of an `image` backdrop, as [`trx.ui.primitive.background`](#ui.primitive.background) takes it. Another style draws the picture in place of the game behind it.
     - <a id="ui.layers.fade.settings.opacity" name="ui.layers.fade.settings.opacity"></a>**`opacity`** (number, optional). How opaque the layer starts, from `0` to `1`. `1` by default.
     - <a id="ui.layers.fade.settings.on_close" name="ui.layers.fade.settings.on_close"></a>**`on_close`** (function, optional). Runs once when the layer closes, for any reason. It receives the layer.
     - <a id="ui.layers.fade.settings.holds_screen" name="ui.layers.fade.settings.holds_screen"></a>**`holds_screen`** (boolean, optional). Whether the engine waits to start its next screen, or to exit, while the layer is open. `false` by default.

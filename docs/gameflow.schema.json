@@ -118,6 +118,10 @@
       "type": "number",
       "description": "The distance (in tiles) at which objects and the world are clipped away."
     },
+    "near_limit": {
+      "type": "integer",
+      "description": "How near to the camera the world is still drawn, in units. TR1X before 4.7 drew nothing nearer than 127. Omit for as near as possible."
+    },
     "fog_color": {
       "description": "Fog color (R, G, B) or `#RRGGBB`. 1.0 or `FF` means pass-through, 0.0 or `00` means completely black color.",
       "oneOf": [
@@ -283,6 +287,10 @@
           "minimum": 0,
           "maximum": 9,
           "description": "Keeps the TR4 amber lights dark until the given flip group is flipped. Omit for amber lights that pulse as soon as they are triggered."
+        },
+        "near_limit": {
+          "type": "integer",
+          "description": "How near to the camera the world is still drawn, in units. TR1X before 4.7 drew nothing nearer than 127. Omit for as near as possible."
         },
         "death_tile": {
           "type": "string",
@@ -606,6 +614,10 @@
       "properties": {
         "type": {
           "const": "level_stats"
+        },
+        "background_path": {
+          "description": "A picture to show behind the statistics in place of the level, in the style the player picked for them.",
+          "$ref": "#/$defs/path"
         }
       },
       "required": [
@@ -639,6 +651,10 @@
         },
         "path": {
           "$ref": "#/$defs/path"
+        },
+        "stats_backdrop": {
+          "description": "Shows the picture the way the level statistics show what is behind them. Without a path, shows the level as the player left it.",
+          "type": "boolean"
         },
         "display_time": {
           "type": "number"

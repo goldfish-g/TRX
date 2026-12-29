@@ -22,6 +22,10 @@
 // magnified back to the same rectangle at every one of those settings.
 #define REF_PERSP 381
 
+// How near to the camera the world is drawn, in units, unless a game or a
+// level says otherwise.
+#define OUTPUT_NEAR_LIMIT 20
+
 // The near and far planes of the orthographic view that the UI draws in.
 #define OUTPUT_UI_NEAR_Z 20
 #define OUTPUT_UI_FAR_Z 10000

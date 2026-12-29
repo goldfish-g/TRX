@@ -77,6 +77,9 @@ void Output_SetFogColor(RGBA_8888 color);
 void Output_SetFogStart(int32_t dist);
 void Output_SetFogEnd(int32_t dist);
 
+// How near to the camera the world is drawn, in units.
+int32_t Output_GetNearLimit(void);
+void Output_SetNearLimit(int32_t dist);
 int32_t Output_GetNearZ(void);
 int32_t Output_GetFarZ(void);
 

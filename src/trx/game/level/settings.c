@@ -43,9 +43,16 @@ static const M_SETTING_INFO m_Settings[LEVEL_SETTING_NUMBER_OF] = {
         M_DECLARED(field_),                                                    \
         .fallback = { .type = TVT_S32, .as_int = fallback_ },                  \
     },
+#define X_SETTING_INT(name_, field_, fallback_)                                \
+    [LEVEL_SETTING_##name_] = {                                                \
+        .type = TVT_S32,                                                       \
+        M_DECLARED(field_),                                                    \
+        .fallback = { .type = TVT_S32, .as_int = fallback_ },                  \
+    },
 #include <trx/game/level/settings.def>
 #undef X_SETTING
 #undef X_SETTING_ENUM
+#undef X_SETTING_INT
 };
 // clang-format on
 
@@ -246,4 +253,9 @@ GF_DEATH_TILE Level_GetDeathTile(void)
 {
     return (GF_DEATH_TILE)Level_GetEffectiveSetting(LEVEL_SETTING_DEATH_TILE)
         .as_int;
+}
+
+int32_t Level_GetNearLimit(void)
+{
+    return Level_GetEffectiveSetting(LEVEL_SETTING_NEAR_LIMIT).as_int;
 }

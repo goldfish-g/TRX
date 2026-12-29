@@ -6,6 +6,11 @@
 - Fixed the game closing at the start of a level that has a door at the edge of its room facing out of it
 - Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
 
+**Game flow**
+- Added an optional `background_path` to `level_stats`, a picture that takes the place of the level behind the statistics
+- Added an optional `stats_backdrop` to `display_picture`, which shows a picture, or the level as the player left it, the way the statistics show what is behind them
+- Added an optional `near_limit`, how near to the camera the world is still drawn, for levels built with TombATI or TR1X before 4.7
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**
