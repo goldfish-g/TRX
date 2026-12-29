@@ -34,6 +34,12 @@ static int32_t m_UVScrollTickPrev = 0;
 static int32_t m_UVScrollTickPeriod = 1;
 static int32_t m_UVRotateSpeed = 0;
 
+// The perspective matrix cuts at about half its near distance. That is how
+// near the world has been drawn since TR1X 4.7. A limit of a game's own is
+// where the picture is cut, as the engines before cut it.
+#define M_NEAR_PER_CUT 2.015f
+
+static int32_t m_NearLimit = OUTPUT_NEAR_LIMIT;
 static int32_t m_FogStart = 0;
 static int32_t m_FogEnd = 0;
 static RGBA_F m_FogColor = {};
@@ -121,9 +127,20 @@ void Output_SetTimeInGame(const float time)
     m_TimeInGame = time;
 }
 
+int32_t Output_GetNearLimit(void)
+{
+    return m_NearLimit;
+}
+
+void Output_SetNearLimit(const int32_t dist)
+{
+    m_NearLimit = dist;
+    CLAMP(m_NearLimit, 1, WALL_L);
+}
+
 int32_t Output_GetNearZ(void)
 {
-    return 20 << W2V_SHIFT;
+    return m_NearLimit << W2V_SHIFT;
 }
 
 int32_t Output_GetFarZ(void)
@@ -328,7 +345,9 @@ void Output_GetPerspProjectionMatrix(GLfloat output[][4])
     M_GetFocalLengths(
         Camera_GetInterpolatedFOV(), Viewport_GetFOVMode(), aspect, &f_x, &f_y);
 
-    const float near_z = Output_GetNearZ();
+    const float near_z = m_NearLimit == OUTPUT_NEAR_LIMIT
+        ? Output_GetNearZ()
+        : Output_GetNearZ() * M_NEAR_PER_CUT;
     const float far_z = Output_GetFarZ();
     const float res_z = 0.99 * near_z * far_z / (far_z - near_z);
 

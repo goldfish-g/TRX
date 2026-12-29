@@ -401,6 +401,7 @@ M_GF_HANDLER(M_HandlePicture)
         .loading_pic = event->type == GFS_LOADING_SCREEN
             && !M_IsBeforeFMV(sequence, event_idx),
         .is_legal = data->is_legal,
+        .is_stats_backdrop = data->is_stats_backdrop,
         .block_cross_fade_in = is_after_fmv,
     });
     gf_cmd = PhaseExecutor_Run(phase);
@@ -538,6 +539,7 @@ M_GF_HANDLER(M_HandleLevelStats)
                               LUA_ARG_LEVEL(level));
     m_IsLevelEnding = true;
     PHASE *const phase = Phase_Stats_Create((PHASE_STATS_ARGS) {
+        .background_path = sequence->events[event_idx].data,
         .level_num = -1,
         .show_final_stats = false,
         .use_bare_style = g_Config.ui.stats.style == STATS_STYLE_BARE,

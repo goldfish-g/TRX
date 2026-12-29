@@ -20,6 +20,16 @@ local BAR = {
 -- How long the screen stays black after the picture has faded out.
 local HOLD_TICKS = 3
 
+-- Puts up the picture as the statistics of a level show what is behind them,
+-- in the style the player picked. Without a picture it is the level itself, as
+-- the player left it.
+local function push_stats_backdrop(fades, ctx)
+  fades:fade({
+    backdrop = trx.config.get("ui.stats_background_style"),
+    path = ctx.background,
+  })
+end
+
 -- Draws the picture and returns its main layer. A game script that adds to a
 -- picture calls this from a definition of its own.
 ---@param ctx trx.ui.PictureContext
@@ -36,10 +46,14 @@ function M.open(ctx)
 
   -- A loading picture hands over only once it has been drawn, so that what
   -- the level blends from is the picture.
-  local show = fade.screen(ctx):show({
+  local fades = fade.screen(ctx)
+  if ctx.is_stats_backdrop then
+    push_stats_backdrop(fades, ctx)
+  end
+  local show = fades:show({
     layer = ctx.can_cross_fade_in and { snapshot = true } or nil,
     skip = trx.input.SkipContext.TO_SCREEN,
-    leave = function(fades)
+    leave = function()
       if not ctx.is_loading then
         fades:leave({ ticks = ctx.fade_out_ticks, hold = HOLD_TICKS })
       elseif drawn then
@@ -62,7 +76,9 @@ function M.open(ctx)
         return trx.ui.canvas.width, trx.ui.canvas.height
       end,
       paint = function()
-        trx.ui.primitive.background(ctx.background)
+        if not ctx.is_stats_backdrop then
+          trx.ui.primitive.background(ctx.background)
+        end
         if not drawn then
           drawn = true
           if waiting then

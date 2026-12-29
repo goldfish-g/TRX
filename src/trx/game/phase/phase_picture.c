@@ -46,6 +46,7 @@ static PHASE_CONTROL M_Start(PHASE *const phase)
             .fade_out_ticks = M_ToTicks(p->args.fade_out_time),
             .is_loading = p->args.loading_pic,
             .is_legal = p->args.is_legal,
+            .is_stats_backdrop = p->args.is_stats_backdrop,
             .can_cross_fade_in = M_UsesCrossFadeIn(phase),
         });
     if (!p->is_held) {

@@ -12,9 +12,11 @@
 typedef enum {
 #define X_SETTING(name_, field_, type_, config_) LEVEL_SETTING_##name_,
 #define X_SETTING_ENUM(name_, field_, enum_, fallback_) LEVEL_SETTING_##name_,
+#define X_SETTING_INT(name_, field_, fallback_) LEVEL_SETTING_##name_,
 #include <trx/game/level/settings.def>
 #undef X_SETTING
 #undef X_SETTING_ENUM
+#undef X_SETTING_INT
     LEVEL_SETTING_NUMBER_OF,
 } LEVEL_SETTING;
 // clang-format on
@@ -53,3 +55,4 @@ bool Level_AreFogBulbsEnabled(void);
 float Level_GetFogStart(void);
 float Level_GetFogEnd(void);
 GF_DEATH_TILE Level_GetDeathTile(void);
+int32_t Level_GetNearLimit(void);

@@ -437,11 +437,14 @@ static void M_DrawMeshes(const M_PRIV *const p)
 {
     SceneCompositor_SetSamplerFilter(g_Config.rendering.texture_filter);
     Output_MeshShader_Bind(Output_GetMeshShader());
-    // A model on the canvas is lit by its own fog, not by the room's.
+    // A model on the canvas is lit by its own fog, not by the room's, and
+    // drawn as near as it stands.
     const int32_t old_fog_start = Output_GetFogStart();
     const int32_t old_fog_end = Output_GetFogEnd();
+    const int32_t old_near_limit = Output_GetNearLimit();
     Output_SetFogStart(20 * WALL_L);
     Output_SetFogEnd(100 * WALL_L);
+    Output_SetNearLimit(OUTPUT_NEAR_LIMIT);
 
     for (int32_t i = 0; i < p->scheduled_meshes->count; i++) {
         const OUTPUT_UI_MESH *const mesh = Vector_Get(p->scheduled_meshes, i);
@@ -535,6 +538,7 @@ static void M_DrawMeshes(const M_PRIV *const p)
 
     Output_SetFogStart(old_fog_start);
     Output_SetFogEnd(old_fog_end);
+    Output_SetNearLimit(old_near_limit);
     SceneCompositor_SetSamplerFilter(g_Config.rendering.ui_filter);
 }
 

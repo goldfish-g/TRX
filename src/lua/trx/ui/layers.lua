@@ -499,7 +499,7 @@ end
 ---@field fill? trx.math.Color The colour that the layer holds.
 ---@field snapshot? boolean Whether the layer holds the frame on screen now, in place of a colour.
 ---@field backdrop? string The backdrop style that the layer holds, in place of a colour, by the names that the `ui.stats_background_style` setting takes. <!--noref: ui.stats_background_style-->
----@field path? string The picture of an `image` backdrop, as `trx.ui.primitive.background` takes it. <!--noref: image-->
+---@field path? string The picture of an `image` backdrop, as `trx.ui.primitive.background` takes it. Another style draws the picture in place of the game behind it. <!--noref: image-->
 ---@field opacity? number How opaque the layer starts, from `0` to `1`. `1` by default.
 ---@field on_close? function Runs once when the layer closes, for any reason. It receives the layer.
 ---@field holds_screen? boolean Whether the engine waits to start its next screen, or to exit, while the layer is open. `false` by default.
@@ -530,9 +530,9 @@ function layers.fade(settings)
     if not raw_fade.is_backdrop(settings.backdrop) then
       error("unknown backdrop", 2)
     end
-    -- A picture draws over the whole screen, so only the other styles show
-    -- the game behind them.
-    if settings.backdrop ~= "image" or settings.path == nil then
+    -- A picture draws over the whole screen, so the game shows only without
+    -- one, and behind a pattern that comes in.
+    if settings.path == nil or settings.backdrop:find("^pattern") then
       raw_fade.capture_game()
     end
     layer._backdrop = settings.backdrop

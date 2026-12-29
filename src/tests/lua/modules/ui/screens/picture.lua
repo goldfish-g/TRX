@@ -110,6 +110,39 @@ test("a picture fades out after its time and ends", function()
   finish()
 end)
 
+-- Shows a picture the way the statistics show what is behind them.
+local function open_as_stats(background)
+  trx.config.set("visuals.enable_fade_effects", true)
+  assert(fake.offer(PICTURE, {
+    background = background,
+    display_ticks = DISPLAY,
+    fade_in_ticks = FADE_IN,
+    fade_out_ticks = FADE_OUT,
+    is_stats_backdrop = true,
+  }))
+end
+
+test("a picture in the look of the statistics is their backdrop", function()
+  local style = trx.config.get("ui.stats_background_style")
+  trx.config.set("ui.stats_background_style", "monochrome")
+  open_as_stats("picture.webp")
+  assert(has("^backdrop .*opacity=1.000 path=picture.webp"), "no backdrop")
+  assert(not has("^background "), "the picture was drawn over it")
+  assert(black() == 0xFF, "it did not start black")
+  ticks(FADE_IN + DISPLAY + FADE_OUT + HOLD)
+  assert(fake.take_choice(PICTURE) == CHOICE_CONFIRM, "it did not end")
+  finish()
+  assert(not has("^backdrop "), "the backdrop outlived the screen")
+  trx.config.set("ui.stats_background_style", style)
+end)
+
+test("without a picture it is the level that shows", function()
+  open_as_stats(nil)
+  assert(has("^backdrop .*opacity=1.000 path=%-"), "no backdrop")
+  assert(not has("^background "), "black was drawn over it")
+  finish()
+end)
+
 test("a skip fades out, and a second skip ends the picture", function()
   open(false, false)
   ticks(FADE_IN + 2)

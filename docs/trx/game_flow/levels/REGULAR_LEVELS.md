@@ -257,6 +257,14 @@ Following are each of the properties available within a level.
     </td>
   </tr>
   <tr valign="top">
+    <td><code>near_limit</code></td>
+    <td>Integer</td>
+    <td colspan="2">
+      Can be customized per level. See <a href="../GLOBAL_PROPERTIES.md#near-limit">the global property</a>
+      for details.
+    </td>
+  </tr>
+  <tr valign="top">
     <td><code>injections</code></td>
     <td>String array</td>
     <td colspan="2">

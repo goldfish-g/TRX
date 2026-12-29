@@ -64,6 +64,7 @@ typedef struct {
     int32_t height;
     float opacity;
     float desaturation;
+    RGB_F tint;
     bool flip_y;
     bool use_fit;
     bool use_box;
@@ -637,6 +638,7 @@ static void M_DrawOp_Image(const M_DRAW_OP *const base)
     Output_Quad_SetTextureSize(p->image.renderer, nullptr);
     Output_Quad_SetFilter(p->image.renderer, op->texture_filter);
     Output_Quad_SetDesaturation(p->image.renderer, op->desaturation);
+    Output_Quad_SetGlobalTint(p->image.renderer, op->tint);
     Output_Quad_SetBrightnessScale(
         p->image.renderer, g_Config.visuals.background_brightness);
     if (op->use_fit) {
@@ -655,7 +657,7 @@ static void M_DrawOp_Image(const M_DRAW_OP *const base)
 }
 
 static void M_DrawImageImpl(
-    const char *const file_name, const float intensity,
+    const char *const file_name, const float intensity, const RGB_F tint,
     const TEXTURE_FILTER texture_filter, const M_DRAW_OP_IMAGE *const settings)
 {
     if (!Output_Overlay_LoadImage(file_name)) {
@@ -673,6 +675,7 @@ static void M_DrawImageImpl(
             op.width = e->texture_width;
             op.height = e->texture_height;
             op.desaturation = intensity;
+            op.tint = tint;
             op.texture_filter = texture_filter;
             M_SCHEDULE_OP(M_DrawOp_Image, op);
             return;
@@ -978,7 +981,20 @@ RESULT Output_Overlay_GetImageSize(
 void Output_Overlay_DrawImage(const char *const file_name)
 {
     M_DrawImageImpl(
-        file_name, 0.0f, g_Config.rendering.upscaling_filter,
+        file_name, 0.0f, COLOR_RGB_F_WHITE, g_Config.rendering.upscaling_filter,
+        &(M_DRAW_OP_IMAGE) {
+            .opacity = 1.0f,
+            .flip_y = false,
+            .use_fit = true,
+        });
+}
+
+// Draws an image over the whole screen in the look of a backdrop.
+static void M_DrawImageTinted(
+    const char *const file_name, const float desaturation, const RGB_F tint)
+{
+    M_DrawImageImpl(
+        file_name, desaturation, tint, TEXTURE_FILTER_BILINEAR,
         &(M_DRAW_OP_IMAGE) {
             .opacity = 1.0f,
             .flip_y = false,
@@ -988,20 +1004,15 @@ void Output_Overlay_DrawImage(const char *const file_name)
 
 void Output_Overlay_DrawImageBilinear(const char *const file_name)
 {
-    M_DrawImageImpl(
-        file_name, 0.0f, TEXTURE_FILTER_BILINEAR,
-        &(M_DRAW_OP_IMAGE) {
-            .opacity = 1.0f,
-            .flip_y = false,
-            .use_fit = true,
-        });
+    M_DrawImageTinted(file_name, 0.0f, COLOR_RGB_F_WHITE);
 }
 
 void Output_Overlay_DrawImageMono(
     const char *const file_name, const float intensity)
 {
     M_DrawImageImpl(
-        file_name, intensity, g_Config.rendering.upscaling_filter,
+        file_name, intensity, COLOR_RGB_F_WHITE,
+        g_Config.rendering.upscaling_filter,
         &(M_DRAW_OP_IMAGE) {
             .opacity = 1.0f,
             .flip_y = false,
@@ -1014,7 +1025,7 @@ void Output_Overlay_DrawImageInBox(
     const float opacity)
 {
     M_DrawImageImpl(
-        file_name, 0.0f, g_Config.rendering.ui_filter,
+        file_name, 0.0f, COLOR_RGB_F_WHITE, g_Config.rendering.ui_filter,
         &(M_DRAW_OP_IMAGE) {
             .opacity = opacity,
             .flip_y = false,
@@ -1273,6 +1284,16 @@ void Output_Overlay_DrawBackground(
         break;
 
     default: {
+        if (image_path != nullptr) {
+            // The picture takes the place of the game behind the screen, in
+            // the same look, and comes in from black as pictures do.
+            const OUTPUT_BACKGROUND_TINT tint =
+                Output_Overlay_GetBackgroundTint(style, 1.0f);
+            M_DrawImageTinted(image_path, tint.desaturation, tint.tint);
+            Output_Overlay_DrawBlackRectangle(
+                1.0f - opacity * (1.0f - tint.black_opacity));
+            break;
+        }
         const OUTPUT_BACKGROUND_TINT tint =
             Output_Overlay_GetBackgroundTint(style, opacity);
         Output_Overlay_DrawSnapshotEx(&(OUTPUT_SNAPSHOT_SETTINGS) {

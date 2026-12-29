@@ -3,8 +3,8 @@
 // behavior is documented in docs/gameflow.schema.json.
 //
 // Names the game flow key, the game flow storage type, and the matching config
-// option. Use X_SETTING_ENUM for settings without a config source, with the
-// final argument as the fallback.
+// option. Use X_SETTING_ENUM and X_SETTING_INT for settings without a config
+// source, with the final argument as the fallback.
 
 X_SETTING(FOG_START,        fog_start,        float,   visuals.fog_start)
 X_SETTING(FOG_END,          fog_end,          float,   visuals.fog_end)
@@ -14,3 +14,6 @@ X_SETTING(FOG_BULBS,        fog_bulbs,        bool,    visuals.enable_fog_bulbs)
 X_SETTING(WATER_COLOR,      water_color,      RGB_888, visuals.water_color)
 
 X_SETTING_ENUM(DEATH_TILE,  death_tile,       GF_DEATH_TILE, GF_DEATH_TILE_LAVA)
+
+// How near to the camera the world is still drawn, in units.
+X_SETTING_INT(NEAR_LIMIT,   near_limit,       OUTPUT_NEAR_LIMIT)

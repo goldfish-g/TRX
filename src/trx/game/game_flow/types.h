@@ -33,6 +33,7 @@ typedef struct {
     char *path;
     bool is_legal;
     bool is_credit;
+    bool is_stats_backdrop;
     float display_time;
     float fade_in_time;
     float fade_out_time;
@@ -120,9 +121,11 @@ typedef struct {
     } field_;
 #define X_SETTING(name_, field_, type_, config_) M_SETTING(field_, type_)
 #define X_SETTING_ENUM(name_, field_, enum_, fallback_) M_SETTING(field_, int32_t)
+#define X_SETTING_INT(name_, field_, fallback_) M_SETTING(field_, int32_t)
 #include <trx/game/level/settings.def>
 #undef X_SETTING
 #undef X_SETTING_ENUM
+#undef X_SETTING_INT
 #undef M_SETTING
     char *sfx_path;
 } GF_LEVEL_SETTINGS;

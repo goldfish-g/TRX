@@ -84,6 +84,8 @@ void Output_Overlay_DrawSnapshotSlot(int32_t slot, float opacity);
 // Gives a slot back. Its texture is kept for the next capture.
 void Output_Overlay_FreeSnapshotSlot(int32_t slot);
 void Output_Overlay_DrawSnapshotEx(const OUTPUT_SNAPSHOT_SETTINGS *settings);
+// Draws what is behind a screen, in the given style: the game as it was
+// captured, or an image in its place.
 void Output_Overlay_DrawBackground(
     BACKGROUND_TYPE style, float opacity, const char *image_path);
 // Report the tint and opacity for a background style.

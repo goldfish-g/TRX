@@ -386,10 +386,11 @@ local TimedContext = h.class("ui.TimedContext", {
 
 ---The context of a picture, for `trx.ui.Screen.PICTURE`.
 ---@class (exact) trx.ui.PictureContext: trx.ui.TimedContext
----@trx.readonly background, can_cross_fade_in, is_legal, is_loading
+---@trx.readonly background, can_cross_fade_in, is_legal, is_loading, is_stats_backdrop
 ---@field background string? The picture, as `trx.ui.primitive.background` takes it, or `nil` for none.
 ---@field is_loading boolean Whether the picture shows while a level loads.
 ---@field is_legal boolean Whether the picture is a legal notice, which the Legal screens setting hides.
+---@field is_stats_backdrop boolean Whether the picture is drawn as the statistics of a level draw what is behind them, and shows the level itself where there is no picture.
 ---@field can_cross_fade_in boolean Whether the picture may fade in from the frame shown before it, rather than from black.
 local PictureContext = h.class("ui.PictureContext", {
   extends = "ui.TimedContext",
@@ -397,6 +398,7 @@ local PictureContext = h.class("ui.PictureContext", {
     background = background,
     is_loading = reported("is_loading"),
     is_legal = reported("is_legal"),
+    is_stats_backdrop = reported("is_stats_backdrop"),
     can_cross_fade_in = reported("can_cross_fade_in"),
   },
 })

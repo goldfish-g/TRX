@@ -148,6 +148,19 @@ remains distinct for each game.
   </tr>
   <tr valign="top">
     <td>
+      <a name="near-limit"></a>
+      <code>near_limit</code>
+    </td>
+    <td>Integer</td>
+    <td>
+      How near to the camera the world is still drawn, in units, of which a
+      tile has 1024. TombATI and TR1X before 4.7 drew nothing nearer than 127.
+      A level built with them can have a wall right in front of the camera
+      that only shows without this limit. Omit to draw as near as possible.
+    </td>
+  </tr>
+  <tr valign="top">
+    <td>
       <a name="enable-tr2-item-drops"></a>
       <code>enable_tr2_item_drops</code>
     </td>
