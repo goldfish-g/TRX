@@ -949,6 +949,19 @@ static bool M_IsDirty(const SCENE_SOURCE *const src, const SCENE_PASS pass)
     return false;
 }
 
+// Draws an image over the whole screen in the look of a backdrop.
+static void M_DrawImageTinted(
+    const char *const file_name, const float desaturation, const RGB_F tint)
+{
+    M_DrawImageImpl(
+        file_name, desaturation, tint, TEXTURE_FILTER_BILINEAR,
+        &(M_DRAW_OP_IMAGE) {
+            .opacity = 1.0f,
+            .flip_y = false,
+            .use_fit = true,
+        });
+}
+
 bool Output_Overlay_LoadImage(const char *const file_name)
 {
     if (file_name == nullptr || file_name[0] == '\0') {
@@ -982,19 +995,6 @@ void Output_Overlay_DrawImage(const char *const file_name)
 {
     M_DrawImageImpl(
         file_name, 0.0f, COLOR_RGB_F_WHITE, g_Config.rendering.upscaling_filter,
-        &(M_DRAW_OP_IMAGE) {
-            .opacity = 1.0f,
-            .flip_y = false,
-            .use_fit = true,
-        });
-}
-
-// Draws an image over the whole screen in the look of a backdrop.
-static void M_DrawImageTinted(
-    const char *const file_name, const float desaturation, const RGB_F tint)
-{
-    M_DrawImageImpl(
-        file_name, desaturation, tint, TEXTURE_FILTER_BILINEAR,
         &(M_DRAW_OP_IMAGE) {
             .opacity = 1.0f,
             .flip_y = false,

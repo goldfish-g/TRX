@@ -22,6 +22,11 @@
 
 #include <math.h>
 
+// The perspective matrix cuts at about half its near distance. That is how
+// near the world has been drawn since TR1X 4.7. A limit of a game's own is
+// where the picture is cut, as the engines before cut it.
+#define M_NEAR_PER_CUT 2.015f
+
 static float m_Time = 0.0f;
 static float m_TimeInGame = 0.0f;
 static bool m_ControlFrame = false;
@@ -33,11 +38,6 @@ static int32_t m_UVScrollTick = 0;
 static int32_t m_UVScrollTickPrev = 0;
 static int32_t m_UVScrollTickPeriod = 1;
 static int32_t m_UVRotateSpeed = 0;
-
-// The perspective matrix cuts at about half its near distance. That is how
-// near the world has been drawn since TR1X 4.7. A limit of a game's own is
-// where the picture is cut, as the engines before cut it.
-#define M_NEAR_PER_CUT 2.015f
 
 static int32_t m_NearLimit = OUTPUT_NEAR_LIMIT;
 static int32_t m_FogStart = 0;
