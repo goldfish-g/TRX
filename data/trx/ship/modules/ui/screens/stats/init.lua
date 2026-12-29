@@ -116,7 +116,10 @@ end
 -- moves the rows on show without building the box again. The screen ending
 -- stops it, and so does the box closing.
 local function follow(ctx, state)
-  local sources = { trx.ui.signals.layout }
+  local sources = {
+    trx.ui.signals.layout,
+    trx.signal.config("input.enable_touch_controls"),
+  }
   for _, key in ipairs(ROW_SETTINGS) do
     sources[#sources + 1] = trx.signal.config(key)
   end

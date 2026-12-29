@@ -6,6 +6,9 @@
 - Fixed the game closing at the start of a level that has a door at the edge of its room facing out of it
 - Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
 
+**UI**
+- Changed the statistics to stand above the touch buttons on a screen held upright
+
 **Game flow**
 - Added an optional `background_path` to `level_stats`, a picture that takes the place of the level behind the statistics
 - Added an optional `stats_backdrop` to `display_picture`, which shows a picture, or the level as the player left it, the way the statistics show what is behind them
