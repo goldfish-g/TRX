@@ -1,0 +1,749 @@
+INF | 2026-12-29 01:51:16.294 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.295 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.295 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.295 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.295 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.295 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.295 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+INF | 2026-12-29 01:51:16.302 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.302 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.302 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.304 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+INF | 2026-12-29 01:51:16.304 [game/shell/main.c:62:main] Starting TRX dev
+INF | 2026-12-29 01:51:16.304 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.304 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.304 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1 (priority 1)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.305 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.306 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr1' has invalid gameflow data
+INF | 2026-12-29 01:51:16.306 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.307 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.307 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1-ub (priority 2)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1 (priority 1)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.308 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.308 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr1-ub' has invalid gameflow data
+INF | 2026-12-29 01:51:16.308 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.309 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.309 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1-demo-pc (priority 2)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1 (priority 1)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.310 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.310 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr1-demo-pc' has invalid gameflow data
+INF | 2026-12-29 01:51:16.310 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.311 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.311 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.311 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.311 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.311 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1-level (priority 2)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr1 (priority 1)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.312 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.312 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr1-level' has invalid gameflow data
+INF | 2026-12-29 01:51:16.312 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.312 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.312 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.314 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+ERR | 2026-12-29 01:51:16.324 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'fmv/LOGO.AVI'
+ERR | 2026-12-29 01:51:16.324 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 2's 'path' is installed, starting with 'fmv/ANCIENT.AVI'
+ERR | 2026-12-29 01:51:16.324 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 3's 'path' is installed, starting with 'fmv/MODERN.AVI'
+ERR | 2026-12-29 01:51:16.324 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 4's 'path' is installed, starting with 'fmv/LANDING.AVI'
+ERR | 2026-12-29 01:51:16.324 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 5's 'path' is installed, starting with 'fmv/MS.AVI'
+ERR | 2026-12-29 01:51:16.325 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 6's 'path' is installed, starting with 'fmv/CRASH.AVI'
+ERR | 2026-12-29 01:51:16.325 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 7's 'path' is installed, starting with 'fmv/JEEP.AVI'
+ERR | 2026-12-29 01:51:16.325 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 8's 'path' is installed, starting with 'fmv/END.AVI'
+INF | 2026-12-29 01:51:16.325 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.325 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.325 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.326 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.326 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.326 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.326 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.327 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.327 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.327 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2-gm (priority 2)
+INF | 2026-12-29 01:51:16.327 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.327 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.327 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.335 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr2-gm' has invalid gameflow data
+INF | 2026-12-29 01:51:16.335 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.335 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.335 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2-level (priority 2)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.336 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.345 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr2-level' has invalid gameflow data
+INF | 2026-12-29 01:51:16.346 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.346 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.346 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr3 (priority 1)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.347 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.349 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr3' has invalid gameflow data
+INF | 2026-12-29 01:51:16.349 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.349 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.349 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr3-la (priority 2)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr3 (priority 1)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.350 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.351 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr3-la' has invalid gameflow data
+INF | 2026-12-29 01:51:16.351 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.352 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.352 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr3-level (priority 2)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr3 (priority 1)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.353 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.354 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr3-level' has invalid gameflow data
+INF | 2026-12-29 01:51:16.354 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.354 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.354 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr4 (priority 1)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.355 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.356 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr4' has invalid gameflow data
+INF | 2026-12-29 01:51:16.356 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.356 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.356 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 4)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 3)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr4-level (priority 2)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr4 (priority 1)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.357 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+WRN | 2026-12-29 01:51:16.358 [game/game_flow/reader.c:1364:GF_ValidateGame] Game 'tr4-level' has invalid gameflow data
+INF | 2026-12-29 01:51:16.358 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.358 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.358 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.360 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+INF | 2026-12-29 01:51:16.360 [game/shell/flow.c:128:M_SetupSDL] SDL version: 2.33.0
+DBG | 2026-12-29 01:51:16.375 [game/random.c:22:Random_SeedControl] 6466
+DBG | 2026-12-29 01:51:16.375 [game/random.c:34:Random_SeedDraw] 5686
+DBG | 2026-12-29 01:51:16.390 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module api.lua
+DBG | 2026-12-29 01:51:16.394 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module argparse.lua
+DBG | 2026-12-29 01:51:16.394 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module assault.lua
+DBG | 2026-12-29 01:51:16.394 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module camera.lua
+DBG | 2026-12-29 01:51:16.394 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module catalog.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module config.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module console.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module creatures.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module cutscenes.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module events.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module files.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module fx.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module game.lua
+DBG | 2026-12-29 01:51:16.397 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module games.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module inject.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module input.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/check.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/helpers.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/paint.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/themes.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module inventory.lua
+DBG | 2026-12-29 01:51:16.398 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module items.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module json.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module lara.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module locale.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module log.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module lua.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module math.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module mods.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module music.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module objects.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module overlay.lua
+DBG | 2026-12-29 01:51:16.399 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module path.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module query.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module random.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module rooms.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module rules.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module savegame.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module scene.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module signal.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module sound.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module stats.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module store.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module strings.lua
+DBG | 2026-12-29 01:51:16.400 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/layers.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/primitive.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/regions.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/screens.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/tween.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/bar.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/base.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/carousel.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/custom.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/digits.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/image.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/input_hint.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/label.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/layout.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/list.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/model.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/sleek_bar.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module waypoints.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module weapons.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module weather.lua
+DBG | 2026-12-29 01:51:16.401 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module zones.lua
+DBG | 2026-12-29 01:51:16.402 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/signatures.lua
+DBG | 2026-12-29 01:51:16.404 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script ui/console.lua
+DBG | 2026-12-29 01:51:16.404 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/clear.lua
+DBG | 2026-12-29 01:51:16.404 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/burn.lua
+DBG | 2026-12-29 01:51:16.404 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/copy.lua
+DBG | 2026-12-29 01:51:16.404 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/debug.lua
+DBG | 2026-12-29 01:51:16.405 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/die.lua
+DBG | 2026-12-29 01:51:16.405 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/disco.lua
+DBG | 2026-12-29 01:51:16.405 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/dry.lua
+DBG | 2026-12-29 01:51:16.405 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/easy_config.lua
+DBG | 2026-12-29 01:51:16.405 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/electric.lua
+DBG | 2026-12-29 01:51:16.405 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/end_level.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/exit_game.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/exit_to_title.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/flipmap.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/flood.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/fly.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/game.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/give.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/golden.lua
+DBG | 2026-12-29 01:51:16.406 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/heal.lua
+DBG | 2026-12-29 01:51:16.407 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/help.lua
+DBG | 2026-12-29 01:51:16.407 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/immune.lua
+DBG | 2026-12-29 01:51:16.407 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/inf_sprint.lua
+DBG | 2026-12-29 01:51:16.407 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/kill.lua
+DBG | 2026-12-29 01:51:16.407 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/load_game.lua
+DBG | 2026-12-29 01:51:16.408 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/lua.lua
+DBG | 2026-12-29 01:51:16.408 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_cutscene.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_demo.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_fmv.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/music.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/outfit.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_gym.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_level.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/restart_level.lua
+DBG | 2026-12-29 01:51:16.409 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/pos.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/rule.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/save_game.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/screenshot.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/secret.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/set.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/poison.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/set_health.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/sfx.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/spawn.lua
+DBG | 2026-12-29 01:51:16.410 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/speed.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/strings.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/teleport.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/test_text.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/trigger.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/version.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/winston.lua
+DBG | 2026-12-29 01:51:16.411 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/weather.lua
+INF | 2026-12-29 01:51:16.411 [game/shell/flow.c:222:M_PrepareSystem] Engine version: 2
+INF | 2026-12-29 01:51:16.411 [game/shell/flow.c:226:M_PrepareSystem] Game: tr2
+DBG | 2026-12-29 01:51:16.412 [core/json/util/file.c:77:JSONFile_Write] saving JSON to cfg/shell.json5
+INF | 2026-12-29 01:51:16.413 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.414 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.414 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.415 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+INF | 2026-12-29 01:51:16.418 [game/lara/skin/storage.c:498:M_LoadFrom] Reading outfit definitions from cfg/outfits.json5
+DBG | 2026-12-29 01:51:16.419 [config/common.c:114:Config_Read] Reading config
+DBG | 2026-12-29 01:51:16.419 [config/common.c:115:Config_Read]   default_path=cfg/TR2X.json5
+DBG | 2026-12-29 01:51:16.419 [config/common.c:116:Config_Read]   enforced_path=games/tr2/gameflow.json5
+INF | 2026-12-29 01:51:16.421 [game/input/backends/controller.c:471:M_FindController] 0 controllers
+ERR | 2026-12-29 01:51:16.421 [game/music/common.c:577:Music_Init] No music backend is available
+INF | 2026-12-29 01:51:16.423 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/run-mod-1280x800
+INF | 2026-12-29 01:51:16.424 [game/mods.c:479:GameMods_Mount] Mod bfg (/tmp/run-mod-1280x800/mods/bfg) applies to all games
+INF | 2026-12-29 01:51:16.424 [game/mods.c:479:GameMods_Mount] Mod own_title (/tmp/run-mod-1280x800/mods/own_title) applies to all games
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/run-mod-1280x800/games (priority 1000)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/run-mod-1280x800/screenshots (priority 1000, writable)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/run-mod-1280x800/saves (priority 1000, writable)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/run-mod-1280x800/cache (priority 1000, writable)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/own_title (priority 3)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/mods/bfg (priority 2)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/run-mod-1280x800/games/tr2 (priority 1)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/run-mod-1280x800/lua (priority 0)
+INF | 2026-12-29 01:51:16.424 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/run-mod-1280x800/cfg (priority 0, writable)
+INF | 2026-12-29 01:51:16.512 [gl/context.c:117:TRX_GL_Context_Attach] Attaching to window 0x5586f1483b50
+INF | 2026-12-29 01:51:16.531 [gl/context.c:147:TRX_GL_Context_Attach] OpenGL vendor string:   Mesa
+INF | 2026-12-29 01:51:16.531 [gl/context.c:148:TRX_GL_Context_Attach] OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
+INF | 2026-12-29 01:51:16.531 [gl/context.c:149:TRX_GL_Context_Attach] OpenGL version string:  4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4
+INF | 2026-12-29 01:51:16.531 [gl/context.c:153:TRX_GL_Context_Attach] Shading version string: 4.50
+DBG | 2026-12-29 01:51:16.877 [game/shell/config.c:74:Shell_SyncToWindow] is_fullscreen=0 is_borderless=0 is_maximized=1 x=-1 y=-1 width=1280 height=800
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'fmv/LOGO.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 2's 'path' is installed, starting with 'fmv/ANCIENT.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 3's 'path' is installed, starting with 'fmv/MODERN.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 4's 'path' is installed, starting with 'fmv/LANDING.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 5's 'path' is installed, starting with 'fmv/MS.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 6's 'path' is installed, starting with 'fmv/CRASH.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 7's 'path' is installed, starting with 'fmv/JEEP.AVI'
+ERR | 2026-12-29 01:51:16.908 [game/game_flow/reader.c:1252:M_LoadFMV] No file named by FMV 8's 'path' is installed, starting with 'fmv/END.AVI'
+DBG | 2026-12-29 01:51:16.923 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/cfg/base_strings.json5
+DBG | 2026-12-29 01:51:16.924 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/games/tr2/strings.json5
+DBG | 2026-12-29 01:51:16.924 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/mods/bfg/strings.json5
+INF | 2026-12-29 01:51:16.927 [game/lua/startup.c:128:LUA_RunStartupScripts] Running Lua startup script: lua/startup/ammo_cycle.lua
+INF | 2026-12-29 01:51:16.927 [game/lua/startup.c:128:LUA_RunStartupScripts] Running Lua startup script: lua/startup/inv_ring.lua
+INF | 2026-12-29 01:51:16.928 [game/lua/startup.c:128:LUA_RunStartupScripts] Running Lua startup script: lua/startup/secret_music.lua
+INF | 2026-12-29 01:51:16.928 [game/lua/startup.c:128:LUA_RunStartupScripts] Running Lua startup script: lua/startup/ui.lua
+INF | 2026-12-29 01:51:16.943 [game/lua/startup.c:128:LUA_RunStartupScripts] Running Lua startup script: lua/startup/weapons.lua
+INF | 2026-12-29 01:51:16.944 [game/lua/startup.c:128:LUA_RunStartupScripts] Running Lua startup script: lua/startup/bignasty/init.lua
+DBG | 2026-12-29 01:51:16.945 [game/savegame/manager.c:469:SG_Manager_ScanSavedGames] took 0.01 ms
+INF | 2026-12-29 01:51:16.945 [game/lua/scripts.c:30:LUA_RunGameScript] Loading game script: scripts/_game.lua
+DBG | 2026-12-29 01:51:16.970 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.004 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 84
+DBG | 2026-12-29 01:51:17.007 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.92 ms
+INF | 2026-12-29 01:51:17.007 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 68
+DBG | 2026-12-29 01:51:17.007 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.007 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 106
+DBG | 2026-12-29 01:51:17.009 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 2.00 ms
+DBG | 2026-12-29 01:51:17.010 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.011 [game/inject/common.c:878:Inject_Cleanup] took 1.14 ms
+DBG | 2026-12-29 01:51:17.027 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.03 ms
+INF | 2026-12-29 01:51:17.040 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 155
+DBG | 2026-12-29 01:51:17.043 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.69 ms
+INF | 2026-12-29 01:51:17.043 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 77
+DBG | 2026-12-29 01:51:17.044 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.044 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 133
+DBG | 2026-12-29 01:51:17.044 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.20 ms
+DBG | 2026-12-29 01:51:17.044 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.044 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.053 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.03 ms
+INF | 2026-12-29 01:51:17.063 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 166
+DBG | 2026-12-29 01:51:17.066 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.91 ms
+INF | 2026-12-29 01:51:17.066 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 77
+DBG | 2026-12-29 01:51:17.066 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.066 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 134
+DBG | 2026-12-29 01:51:17.067 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.42 ms
+DBG | 2026-12-29 01:51:17.067 [game/stats/scan.c:315:Stats_ScanLevel] took 0.06 ms
+DBG | 2026-12-29 01:51:17.067 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.077 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.05 ms
+INF | 2026-12-29 01:51:17.086 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 193
+DBG | 2026-12-29 01:51:17.089 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.00 ms
+INF | 2026-12-29 01:51:17.089 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 82
+DBG | 2026-12-29 01:51:17.089 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.089 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 216
+DBG | 2026-12-29 01:51:17.089 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.24 ms
+DBG | 2026-12-29 01:51:17.090 [game/stats/scan.c:315:Stats_ScanLevel] took 0.07 ms
+DBG | 2026-12-29 01:51:17.090 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.098 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.108 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 115
+DBG | 2026-12-29 01:51:17.112 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.03 ms
+INF | 2026-12-29 01:51:17.112 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 73
+DBG | 2026-12-29 01:51:17.112 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.112 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 112
+DBG | 2026-12-29 01:51:17.112 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.23 ms
+DBG | 2026-12-29 01:51:17.113 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.113 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.122 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.131 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 96
+DBG | 2026-12-29 01:51:17.133 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.66 ms
+INF | 2026-12-29 01:51:17.133 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 79
+DBG | 2026-12-29 01:51:17.133 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.133 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 131
+DBG | 2026-12-29 01:51:17.133 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.22 ms
+DBG | 2026-12-29 01:51:17.133 [game/stats/scan.c:315:Stats_ScanLevel] took 0.04 ms
+DBG | 2026-12-29 01:51:17.133 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.141 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.149 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 80
+DBG | 2026-12-29 01:51:17.152 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.17 ms
+INF | 2026-12-29 01:51:17.152 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 59
+DBG | 2026-12-29 01:51:17.152 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.152 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 69
+DBG | 2026-12-29 01:51:17.153 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.26 ms
+DBG | 2026-12-29 01:51:17.153 [game/stats/scan.c:315:Stats_ScanLevel] took 0.08 ms
+DBG | 2026-12-29 01:51:17.153 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.163 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.169 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 114
+DBG | 2026-12-29 01:51:17.172 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.65 ms
+INF | 2026-12-29 01:51:17.172 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 81
+DBG | 2026-12-29 01:51:17.172 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2026-12-29 01:51:17.172 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 199
+DBG | 2026-12-29 01:51:17.173 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.23 ms
+DBG | 2026-12-29 01:51:17.173 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.173 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.181 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.186 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 82
+DBG | 2026-12-29 01:51:17.189 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.92 ms
+INF | 2026-12-29 01:51:17.189 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 69
+DBG | 2026-12-29 01:51:17.189 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.189 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 92
+DBG | 2026-12-29 01:51:17.189 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.31 ms
+DBG | 2026-12-29 01:51:17.190 [game/stats/scan.c:315:Stats_ScanLevel] took 0.06 ms
+DBG | 2026-12-29 01:51:17.190 [game/inject/common.c:878:Inject_Cleanup] took 0.02 ms
+DBG | 2026-12-29 01:51:17.203 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.211 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 116
+DBG | 2026-12-29 01:51:17.215 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.03 ms
+INF | 2026-12-29 01:51:17.215 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 71
+DBG | 2026-12-29 01:51:17.215 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.215 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 105
+DBG | 2026-12-29 01:51:17.215 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.25 ms
+DBG | 2026-12-29 01:51:17.215 [game/stats/scan.c:315:Stats_ScanLevel] took 0.08 ms
+DBG | 2026-12-29 01:51:17.215 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.230 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.03 ms
+INF | 2026-12-29 01:51:17.236 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 149
+DBG | 2026-12-29 01:51:17.240 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.51 ms
+INF | 2026-12-29 01:51:17.240 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 66
+DBG | 2026-12-29 01:51:17.240 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.240 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 108
+DBG | 2026-12-29 01:51:17.241 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.27 ms
+DBG | 2026-12-29 01:51:17.241 [game/stats/scan.c:315:Stats_ScanLevel] took 0.14 ms
+DBG | 2026-12-29 01:51:17.241 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.253 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.04 ms
+INF | 2026-12-29 01:51:17.258 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 164
+DBG | 2026-12-29 01:51:17.262 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.42 ms
+INF | 2026-12-29 01:51:17.262 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 85
+DBG | 2026-12-29 01:51:17.262 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2026-12-29 01:51:17.262 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 217
+DBG | 2026-12-29 01:51:17.262 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.51 ms
+DBG | 2026-12-29 01:51:17.263 [game/stats/scan.c:315:Stats_ScanLevel] took 0.10 ms
+DBG | 2026-12-29 01:51:17.263 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.271 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.275 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 129
+DBG | 2026-12-29 01:51:17.278 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.67 ms
+INF | 2026-12-29 01:51:17.278 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 70
+DBG | 2026-12-29 01:51:17.278 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.278 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 170
+DBG | 2026-12-29 01:51:17.278 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.21 ms
+DBG | 2026-12-29 01:51:17.278 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.278 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.286 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.03 ms
+INF | 2026-12-29 01:51:17.292 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 151
+DBG | 2026-12-29 01:51:17.295 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.75 ms
+INF | 2026-12-29 01:51:17.295 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 76
+DBG | 2026-12-29 01:51:17.295 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.295 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 158
+DBG | 2026-12-29 01:51:17.295 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.22 ms
+DBG | 2026-12-29 01:51:17.295 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.295 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.304 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.03 ms
+INF | 2026-12-29 01:51:17.307 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 193
+DBG | 2026-12-29 01:51:17.313 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 5.56 ms
+INF | 2026-12-29 01:51:17.313 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 87
+DBG | 2026-12-29 01:51:17.313 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.313 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 240
+DBG | 2026-12-29 01:51:17.313 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.25 ms
+DBG | 2026-12-29 01:51:17.313 [game/stats/scan.c:315:Stats_ScanLevel] took 0.07 ms
+DBG | 2026-12-29 01:51:17.313 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.325 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.03 ms
+INF | 2026-12-29 01:51:17.328 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 172
+DBG | 2026-12-29 01:51:17.332 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.45 ms
+INF | 2026-12-29 01:51:17.332 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 78
+DBG | 2026-12-29 01:51:17.332 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.332 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 141
+DBG | 2026-12-29 01:51:17.332 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.29 ms
+DBG | 2026-12-29 01:51:17.332 [game/stats/scan.c:315:Stats_ScanLevel] took 0.15 ms
+DBG | 2026-12-29 01:51:17.332 [game/inject/common.c:878:Inject_Cleanup] took 0.02 ms
+DBG | 2026-12-29 01:51:17.340 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.01 ms
+INF | 2026-12-29 01:51:17.347 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 23
+DBG | 2026-12-29 01:51:17.348 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.00 ms
+INF | 2026-12-29 01:51:17.348 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 67
+DBG | 2026-12-29 01:51:17.348 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.348 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 66
+DBG | 2026-12-29 01:51:17.348 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.26 ms
+DBG | 2026-12-29 01:51:17.349 [game/stats/scan.c:315:Stats_ScanLevel] took 0.08 ms
+DBG | 2026-12-29 01:51:17.349 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.358 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.02 ms
+INF | 2026-12-29 01:51:17.366 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 86
+DBG | 2026-12-29 01:51:17.368 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.94 ms
+INF | 2026-12-29 01:51:17.368 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 49
+DBG | 2026-12-29 01:51:17.368 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.368 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 108
+DBG | 2026-12-29 01:51:17.368 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.20 ms
+DBG | 2026-12-29 01:51:17.369 [game/stats/scan.c:315:Stats_ScanLevel] took 0.05 ms
+DBG | 2026-12-29 01:51:17.369 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.370 [core/json/util/file.c:77:JSONFile_Write] saving JSON to cache/tr2/max_stats.cache.json
+INF | 2026-12-29 01:51:17.370 [game/stats/init.c:419:Stats_CalculateMaxStats] Max pickups: 580
+INF | 2026-12-29 01:51:17.370 [game/stats/init.c:420:Stats_CalculateMaxStats] Max kills:   516
+INF | 2026-12-29 01:51:17.370 [game/stats/init.c:421:Stats_CalculateMaxStats]   allies:    22
+INF | 2026-12-29 01:51:17.370 [game/stats/init.c:422:Stats_CalculateMaxStats]   enemies:   494
+INF | 2026-12-29 01:51:17.370 [game/stats/init.c:424:Stats_CalculateMaxStats] Max crystals: 118
+INF | 2026-12-29 01:51:17.370 [game/stats/init.c:425:Stats_CalculateMaxStats] Max secrets: 48
+DBG | 2026-12-29 01:51:17.371 [game/stats/init.c:426:Stats_CalculateMaxStats] took 422.84 ms
+DBG | 2026-12-29 01:51:17.371 [game/game_flow/sequencer.c:152:GF_InterpretSequence] running sequence for level=0 type=0 seq_ctx=0
+DBG | 2026-12-29 01:51:17.371 [game/level/common.c:82:Level_Initialise] num=0 (levels/title.tr2)
+INF | 2026-12-29 01:51:17.371 [game/level/pipeline.c:188:Level_Pipeline_Load] 0 (levels/title.tr2)
+INF | 2026-12-29 01:51:17.374 [game/inject/common.c:517:M_ReadFile] injections/title_textures.bin queued for injection
+INF | 2026-12-29 01:51:17.374 [game/inject/common.c:517:M_ReadFile] INF | 2026-12-29 01:51:17.374 [game/inject/common.c:517:M_ReadFile] injections/title_ps1_blend.bin queued for injection
+injections/inv_background.bin queued for injection
+DBG | 2026-12-29 01:51:17.376 [game/inject/common.c:776:Inject_InitLevel] took 3.46 ms
+DBG | 2026-12-29 01:51:17.387 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+DBG | 2026-12-29 01:51:17.387 [game/level/sections/textures.c:145:Level_Section_ReadPalettes] took 0.00 ms
+INF | 2026-12-29 01:51:17.387 [game/level/sections/textures.c:158:Level_Section_ReadTexturePages] texture pages: 3
+DBG | 2026-12-29 01:51:17.388 [game/level/sections/textures.c:202:Level_Section_ReadTexturePages] took 0.83 ms
+INF | 2026-12-29 01:51:17.388 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 2
+DBG | 2026-12-29 01:51:17.388 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 0.03 ms
+INF | 2026-12-29 01:51:17.388 [game/level/sections/meshes.c:164:Level_Section_ReadObjectMeshes] object mesh data: 3180
+INF | 2026-12-29 01:51:17.388 [game/level/sections/meshes.c:171:Level_Section_ReadObjectMeshes] object mesh offsets: 12
+INF | 2026-12-29 01:51:17.388 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 12 unique meshes constructed
+DBG | 2026-12-29 01:51:17.388 [game/level/sections/meshes.c:191:Level_Section_ReadObjectMeshes] took 0.11 ms
+INF | 2026-12-29 01:51:17.388 [game/level/sections/anims.c:46:Level_Section_ReadAnims] anims: 6
+DBG | 2026-12-29 01:51:17.388 [game/level/sections/anims.c:49:Level_Section_ReadAnims] took 0.02 ms
+INF | 2026-12-29 01:51:17.388 [game/level/sections/anims.c:91:Level_Section_ReadAnimChanges] anim changes: 1
+DBG | 2026-12-29 01:51:17.388 [game/level/sections/anims.c:95:Level_Section_ReadAnimChanges] took 0.02 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:117:Level_Section_ReadAnimRanges] anim ranges: 1
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:121:Level_Section_ReadAnimRanges] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:144:Level_Section_ReadAnimCommands] anim commands: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:149:Level_Section_ReadAnimCommands] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:168:Level_Section_ReadAnimBones] anim bones: 6
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:171:Level_Section_ReadAnimBones] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:197:Level_Section_ReadAnimFrames] raw anim frames: 563
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/anims.c:203:Level_Section_ReadAnimFrames] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 6
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:88:Level_Section_ReadStaticObjects] static objects: 0
+INF | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:116:Level_Section_ReadStaticObjects] max static id: -1
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:140:Level_Section_ReadStaticObjects] took 0.03 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:213:Level_Section_ReadObjectTextures] object textures: 26
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:226:Level_Section_ReadObjectTextures] took 0.02 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:264:Level_Section_ReadSpriteTextures] sprite textures: 121
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:269:Level_Section_ReadSpriteTextures] took 0.03 ms
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:150:Level_Section_ReadSpriteSequences] sprite sequences: 5
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:190:Level_Section_ReadSpriteSequences] took 0.02 ms
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:57:Level_Section_ReadCamerasAndSinks] fixed cameras/sinks: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:63:Level_Section_ReadCamerasAndSinks] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:144:Level_Section_ReadSoundSources] sound sources: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:150:Level_Section_ReadSoundSources] took 0.01 ms
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/pathing.c:80:Level_Section_ReadPathingData] took 0.00 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:301:Level_Section_ReadAnimatedTextureRanges] animated texture ranges: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:321:Level_Section_ReadAnimatedTextureRanges] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.32 ms
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/textures.c:343:Level_Section_ReadLightMap] took 0.05 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:38:Level_Section_ReadCinematicFrames] cinematic frames: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:48:Level_Section_ReadCinematicFrames] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:133:Level_Section_ReadDemoData] demo buffer size: 0
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/cinematics.c:135:Level_Section_ReadDemoData] took 0.01 ms
+INF | 2026-12-29 01:51:17.389 [game/level/sections/audio.c:45:Level_Section_ReadSamples] sample infos: 8
+INF | 2026-12-29 01:51:17.389 [game/level/sections/audio.c:122:Level_Section_ReadSamples] samples: 8
+DBG | 2026-12-29 01:51:17.389 [game/level/sections/audio.c:132:Level_Section_ReadSamples] took 0.04 ms
+DBG | 2026-12-29 01:51:17.389 [game/level/format/pipeline.c:115:Level_Format_LoadFromFile] took 13.26 ms
+DBG | 2026-12-29 01:51:17.389 [game/inject/common.c:814:Inject_AllInjections] Processing injections/font.bin
+DBG | 2026-12-29 01:51:17.390 [game/inject/common.c:814:Inject_AllInjections] Processing injections/inv_background.bin
+INF | 2026-12-29 01:51:17.390 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2026-12-29 01:51:17.390 [game/inject/common.c:814:Inject_AllInjections] Processing injections/pda_model.bin
+INF | 2026-12-29 01:51:17.391 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2026-12-29 01:51:17.391 [game/inject/common.c:814:Inject_AllInjections] Processing injections/controls_models.bin
+INF | 2026-12-29 01:51:17.391 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2026-12-29 01:51:17.391 [game/inject/common.c:814:Inject_AllInjections] Processing injections/title_textures.bin
+DBG | 2026-12-29 01:51:17.391 [game/inject/common.c:814:Inject_AllInjections] Processing injections/misc_sprites.bin
+DBG | 2026-12-29 01:51:17.392 [game/inject/common.c:814:Inject_AllInjections] Processing injections/common_pickup_meshes.bin
+INF | 2026-12-29 01:51:17.392 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 17 unique meshes constructed
+DBG | 2026-12-29 01:51:17.392 [game/inject/common.c:814:Inject_AllInjections] Processing injections/title_ps1_blend.bin
+DBG | 2026-12-29 01:51:17.392 [game/inject/common.c:814:Inject_AllInjections] Processing lua/startup/bignasty/bfg.bin
+INF | 2026-12-29 01:51:17.393 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 5 unique meshes constructed
+DBG | 2026-12-29 01:51:17.394 [game/inject/common.c:840:Inject_AllInjections] took 4.03 ms
+INF | 2026-12-29 01:51:17.394 [game/anims/frames.c:166:Anim_InitialiseFrames] 166 anim frames
+DBG | 2026-12-29 01:51:17.394 [game/anims/frames.c:228:Anim_LoadFrames] took 0.02 ms
+DBG | 2026-12-29 01:51:17.394 [game/anims/commands.c:121:Anim_LoadCommands] took 0.00 ms
+DBG | 2026-12-29 01:51:17.398 [game/level/finalize/render_assets.c:231:Level_Finalize_LoadTexturePages] copied texture data: took 4.42 ms
+DBG | 2026-12-29 01:51:17.400 [game/level/finalize/render_assets.c:245:Level_Finalize_LoadTexturePages] premultiplied alpha: took 5.47 ms
+DBG | 2026-12-29 01:51:17.400 [game/level/finalize/render_assets.c:249:Level_Finalize_LoadTexturePages] took 5.50 ms
+DBG | 2026-12-29 01:51:17.401 [game/level/pipeline.c:53:M_InitialiseSamplesFromFile] Loading samples from main.sfx
+DBG | 2026-12-29 01:51:17.405 [game/level/pipeline.c:99:M_InitialiseSamplesFromFile] took 5.67 ms
+DBG | 2026-12-29 01:51:17.405 [game/level/pipeline.c:183:M_CompleteSetup] took 15.80 ms
+DBG | 2026-12-29 01:51:17.405 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:17.405 [game/level/pipeline.c:199:Level_Pipeline_Load] took 34.39 ms
+DBG | 2026-12-29 01:51:17.482 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/cfg/base_strings.json5
+DBG | 2026-12-29 01:51:17.482 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/games/tr2/strings.json5
+DBG | 2026-12-29 01:51:17.483 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/mods/bfg/strings.json5
+DBG | 2026-12-29 01:51:17.483 [game/level/common.c:158:Level_Initialise] took 112.56 ms
+DBG | 2026-12-29 01:51:17.483 [game/game_flow/sequencer.c:26:M_RunEvent] event type=display_picture(0) data=0x5586f3b2dd30
+INF | 2026-12-29 01:51:17.483 [game/output/sources/overlay.c:308:M_ImageCandidates_Scan] Searching for overlay images
+INF | 2026-12-29 01:51:17.483 [game/output/sources/overlay.c:364:M_ImageCandidates_Scan] 1. images/3x2/legal_eu.webp (3:2)
+INF | 2026-12-29 01:51:17.483 [game/output/sources/overlay.c:364:M_ImageCandidates_Scan] 2. images/4x3/legal_eu.webp (4:3)
+INF | 2026-12-29 01:51:17.483 [game/output/sources/overlay.c:364:M_ImageCandidates_Scan] 3. images/legal_eu.webp (16:9)
+DBG | 2026-12-29 01:51:17.584 [game/shell/events.c:156:M_HandleWindowShown] 
+DBG | 2026-12-29 01:51:19.525 [game/game_flow/sequencer.c:42:M_RunEvent] event type=display_picture(0) data=0x5586f3b2dd30 finished, result: action=(null), param=0
+DBG | 2026-12-29 01:51:19.525 [game/game_flow/sequencer.c:26:M_RunEvent] event type=play_fmv(3) data=(nil)
+WRN | 2026-12-29 01:51:19.525 [game/fmv.c:330:FMV_Play] the FMV has no file installed
+DBG | 2026-12-29 01:51:19.525 [game/game_flow/sequencer.c:42:M_RunEvent] event type=play_fmv(3) data=(nil) finished, result: action=(null), param=0
+DBG | 2026-12-29 01:51:19.525 [game/game_flow/sequencer.c:26:M_RunEvent] event type=exit_to_title(5) data=(nil)
+DBG | 2026-12-29 01:51:19.525 [game/game_flow/sequencer.c:42:M_RunEvent] event type=exit_to_title(5) data=(nil) finished, result: action=(null), param=0
+INF | 2026-12-29 01:51:19.525 [game/game_flow/sequencer_misc.c:361:GF_RunUntilExit] action=(null) param=0
+DBG | 2026-12-29 01:51:19.525 [game/savegame/manager.c:212:SG_Manager_UnbindSlot] Resetting the save slot
+DBG | 2026-12-29 01:51:19.526 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/cfg/base_strings.json5
+DBG | 2026-12-29 01:51:19.526 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/games/tr2/strings.json5
+DBG | 2026-12-29 01:51:19.526 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/mods/bfg/strings.json5
+DBG | 2026-12-29 01:51:19.527 [game/level/common.c:82:Level_Initialise] num=0 (levels/title.tr2)
+INF | 2026-12-29 01:51:19.532 [game/level/pipeline.c:188:Level_Pipeline_Load] 0 (levels/title.tr2)
+DBG | 2026-12-29 01:51:19.535 [game/inject/common.c:776:Inject_InitLevel] took 1.10 ms
+DBG | 2026-12-29 01:51:19.550 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+DBG | 2026-12-29 01:51:19.550 [game/level/sections/textures.c:145:Level_Section_ReadPalettes] took 0.00 ms
+INF | 2026-12-29 01:51:19.550 [game/level/sections/textures.c:158:Level_Section_ReadTexturePages] texture pages: 3
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:202:Level_Section_ReadTexturePages] took 0.87 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 2
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 0.02 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/meshes.c:164:Level_Section_ReadObjectMeshes] object mesh data: 3180
+INF | 2026-12-29 01:51:19.551 [game/level/sections/meshes.c:171:Level_Section_ReadObjectMeshes] object mesh offsets: 12
+INF | 2026-12-29 01:51:19.551 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 12 unique meshes constructed
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/meshes.c:191:Level_Section_ReadObjectMeshes] took 0.07 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:46:Level_Section_ReadAnims] anims: 6
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:49:Level_Section_ReadAnims] took 0.02 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:91:Level_Section_ReadAnimChanges] anim changes: 1
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:95:Level_Section_ReadAnimChanges] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:117:Level_Section_ReadAnimRanges] anim ranges: 1
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:121:Level_Section_ReadAnimRanges] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:144:Level_Section_ReadAnimCommands] anim commands: 0
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:149:Level_Section_ReadAnimCommands] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:168:Level_Section_ReadAnimBones] anim bones: 6
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:171:Level_Section_ReadAnimBones] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:197:Level_Section_ReadAnimFrames] raw anim frames: 563
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/anims.c:203:Level_Section_ReadAnimFrames] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 6
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.02 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:88:Level_Section_ReadStaticObjects] static objects: 0
+INF | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:116:Level_Section_ReadStaticObjects] max static id: -1
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:140:Level_Section_ReadStaticObjects] took 0.03 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:213:Level_Section_ReadObjectTextures] object textures: 26
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:226:Level_Section_ReadObjectTextures] took 0.02 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:264:Level_Section_ReadSpriteTextures] sprite textures: 121
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:269:Level_Section_ReadSpriteTextures] took 0.04 ms
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:150:Level_Section_ReadSpriteSequences] sprite sequences: 5
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:190:Level_Section_ReadSpriteSequences] took 0.02 ms
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/cinematics.c:57:Level_Section_ReadCamerasAndSinks] fixed cameras/sinks: 0
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/cinematics.c:63:Level_Section_ReadCamerasAndSinks] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/cinematics.c:144:Level_Section_ReadSoundSources] sound sources: 0
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/cinematics.c:150:Level_Section_ReadSoundSources] took 0.01 ms
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/pathing.c:80:Level_Section_ReadPathingData] took 0.00 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:301:Level_Section_ReadAnimatedTextureRanges] animated texture ranges: 0
+DBG | 2026-12-29 01:51:19.551 [game/level/sections/textures.c:321:Level_Section_ReadAnimatedTextureRanges] took 0.01 ms
+INF | 2026-12-29 01:51:19.551 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 0
+DBG | 2026-12-29 01:51:19.552 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.29 ms
+DBG | 2026-12-29 01:51:19.552 [game/level/sections/textures.c:343:Level_Section_ReadLightMap] took 0.02 ms
+INF | 2026-12-29 01:51:19.552 [game/level/sections/cinematics.c:38:Level_Section_ReadCinematicFrames] cinematic frames: 0
+DBG | 2026-12-29 01:51:19.552 [game/level/sections/cinematics.c:48:Level_Section_ReadCinematicFrames] took 0.02 ms
+INF | 2026-12-29 01:51:19.552 [game/level/sections/cinematics.c:133:Level_Section_ReadDemoData] demo buffer size: 0
+DBG | 2026-12-29 01:51:19.552 [game/level/sections/cinematics.c:135:Level_Section_ReadDemoData] took 0.01 ms
+INF | 2026-12-29 01:51:19.552 [game/level/sections/audio.c:45:Level_Section_ReadSamples] sample infos: 8
+INF | 2026-12-29 01:51:19.552 [game/level/sections/audio.c:122:Level_Section_ReadSamples] samples: 8
+DBG | 2026-12-29 01:51:19.552 [game/level/sections/audio.c:132:Level_Section_ReadSamples] took 0.03 ms
+DBG | 2026-12-29 01:51:19.552 [game/level/format/pipeline.c:115:Level_Format_LoadFromFile] took 15.19 ms
+DBG | 2026-12-29 01:51:19.552 [game/inject/common.c:814:Inject_AllInjections] Processing injections/font.bin
+DBG | 2026-12-29 01:51:19.553 [game/inject/common.c:814:Inject_AllInjections] Processing injections/inv_background.bin
+INF | 2026-12-29 01:51:19.553 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2026-12-29 01:51:19.553 [game/inject/common.c:814:Inject_AllInjections] Processing injections/pda_model.bin
+INF | 2026-12-29 01:51:19.553 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2026-12-29 01:51:19.553 [game/inject/common.c:814:Inject_AllInjections] Processing injections/controls_models.bin
+INF | 2026-12-29 01:51:19.554 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2026-12-29 01:51:19.554 [game/inject/common.c:814:Inject_AllInjections] Processing injections/title_textures.bin
+DBG | 2026-12-29 01:51:19.554 [game/inject/common.c:814:Inject_AllInjections] Processing injections/misc_sprites.bin
+DBG | 2026-12-29 01:51:19.554 [game/inject/common.c:814:Inject_AllInjections] Processing injections/common_pickup_meshes.bin
+INF | 2026-12-29 01:51:19.555 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 17 unique meshes constructed
+DBG | 2026-12-29 01:51:19.555 [game/inject/common.c:814:Inject_AllInjections] Processing injections/title_ps1_blend.bin
+DBG | 2026-12-29 01:51:19.555 [game/inject/common.c:814:Inject_AllInjections] Processing lua/startup/bignasty/bfg.bin
+INF | 2026-12-29 01:51:19.556 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 5 unique meshes constructed
+DBG | 2026-12-29 01:51:19.556 [game/inject/common.c:840:Inject_AllInjections] took 4.51 ms
+INF | 2026-12-29 01:51:19.557 [game/anims/frames.c:166:Anim_InitialiseFrames] 166 anim frames
+DBG | 2026-12-29 01:51:19.557 [game/anims/frames.c:228:Anim_LoadFrames] took 0.04 ms
+DBG | 2026-12-29 01:51:19.557 [game/anims/commands.c:121:Anim_LoadCommands] took 0.00 ms
+DBG | 2026-12-29 01:51:19.558 [game/level/finalize/render_assets.c:231:Level_Finalize_LoadTexturePages] copied texture data: took 0.93 ms
+DBG | 2026-12-29 01:51:19.559 [game/level/finalize/render_assets.c:245:Level_Finalize_LoadTexturePages] premultiplied alpha: took 1.85 ms
+DBG | 2026-12-29 01:51:19.559 [game/level/finalize/render_assets.c:249:Level_Finalize_LoadTexturePages] took 1.89 ms
+DBG | 2026-12-29 01:51:19.561 [game/level/pipeline.c:53:M_InitialiseSamplesFromFile] Loading samples from main.sfx
+DBG | 2026-12-29 01:51:19.566 [game/level/pipeline.c:99:M_InitialiseSamplesFromFile] took 7.29 ms
+DBG | 2026-12-29 01:51:19.567 [game/level/pipeline.c:183:M_CompleteSetup] took 14.57 ms
+DBG | 2026-12-29 01:51:19.567 [game/inject/common.c:878:Inject_Cleanup] took 0.01 ms
+DBG | 2026-12-29 01:51:19.567 [game/level/pipeline.c:199:Level_Pipeline_Load] took 34.14 ms
+DBG | 2026-12-29 01:51:19.585 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/cfg/base_strings.json5
+DBG | 2026-12-29 01:51:19.585 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/games/tr2/strings.json5
+DBG | 2026-12-29 01:51:19.586 [game/game_strings/table/common.c:54:M_ApplyLayer] applying layer: /tmp/run-mod-1280x800/mods/bfg/strings.json5
+DBG | 2026-12-29 01:51:19.586 [game/level/common.c:158:Level_Initialise] took 59.14 ms
+WRN | 2026-12-29 01:51:19.586 [game/music/common.c:521:M_Play] Not playing track 60 because no backend is available
+DBG | 2026-12-29 01:51:19.586 [game/savegame/manager.c:469:SG_Manager_ScanSavedGames] took 0.02 ms
+INF | 2026-12-29 01:51:19.604 [game/output/sources/overlay.c:308:M_ImageCandidates_Scan] Searching for overlay images
+INF | 2026-12-29 01:51:19.605 [game/output/sources/overlay.c:364:M_ImageCandidates_Scan] 1. images/3x2/title_eu.webp (3:2)
+INF | 2026-12-29 01:51:19.605 [game/output/sources/overlay.c:364:M_ImageCandidates_Scan] 2. images/4x3/title_eu.webp (4:3)
+INF | 2026-12-29 01:51:19.605 [game/output/sources/overlay.c:364:M_ImageCandidates_Scan] 3. images/title_eu.webp (16:9)
