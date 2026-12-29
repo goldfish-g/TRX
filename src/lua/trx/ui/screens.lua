@@ -3,7 +3,7 @@ local raw_hooks = trxc.hooks
 local h = require("trx.internal.helpers")
 
 require("trx.ui")
-require("trx.ui.layers")
+local stand_above_touch = require("trx.ui.layers").stand_above_touch
 local at_level_end = require("trx.events").at_level_end
 
 local ui = trx.ui
@@ -257,6 +257,12 @@ function Context:push(settings)
   end
   local layer =
     trx.ui.layers.push(forwarded --[[@as trx.ui.layers.push.settings]])
+  if
+    self._screen == ui.Screen.STATS
+    or self._screen == ui.Screen.RING_ENTRY
+  then
+    stand_above_touch(layer)
+  end
   local layers = self._layers
   layers[#layers + 1] = layer
   return layer
@@ -387,7 +393,7 @@ local TimedContext = h.class("ui.TimedContext", {
 ---The context of a picture, for `trx.ui.Screen.PICTURE`.
 ---@class (exact) trx.ui.PictureContext: trx.ui.TimedContext
 ---@trx.readonly background, can_cross_fade_in, is_legal, is_loading, is_stats_backdrop
----@field background string? The picture, as `trx.ui.primitive.background` takes it, or `nil` for none.
+---@field background string|boolean? The picture, as `trx.ui.primitive.background` takes it, `nil` for none, or `false` where the backdrop of the statistics shows it already.
 ---@field is_loading boolean Whether the picture shows while a level loads.
 ---@field is_legal boolean Whether the picture is a legal notice, which the Legal screens setting hides.
 ---@field is_stats_backdrop boolean Whether the picture is drawn as the statistics of a level draw what is behind them, and shows the level itself where there is no picture.
@@ -395,7 +401,14 @@ local TimedContext = h.class("ui.TimedContext", {
 local PictureContext = h.class("ui.PictureContext", {
   extends = "ui.TimedContext",
   fields = {
-    background = background,
+    background = {
+      get = function(self)
+        if self._fields.is_stats_backdrop then
+          return false
+        end
+        return self._fields.background
+      end,
+    },
     is_loading = reported("is_loading"),
     is_legal = reported("is_legal"),
     is_stats_backdrop = reported("is_stats_backdrop"),
@@ -509,6 +522,19 @@ function screens.define(screen, open, options)
   end)
 end
 
+-- Puts up the picture as the statistics of a level show what is behind them,
+-- in the style the player picked. Without a picture it is the level itself, as
+-- the player left it.
+local function push_stats_backdrop(ctx)
+  local layer = trx.ui.layers.fade({
+    backdrop = trx.config.get("ui.stats_background_style"),
+    path = ctx._fields.background,
+  })
+  ctx:on_end(function()
+    layer:close()
+  end)
+end
+
 -- Opens a screen's definition and returns its context, or nil where no
 -- definition draws the screen. A context opened with a report tells it how
 -- the screen ended instead of telling the engine.
@@ -521,6 +547,9 @@ local function start(screen, args, report)
 
   local ctx = new_context(screen, args)
   ctx._report = report
+  if screen == trx.ui.Screen.PICTURE and args.is_stats_backdrop then
+    push_stats_backdrop(ctx)
+  end
   local ok, result = xpcall(definition.open, h.traceback, ctx)
   if not ok then
     finish(ctx, nil)

@@ -538,7 +538,7 @@ trxc = {}
 ---@field bar_scale fun(): number
 ---@field darken fun(opacity: number)
 ---@field draw_backdrop fun(style: string, opacity: number, path?: string)
----@field draw_background fun(path?: string, mono?: boolean, dim?: number): boolean
+---@field draw_background fun(path?: string|boolean, mono?: boolean, dim?: number): boolean
 ---@field draw_model fun(object: trx.catalog.objects, x: number, y: number, w: number, h: number, opts?: trx.ui.primitive.model.opts)
 ---@field draw_text fun(text: string|trx.locale.Text, x: number, y: number, scale?: number, z?: integer)
 ---@field draw_world_model fun(object: trx.catalog.objects, opts: trx.ui.primitive.world_model.opts)

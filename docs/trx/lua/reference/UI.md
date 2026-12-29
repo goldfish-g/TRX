@@ -470,7 +470,7 @@ lights its font.
     The context of a picture, for [`trx.ui.Screen.PICTURE`](#ui.Screen).
 
     Properties:
-    - <a id="ui.PictureContext.background" name="ui.PictureContext.background"></a>**`background`**: string. The picture, as [`trx.ui.primitive.background`](#ui.primitive.background) takes it, or `nil` for none. *(read-only)*
+    - <a id="ui.PictureContext.background" name="ui.PictureContext.background"></a>**`background`**: string or boolean. The picture, as [`trx.ui.primitive.background`](#ui.primitive.background) takes it, `nil` for none, or `false` where the backdrop of the statistics shows it already. *(read-only)*
     - <a id="ui.PictureContext.can_cross_fade_in" name="ui.PictureContext.can_cross_fade_in"></a>**`can_cross_fade_in`**: boolean. Whether the picture may fade in from the frame shown before it, rather than from black. *(read-only)*
     - <a id="ui.PictureContext.is_legal" name="ui.PictureContext.is_legal"></a>**`is_legal`**: boolean. Whether the picture is a legal notice, which the Legal screens setting hides. *(read-only)*
     - <a id="ui.PictureContext.is_loading" name="ui.PictureContext.is_loading"></a>**`is_loading`**: boolean. Whether the picture shows while a level loads. *(read-only)*
@@ -1237,9 +1237,10 @@ lights its font.
   behind its screens, fitted to the screen's shape and darkened by the dim.
   Without an image, or where it does not exist, the screen behind the
   interface is black. The game's scene behind the canvas is drawn over.
+  `false` draws nothing, and leaves what is there.
 
   Parameters:
-  - <a id="ui.primitive.background.path" name="ui.primitive.background.path"></a>**`path`** (string, optional). The image file, named from the images directory, or as a screen reports it.
+  - <a id="ui.primitive.background.path" name="ui.primitive.background.path"></a>**`path`** (string or boolean, optional). The image file, named from the images directory, or as a screen reports it.
   - <a id="ui.primitive.background.mono" name="ui.primitive.background.mono"></a>**`mono`** (boolean, optional). Whether to draw it without its colour.
   - <a id="ui.primitive.background.dim" name="ui.primitive.background.dim"></a>**`dim`** (number, optional). How much to darken it, from `0` for not at all to `1` for black. Not darkened by default.
 

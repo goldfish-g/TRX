@@ -230,6 +230,7 @@ end
 ---@field private _keys trx.ui.LayerKeys
 ---@field private _unload? trx.events.Listener
 ---@field private _spot? { x: number, y: number, w: number, h: number, moving: boolean }
+---@field private _above_touch? boolean
 ---@field private _follows table<trx.signal.Signal, trx.signal.Listener>
 local Layer = h.class("ui.StackLayer", {
   fields = {
@@ -569,25 +570,50 @@ end
 
 local NO_PLACEMENT = {}
 
+-- How far down a tree may reach where the touch buttons take up the foot of the
+-- screen, as a share of the room.
+local ABOVE_TOUCH = 0.8
+
+local touch_controls = nil
+
+-- On a screen that is wider than high a tree at the foot stands between the
+-- stick and the buttons. On one that is held upright they meet in the middle,
+-- over the tree.
+local function touch_covers_foot()
+  touch_controls = touch_controls
+    or trx.signal.config("input.enable_touch_controls")
+  return trx.ui.canvas.height > trx.ui.canvas.width and touch_controls:get()
+end
+
 -- The top left corner of a tree of the given size, as a placement table puts
 -- it.
-local function spot_in(placement, w, h)
+local function spot_in(placement, w, h, above_touch)
   local area = value_of(placement.canvas) and trx.ui.canvas
     or trx.ui.safe_area_for(w)
   local margin = value_of(placement.margin) or 0
+  local height, share_y = area.height, value_of(placement.y) or 0.5
+  if above_touch and share_y == 1 and touch_covers_foot() then
+    height = height * ABOVE_TOUCH
+  end
   local function along(start, room, size, share)
     local slack = room - 2 * margin - size
     return start + margin + (slack > 0 and slack * share or 0)
   end
   return along(area.x, area.width, w, value_of(placement.x) or 0.5),
-    along(area.y, area.height, h, value_of(placement.y) or 0.5)
+    along(area.y, height, h, share_y)
 end
 
-local function spot_of(place, w, h)
+local function spot_of(place, w, h, above_touch)
   if type(place) == "function" then
     return place(w, h)
   end
-  return spot_in(place or NO_PLACEMENT, w, h)
+  return spot_in(place or NO_PLACEMENT, w, h, above_touch)
+end
+
+-- Keeps a tree that stands at the foot of an upright screen clear of the touch
+-- buttons.
+local function stand_above_touch(layer)
+  rawset(layer, "_above_touch", true)
 end
 
 -- Forgets the corner of the tree when the signal changes. A signal followed
@@ -623,7 +649,7 @@ local function box_of(layer)
       else
         follow(layer, read)
       end
-    end, spot_of, layer.place, w, h)
+    end, spot_of, layer.place, w, h, layer._above_touch)
     spot = {
       x = x,
       y = y,
@@ -743,3 +769,5 @@ end)
 raw_events.attach(events.UI_PAINT_EXIT, function()
   paint_fades(true)
 end)
+
+return { stand_above_touch = stand_above_touch }

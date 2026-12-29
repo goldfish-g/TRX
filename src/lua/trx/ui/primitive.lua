@@ -458,15 +458,16 @@ primitive.backdrop = raw.draw_backdrop
 ---behind its screens, fitted to the screen's shape and darkened by the dim.
 ---Without an image, or where it does not exist, the screen behind the
 ---interface is black. The game's scene behind the canvas is drawn over.
+---`false` draws nothing, and leaves what is there.
 ---
 ---```lua
 ---trx.ui.primitive.background("india.webp", true, 0.5)
 ---```
----@param path? string The image file, named from the images directory, or as a screen reports it.
+---@param path? string|boolean The image file, named from the images directory, or as a screen reports it.
 ---@param mono? boolean Whether to draw it without its colour.
 ---@param dim? number How much to darken it, from `0` for not at all to `1` for black. Not darkened by default.
 ---@return boolean # Whether the image exists.
----@type fun(path?: string, mono?: boolean, dim?: number): boolean
+---@type fun(path?: string|boolean, mono?: boolean, dim?: number): boolean
 primitive.background = raw.draw_background
 
 ---Draws one sprite of an object on the canvas.

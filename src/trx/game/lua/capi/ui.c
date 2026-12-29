@@ -570,10 +570,14 @@ static int M_L_UIDrawBackdrop(lua_State *const L)
     return 0;
 }
 
-// trxc.ui.draw_background(path?: string, mono?: boolean, dim?: number): boolean
+// trxc.ui.draw_background(path?: string|boolean, mono?: boolean, dim?: number): boolean
 static int M_L_UIDrawBackground(lua_State *const L)
 {
     M_CheckPainting(L);
+    if (lua_isboolean(L, 1) && !lua_toboolean(L, 1)) {
+        lua_pushboolean(L, false);
+        return 1;
+    }
     const char *const name = luaL_optstring(L, 1, nullptr);
     const char *const path = name != nullptr
         ? GamePath_PeekResolve(GAME_DYNAMIC_PATH_IMAGE_FILE, name)
