@@ -17,7 +17,7 @@ set -euo pipefail
 name=1.13-r3
 repo=goldfish-g/TRX
 # The consoles this package was tried on; empty for a new one.
-tried_on=
+tried_on="Anbernic RG34SP with muOS"
 
 tag="portmaster-$name"
 title="TRX 1.13 for PortMaster handhelds (r3)"
