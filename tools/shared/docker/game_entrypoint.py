@@ -68,6 +68,7 @@ class PackageOptions(BaseOptions):
                 (self.build_root / "TRX.data", "TRX.data"),
                 (emscripten_dir / "trx-adapter.js", "trx-adapter.js"),
                 (emscripten_dir / "trx-adapter.d.ts", "trx-adapter.d.ts"),
+                (emscripten_dir / "LIBRARIES.txt", "LIBRARIES.txt"),
             ]
         elif self.platform == "win-installer":
             return [

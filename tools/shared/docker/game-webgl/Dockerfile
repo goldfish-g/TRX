@@ -5,6 +5,9 @@
 # stage takes the artifacts (libraries, includes etc.) from previous stages and
 # installs all the tools necessary to build TRX. SDL2, zlib and OpenGL ES come
 # with Emscripten itself.
+#
+# tools/shared/emscripten/LIBRARIES.txt goes along with the engine and holds
+# the notice of each library. A change here needs one there.
 
 FROM emscripten/emsdk:6.0.13 AS base
 
