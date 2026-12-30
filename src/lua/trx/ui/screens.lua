@@ -258,8 +258,7 @@ function Context:push(settings)
   local layer =
     trx.ui.layers.push(forwarded --[[@as trx.ui.layers.push.settings]])
   if
-    self._screen == ui.Screen.STATS
-    or self._screen == ui.Screen.RING_ENTRY
+    self._screen == ui.Screen.STATS or self._screen == ui.Screen.RING_ENTRY
   then
     stand_above_touch(layer)
   end
