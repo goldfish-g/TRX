@@ -53,6 +53,10 @@ such as IDBFS, which the engine hands over as `engine.idbfs`.
   Emscripten's Asyncify unwinds the game whenever it waits for its next frame
   and rewinds it once the page has had its turn, so the loop runs unchanged.
   `Clock_Delay` is where the game waits.
+- An error in a callback, such as in a thread that wakes up, goes to the
+  browser's console with its stack and its thread before Emscripten ends that
+  thread, as a failure to end it would hide the error (see
+  `tools/shared/emscripten/first-error.js`).
 - Where the engine differs by platform, it builds from `<module>_emscripten.c`
   in place of `<module>_generic.c`, such as `game/shell/host_*.c`, which
   answers what the page owns: the window, the storage and when to start.
