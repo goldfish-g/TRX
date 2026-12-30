@@ -1109,6 +1109,8 @@ elif host_machine.system() == 'emscripten'
     '-sEXPORTED_RUNTIME_METHODS=["callMain","FS","IDBFS","UTF8ToString"]',
     '-sEXPORTED_FUNCTIONS=["_main","_trx_get_version"]',
     '-lidbfs.js',
+    # Keeps the first error of a thread readable in the browser's console.
+    '--post-js', meson.project_source_root() / '../tools/shared/emscripten/first-error.js',
     # The files the game ships with load along with it, at the root of its
     # file system, where the desktop game finds them next to itself.
     '--preload-file', meson.project_source_root() / '../data/trx/ship@/',
