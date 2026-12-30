@@ -24,6 +24,7 @@ The package holds:
 | `trx-engine.js`    | The engine's JavaScript, which the loader loads.            |
 | `TRX.wasm`         | The engine.                                                 |
 | `TRX.data`         | The files TRX ships with, as in `data/trx/ship/`.           |
+| `LIBRARIES.txt`    | The licences of TRX and of the libraries in this build.     |
 
 The player's own game files are never part of the build.
 
