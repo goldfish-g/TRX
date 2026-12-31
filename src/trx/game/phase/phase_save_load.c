@@ -70,6 +70,9 @@ static PHASE_CONTROL M_Control(PHASE *const phase)
     if (Shell_IsExiting()) {
         return M_Leave(p, (GF_COMMAND) { .action = GF_EXIT_GAME });
     }
+    if (Output_Overlay_IsGameSnapshotStale()) {
+        Output_Overlay_CaptureGameSnapshot();
+    }
 
     if (!UI_Takeover_IsHeld(UI_TAKEOVER_SAVE_LOAD)
         || UI_Takeover_TakeChoice(UI_TAKEOVER_SAVE_LOAD)

@@ -4,6 +4,7 @@
 #include <trx/core/memory.h>
 #include <trx/game/input.h>
 #include <trx/game/music.h>
+#include <trx/game/output/overlay.h>
 #include <trx/game/shell.h>
 #include <trx/game/sound.h>
 #include <trx/game/ui/takeover.h>
@@ -52,6 +53,9 @@ static PHASE_CONTROL M_Control(PHASE *const phase)
     M_PRIV *const p = phase->priv;
     Input_Update();
     Shell_ProcessInput();
+    if (Output_Overlay_IsGameSnapshotStale()) {
+        Output_Overlay_CaptureGameSnapshot();
+    }
 
     switch (UI_Takeover_TakeChoice(UI_TAKEOVER_PAUSE)) {
     case UI_TAKEOVER_CHOICE_CANCEL:
