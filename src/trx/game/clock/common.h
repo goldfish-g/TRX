@@ -8,6 +8,11 @@
 // their turn, even when asked to hold for none.
 void Clock_Delay(int32_t ms);
 
+// Says how many frames run now, from how far the game is behind real time and
+// how long a frame lasts, both in ticks of SDL's performance counter. What the
+// platform does not make up for is taken off the lag.
+int32_t Clock_GetDueFrames(double *lag, double frame);
+
 // Disables any kind of waiting in Clock_WaitTick
 void Clock_DisableWait(void);
 

@@ -183,7 +183,7 @@ int32_t Clock_WaitTick(void)
     m_Accumulator += elapsed_ticks;
 
     // Determine how many frames we can "release" from the accumulator
-    int32_t frames = (int32_t)(m_Accumulator / frame_ticks);
+    int32_t frames = Clock_GetDueFrames(&m_Accumulator, frame_ticks);
     // Up to when the accumulator has the time
     Uint64 counted = current_counter;
 
@@ -206,7 +206,7 @@ int32_t Clock_WaitTick(void)
         counted = after_delay_counter;
 
         // Now, we should have at least one frame available
-        frames = (int32_t)(m_Accumulator / frame_ticks);
+        frames = Clock_GetDueFrames(&m_Accumulator, frame_ticks);
         if (frames < 1) {
             // To avoid a possible floating-point corner case, ensure at least
             // one frame

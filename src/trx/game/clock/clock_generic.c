@@ -8,3 +8,8 @@ void Clock_Delay(const int32_t ms)
         SDL_Delay((Uint32)ms);
     }
 }
+
+int32_t Clock_GetDueFrames(double *const lag, const double frame)
+{
+    return (int32_t)(*lag / frame);
+}
