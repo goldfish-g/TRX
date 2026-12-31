@@ -17,6 +17,11 @@ sws_*
 swr_*
 *RubberBand*
 #
+# Sets the texts the game comes with, some 840 calls in a row into a table, and
+# waits nowhere. Asyncify made it 228 KB instead of 65, and Chrome on a 32-bit
+# device ran out of addresses as it compiled it.
+GameString_RestoreDefaults
+#
 # Lua and PCRE2, as tools/shared/docker/game-webgl/Dockerfile builds them. Lua
 # runs the game's scripts but never waits within them: a binding that changes
 # the game flow queues a command for the game loop instead. PCRE2 calls no code
