@@ -247,8 +247,6 @@ dep_avcodec = dependency('libavcodec', static: staticdeps)
 dep_avfilter = dependency('libavfilter', static: staticdeps)
 dep_avformat = dependency('libavformat', static: staticdeps)
 dep_avutil = dependency('libavutil', static: staticdeps)
-dep_sdl2 = dependency('SDL2', static: staticdeps)
-dep_glew = dependency('glew', static: staticdeps)
 dep_pcre2 = dependency('libpcre2-8', static: staticdeps)
 dep_backtrace = c_compiler.find_library('backtrace', static: true, required: false)
 dep_swscale = dependency('libswscale', static: staticdeps)
@@ -257,12 +255,23 @@ dep_lua = dependency(get_option('lua_dep'), static: staticdeps)
 c_compiler.check_header('uthash.h', required: true)
 dep_mathlibrary = c_compiler.find_library('m', static: staticdeps, required: false)
 
+# Emscripten brings its own SDL2, zlib and OpenGL ES.
+if host_machine.system() == 'emscripten'
+  dep_sdl2 = null_dep
+  dep_glew = null_dep
+else
+  dep_sdl2 = dependency('SDL2', static: staticdeps)
+  dep_glew = dependency('glew', static: staticdeps)
+endif
+
 dep_zlib = null_dep
 if not staticdeps
   dep_zlib = dependency('zlib', static: staticdeps)
 endif
 
-if host_machine.system() == 'windows'
+if host_machine.system() == 'emscripten'
+  dep_opengl = null_dep
+elif host_machine.system() == 'windows'
   dep_opengl = c_compiler.find_library('opengl32')
 else
   dep_opengl = dependency('GL')
@@ -363,7 +372,6 @@ common_sources = [
   'trx/game/catalog/keys.c',
   'trx/game/catalog/manager.c',
   'trx/game/catalog/table.c',
-  'trx/game/clock/clock_generic.c',
   'trx/game/clock/common.c',
   'trx/game/clock/timer.c',
   'trx/game/clock/turbo.c',
@@ -1029,7 +1037,6 @@ common_sources = [
   'trx/game/shell/events.c',
   'trx/game/shell/flow.c',
   'trx/game/shell/game.c',
-  'trx/game/shell/host_generic.c',
   'trx/game/shell/input.c',
   'trx/game/shell/main.c',
   'trx/game/shell/platform.c',
@@ -1086,9 +1093,39 @@ else
   common_sources += ['trx/core/log_unknown.c']
 endif
 
+# Modules that differ by platform.
+platform = host_machine.system() == 'emscripten' ? 'emscripten' : 'generic'
+common_sources += [
+  'trx/game/clock/clock_@0@.c'.format(platform),
+  'trx/game/shell/host_@0@.c'.format(platform),
+]
+
 link_args = []
+name_suffix = []
 if host_machine.system() == 'windows'
   link_args += ['-static']
+elif host_machine.system() == 'emscripten'
+  name_suffix = 'js'
+  link_args += [
+    # The game loop waits for its frames. A browser cannot wait, so Asyncify
+    # saves the stack, gives control back to the page, and restores the stack
+    # afterwards. What it adds to the code is only small and fast after
+    # optimization, and meson does not tell the linker to optimize.
+    '-O@0@'.format(get_option('optimization')),
+    '-sASYNCIFY',
+    '-sASYNCIFY_STACK_SIZE=131072',
+    '-sALLOW_MEMORY_GROWTH',
+    '-sINITIAL_MEMORY=268435456',
+    '-sSTACK_SIZE=2097152',
+    '-sPTHREAD_POOL_SIZE=6',
+    '-sENVIRONMENT=web,worker',
+    '-sMODULARIZE',
+    '-sEXPORT_NAME=TRX',
+    '-sEXIT_RUNTIME',
+    '-sEXPORTED_RUNTIME_METHODS=callMain,FS',
+    '--preload-file',
+    meson.project_source_root() / '../data/trx/ship@/',
+  ]
 endif
 
 
@@ -1150,6 +1187,7 @@ executable(
   install: true,
   install_tag: 'common',
   c_args: ['-I.'],
+  name_suffix: name_suffix,
 )
 
 if host_machine.system() == 'darwin'

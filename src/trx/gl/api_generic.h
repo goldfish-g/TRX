@@ -9,6 +9,7 @@
 #define TRX_GL_CONTEXT_MAJOR_VERSION 3
 #define TRX_GL_CONTEXT_MINOR_VERSION 3
 #define TRX_GL_CONTEXT_PROFILE SDL_GL_CONTEXT_PROFILE_CORE
+#define TRX_GL_CONTEXT_ALPHA_SIZE 8
 
 // Every shader starts with this.
 #define TRX_GL_SHADER_PRELUDE "#version 330 core\n"

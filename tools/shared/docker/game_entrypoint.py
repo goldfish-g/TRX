@@ -91,6 +91,11 @@ class BuildOptions(BaseOptions):
                 f"/app/tools/shared/docker/{docker_dir[self.platform]}"
                 "/meson_linux_mingw32.txt",
             ]
+        if self.platform == "webgl":
+            return [
+                "--cross",
+                "/app/tools/shared/docker/game-webgl/meson_emscripten.txt",
+            ]
         return []
 
     @property
