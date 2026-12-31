@@ -137,6 +137,7 @@ typedef struct {
 typedef struct {
     MEMORY_ARENA_ALLOCATOR alloc;
     VECTOR *ops[UI_LAYER_NUMBER_OF];
+    float interface_visibility;
 } M_PRIV;
 
 static M_PRIV m_Priv = {
@@ -740,6 +741,11 @@ void UI_ScheduleDrawScreenFlatQuad(
     const int32_t sx, const int32_t sy, const int32_t z, const int32_t w,
     const int32_t h, const RGBA_8888 color)
 {
+    if (UI_GetLayer() > UI_LAYER_INTERFACE && sx <= 0 && sy <= 0
+        && sx + w >= Viewport_GetWidth(VIEWPORT_UI)
+        && sy + h >= Viewport_GetHeight(VIEWPORT_UI)) {
+        m_Priv.interface_visibility *= 1.0f - color.a / 255.0f;
+    }
     M_SCHEDULE_OP(
         M_DrawOp_Quad,
         ((M_DRAW_OP_QUAD) {
@@ -976,6 +982,7 @@ void UI_ShutdownDraw(void)
 void UI_ClearDraw(void)
 {
     M_PRIV *const p = &m_Priv;
+    p->interface_visibility = 1.0f;
     for (int32_t i = 0; i < UI_LAYER_NUMBER_OF; i++) {
         Vector_Clear(p->ops[i]);
     }
@@ -994,6 +1001,11 @@ void UI_Draw(void)
             op->draw(op);
         }
     }
+}
+
+float UI_GetInterfaceVisibility(void)
+{
+    return m_Priv.interface_visibility;
 }
 
 void UI_DrawBinocularMask(void)
