@@ -9,6 +9,7 @@
 
 #include <SDL2/SDL_mutex.h>
 #include <SDL2/SDL_thread.h>
+#include <SDL2/SDL_timer.h>
 #include <emscripten.h>
 #include <emscripten/threading.h>
 #include <errno.h>
@@ -21,6 +22,7 @@
 
 #define M_STEP_BYTES                                                           \
     (AUDIO_SAMPLES * AUDIO_WORKING_CHANNELS * (int32_t)sizeof(float))
+#define M_STEP_MS (AUDIO_SAMPLES * 1000.0 / AUDIO_WORKING_RATE)
 
 // A power of two, so that the counters may run over.
 #define M_RING_FRAMES 16384
@@ -30,6 +32,15 @@
 #define M_READY_MS 20
 #define M_MORE_MS 10
 #define M_MOST_MS 200
+
+// How far the sound may get ahead of the time, and how much faster it may go
+// from there on. After a stay in another app a browser asks at once for sound
+// that it missed, up to all of that time, and a film, which keeps time by it,
+// would jump ahead by as much.
+#define M_AHEAD_MS 300.0
+#define M_AHEAD_SPEED 1.1
+#define M_STAY_MS 500.0
+#define M_REST_MS 5
 
 // How often the mixer looks after a player that takes nothing, and when it
 // goes on without it.
@@ -223,8 +234,21 @@ static int32_t M_Thread(void *const user_data)
     int32_t ready_ms = M_READY_MS;
     int32_t gaps = 0;
     int32_t stalled_ms = 0;
+    double allowed_ms = M_AHEAD_MS;
+    double last_ms = emscripten_get_now();
     while (!atomic_load(&m_ShouldStop)) {
-        if (gaps != atomic_load(&m_Ring.gaps)) {
+        const double now_ms = emscripten_get_now();
+        allowed_ms += (now_ms - last_ms) * M_AHEAD_SPEED;
+        CLAMPG(allowed_ms, M_AHEAD_MS);
+        if (now_ms - last_ms > M_STAY_MS) {
+            allowed_ms = M_AHEAD_MS / 3.0;
+        }
+        last_ms = now_ms;
+
+        // Silence because the player is ahead is no reason to have more ready.
+        if (allowed_ms < M_AHEAD_MS / 2.0) {
+            gaps = atomic_load(&m_Ring.gaps);
+        } else if (gaps != atomic_load(&m_Ring.gaps)) {
             if (gaps == 0) {
                 emscripten_console_log(
                     "The sound had a gap: from now on more of it is ready.");
@@ -238,6 +262,11 @@ static int32_t M_Thread(void *const user_data)
         const int32_t wanted =
             m_Rate / 1000 * ready_ms + atomic_load(&m_Ring.least);
         if (ready < MIN(wanted, M_RING_FRAMES * 3 / 4)) {
+            if (allowed_ms < M_STEP_MS) {
+                SDL_Delay(M_REST_MS);
+                continue;
+            }
+            allowed_ms -= M_STEP_MS;
             M_MixStep(true);
             stalled_ms = 0;
             continue;
