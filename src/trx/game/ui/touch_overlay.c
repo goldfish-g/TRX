@@ -47,6 +47,9 @@
 #define M_ICON_SCALE 1.4f
 #define M_DRAW_WEAPON_ALT_OFFSET_X 0.21f
 #define M_DRAW_WEAPON_ALT_OFFSET_Y 0.32f
+// How finely the size of controls that find no room is worked out: halved this
+// many times over.
+#define M_FIT_STEPS 12
 
 // Sprite index offsets within O_ALPHABET for touch overlay icons.
 // Must match mapping_touch.txt and text_autogen.def.
@@ -98,6 +101,14 @@ typedef struct {
     bool is_dpad;
     int32_t def_index;
 } M_TOUCH_BUTTON;
+
+// How the controls stand in the window.
+typedef struct {
+    float btn_scale;
+    float dpad_scale;
+    // How far above their usual place the buttons at the right stand.
+    float lift;
+} M_TOUCH_FIT;
 
 typedef struct {
     SDL_FingerID id;
@@ -207,6 +218,105 @@ static void M_GetDefOffset(
     *out_y = def->offset_y;
 }
 
+// How far the buttons at the right have to move up, so that the stick takes
+// none of the presses on them. That is not at all while it does not reach them.
+static float M_GetLift(
+    const float vw, const float btn_ref, const float dpad_ref)
+{
+    const M_TOUCH_BUTTON_DEF *const dpad = &m_ButtonDefs[0];
+    float lift = 0.0f;
+    bool is_clear;
+    do {
+        is_clear = true;
+        for (int32_t i = 0; i < M_NUM_BUTTON_DEFS; i++) {
+            const M_TOUCH_BUTTON_DEF *const def = &m_ButtonDefs[i];
+            if (def->anchor != M_ANCHOR_BOTTOM_RIGHT || !M_IsDefEnabled(def)) {
+                continue;
+            }
+            float offset_x;
+            float offset_y;
+            M_GetDefOffset(def, &offset_x, &offset_y);
+            const float dx =
+                vw - offset_x * btn_ref - dpad->offset_x * dpad_ref;
+            const float dy =
+                offset_y * btn_ref + lift - dpad->offset_y * dpad_ref;
+            const float reach = dpad->radius * dpad_ref * M_HIT_GENEROSITY
+                + def->radius * btn_ref;
+            if (dx * dx + dy * dy < reach * reach) {
+                // Half a pixel more, or rounding could bring it back here.
+                lift += sqrtf(reach * reach - dx * dx) - dy + 0.5f;
+                is_clear = false;
+            }
+        }
+    } while (!is_clear);
+    return lift;
+}
+
+// Whether the buttons at the right have room at these sizes. Where they moved
+// up, they have to stay below the area in which those at the top react, or a
+// press on the highest one would open a menu as well.
+static bool M_TryFit(
+    const float vw, const float vh, const float ref, M_TOUCH_FIT *const fit)
+{
+    const float btn_ref = ref * fit->btn_scale;
+    fit->lift =
+        M_GetLift(vw, btn_ref, ref * fit->dpad_scale * M_DPAD_BASE_SCALE);
+    if (fit->lift <= 0.0f) {
+        return true;
+    }
+
+    float top_bar = 0.0f;
+    float highest = 0.0f;
+    for (int32_t i = 0; i < M_NUM_BUTTON_DEFS; i++) {
+        const M_TOUCH_BUTTON_DEF *const def = &m_ButtonDefs[i];
+        if (!M_IsDefEnabled(def)) {
+            continue;
+        }
+        float offset_x;
+        float offset_y;
+        M_GetDefOffset(def, &offset_x, &offset_y);
+        if (def->anchor == M_ANCHOR_TOP_CENTER) {
+            const float reach =
+                def->radius * M_HIT_GENEROSITY + M_FINGER_RADIUS;
+            top_bar = MAX(top_bar, (offset_y + reach) * btn_ref);
+        } else if (def->anchor == M_ANCHOR_BOTTOM_RIGHT) {
+            highest = MAX(highest, (offset_y + def->radius) * btn_ref);
+        }
+    }
+    return highest + fit->lift <= vh - top_bar;
+}
+
+// The controls have the sizes the player picked. Where the stick would lie on
+// buttons at those sizes, the buttons move up until it does not, all of them
+// together. Only where the window is not high enough for that, buttons and
+// stick get smaller, both by the same factor and no more than they have to.
+static M_TOUCH_FIT M_GetFit(const float vw, const float vh)
+{
+    const float ref = MIN(vw, vh);
+    const M_TOUCH_FIT wanted = {
+        .btn_scale = g_Config.input.touch_button_scale,
+        .dpad_scale = g_Config.input.touch_dpad_scale,
+    };
+    M_TOUCH_FIT fit = wanted;
+    if (M_TryFit(vw, vh, ref, &fit)) {
+        return fit;
+    }
+
+    float fits = 0.0f;
+    float step = 1.0f;
+    M_TOUCH_FIT result = {};
+    for (int32_t i = 0; i < M_FIT_STEPS; i++) {
+        step /= 2.0f;
+        fit.btn_scale = wanted.btn_scale * (fits + step);
+        fit.dpad_scale = wanted.dpad_scale * (fits + step);
+        if (M_TryFit(vw, vh, ref, &fit)) {
+            fits += step;
+            result = fit;
+        }
+    }
+    return result;
+}
+
 static void M_ComputeButtonLayout(void)
 {
     const int32_t vw = Viewport_GetWidth(VIEWPORT_WINDOW);
@@ -227,8 +337,9 @@ static void M_ComputeButtonLayout(void)
     }
 
     const float ref = (float)(vw < vh ? vw : vh);
-    const float btn_scale = g_Config.input.touch_button_scale;
-    const float dpad_scale = g_Config.input.touch_dpad_scale;
+    const M_TOUCH_FIT fit = M_GetFit(vw, vh);
+    const float btn_scale = fit.btn_scale;
+    const float dpad_scale = fit.dpad_scale;
 
     m_FingerRadius = M_FINGER_RADIUS * ref * btn_scale;
     m_BorderThickness = ref * M_BORDER_RATIO * btn_scale;
@@ -267,7 +378,7 @@ static void M_ComputeButtonLayout(void)
             ax = (float)vw;
             ay = (float)vh;
             btn->cx = ax - offset_x * ref * scale;
-            btn->cy = ay - offset_y * ref * scale;
+            btn->cy = ay - offset_y * ref * scale - fit.lift;
             break;
         case M_ANCHOR_TOP_CENTER:
             ax = (float)vw / 2.0f;
