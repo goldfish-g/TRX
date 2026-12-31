@@ -10,9 +10,6 @@
 #include <stdint.h>
 #include <string.h>
 
-// The mixer must never wait for the decoder, and a seek must never discard
-// audible audio. 0.37 s of stereo sits comfortably between the two.
-#define RING_FLOATS (1 << 15)
 #define RING_MASK (RING_FLOATS - 1)
 #define RING_REFILL_FLOATS (RING_FLOATS / 2)
 #define MIX_CHUNK_FLOATS 1024
