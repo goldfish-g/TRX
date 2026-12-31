@@ -1078,6 +1078,7 @@ endif
 # A module that differs by platform builds from <module>_<platform>.c.
 platform = host_machine.system() == 'emscripten' ? 'emscripten' : 'generic'
 common_sources += [
+  'trx/av/audio_device_' + platform + '.c',
   'trx/game/clock/clock_' + platform + '.c',
   'trx/game/shell/host_' + platform + '.c',
 ]

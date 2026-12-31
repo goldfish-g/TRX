@@ -104,8 +104,7 @@ RESULT Audio_Init(void)
     desired.callback = M_MixerCallback;
     desired.userdata = nullptr;
 
-    SDL_AudioSpec delivered;
-    g_AudioDeviceID = SDL_OpenAudioDevice(nullptr, 0, &desired, &delivered, 0);
+    g_AudioDeviceID = Audio_Device_Open(&desired);
 
     FAIL_IF(
         g_AudioDeviceID == 0, "the audio device could not be opened: %s",
@@ -118,7 +117,7 @@ RESULT Audio_Init(void)
     m_MixBuffer = Memory_Alloc(m_MixBufferCapacity);
     m_WorkerMutex = SDL_CreateMutex();
 
-    SDL_PauseAudioDevice(g_AudioDeviceID, 0);
+    Audio_Device_Start(g_AudioDeviceID);
 
     Audio_Sample_Init();
     Audio_Stream_Init();
@@ -144,11 +143,11 @@ RESULT Audio_Shutdown(void)
     M_StopWorker();
 
     if (g_AudioDeviceID) {
-        SDL_PauseAudioDevice(g_AudioDeviceID, 1);
+        Audio_Device_Stop(g_AudioDeviceID);
         if (!m_CallbackSeen) {
             m_ShouldSkipSDLQuitAudio = true;
         } else {
-            SDL_CloseAudioDevice(g_AudioDeviceID);
+            Audio_Device_Close(g_AudioDeviceID);
         }
         g_AudioDeviceID = 0;
     }
@@ -194,7 +193,7 @@ void Audio_LockDevice(void)
     if (g_AudioDeviceID == 0) {
         return;
     }
-    SDL_LockAudioDevice(g_AudioDeviceID);
+    Audio_Device_Lock(g_AudioDeviceID);
 }
 
 void Audio_UnlockDevice(void)
@@ -202,7 +201,7 @@ void Audio_UnlockDevice(void)
     if (g_AudioDeviceID == 0) {
         return;
     }
-    SDL_UnlockAudioDevice(g_AudioDeviceID);
+    Audio_Device_Unlock(g_AudioDeviceID);
 }
 
 void Audio_WorkerLock(void)
@@ -224,11 +223,11 @@ void Audio_WorkerUnlock(void)
 void Audio_SetReverbType(const uint8_t reverb_type)
 {
     if (g_AudioDeviceID) {
-        SDL_LockAudioDevice(g_AudioDeviceID);
+        Audio_Device_Lock(g_AudioDeviceID);
     }
     Audio_Reverb_SetType(reverb_type);
     if (g_AudioDeviceID) {
-        SDL_UnlockAudioDevice(g_AudioDeviceID);
+        Audio_Device_Unlock(g_AudioDeviceID);
     }
 }
 
@@ -236,11 +235,11 @@ uint8_t Audio_GetReverbType(void)
 {
     uint8_t reverb_type = 0;
     if (g_AudioDeviceID) {
-        SDL_LockAudioDevice(g_AudioDeviceID);
+        Audio_Device_Lock(g_AudioDeviceID);
     }
     reverb_type = Audio_Reverb_GetType();
     if (g_AudioDeviceID) {
-        SDL_UnlockAudioDevice(g_AudioDeviceID);
+        Audio_Device_Unlock(g_AudioDeviceID);
     }
     return reverb_type;
 }

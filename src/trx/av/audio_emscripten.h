@@ -1,6 +1,8 @@
 #pragma once
 
-// How many samples the audio device asks for at a time. Browsers fill it on
-// the page's own thread between frames, so it has to outlast a slow frame or
-// the sound stutters.
-#define AUDIO_SAMPLES 2048
+// How many samples the mixer makes at a time. A thread of its own makes them,
+// just before the browser plays them. SDL rounds every step down to whole
+// samples as it converts it to the rate of the device, and collects steps of
+// less than 512. This one it takes as it is, and makes exactly 640 of it at
+// 48000 Hz.
+#define AUDIO_SAMPLES 588
