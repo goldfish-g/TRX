@@ -84,6 +84,7 @@ lint:
 
 trx-build-linux target='debug': (image-linux "0") (_docker_run "rrdash/trx-linux" "build" "--target" target)
 trx-build-win target='debug': (image-win "0") (_docker_run "rrdash/trx-win" "build" "--target" target)
+trx-build-webgl target='debug': (image-webgl "0") (_docker_run "rrdash/trx-webgl" "build" "--target" target)
 
 trx-build-win32 target='debug': (image-win32 "0") (_docker_run "rrdash/trx-win32" "build" "--target" target)
 trx-build-win-installer target='release' *args: \
