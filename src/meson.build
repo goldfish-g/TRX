@@ -1123,6 +1123,9 @@ elif host_machine.system() == 'emscripten'
     '-sEXPORT_NAME=TRX',
     '-sEXIT_RUNTIME',
     '-sEXPORTED_RUNTIME_METHODS=callMain,FS',
+    # Keeps the first error of a thread readable in the console of the browser.
+    '--post-js',
+    meson.project_source_root() / '../tools/shared/emscripten/first-error.js',
     '--preload-file',
     meson.project_source_root() / '../data/trx/ship@/',
   ]
