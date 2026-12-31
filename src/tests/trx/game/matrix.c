@@ -186,6 +186,25 @@ TEST(interpolating_keeps_the_scale_of_a_matrix)
     CHECK(reach > 4096 * 4 / 3 - 8 && reach < 4096 * 4 / 3 + 8);
 }
 
+TEST(interpolating_keeps_a_place_far_from_the_origin)
+{
+    // A level can reach beyond 128 squares, where the position no longer
+    // fits into 32 bits once it is shifted.
+    const XYZ_32 pos = { .x = 134656, .y = 2048, .z = 200000 };
+    Matrix_GenerateW2V(&pos, &(XYZ_16) {});
+    Matrix_ResetStack();
+    *g_MatrixPtr = g_ViewMatrix;
+    *g_WMatrixPtr = g_IDMatrix;
+    Matrix_TranslateAbs32(pos);
+    Matrix_InitInterpolate(512, 1024);
+    Matrix_Interpolate();
+
+    const XYZ_32 world = Matrix_MulVec32_M(g_WMatrixPtr, (XYZ_32) {});
+    CHECK(world.x == pos.x);
+    CHECK(world.y == pos.y);
+    CHECK(world.z == pos.z);
+}
+
 TEST(reflecting_a_mesh_mirrors_it_across_the_plane)
 {
     // A point of a reflected mesh has to land where the mirror shows the
