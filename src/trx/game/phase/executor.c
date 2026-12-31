@@ -5,6 +5,7 @@
 #include <trx/core/log.h>
 #include <trx/core/memory.h>
 #include <trx/core/strings.h>
+#include <trx/core/utils.h>
 #include <trx/game/clock.h>
 #include <trx/game/console/common.h>
 #include <trx/game/const.h>
@@ -49,6 +50,8 @@ static int32_t m_PhaseStackSize = 0;
 static PHASE *m_PhaseStack[M_MAX_PHASES] = {};
 static bool m_PendingFadeToBlack = false;
 static bool m_WarmUpPending = false;
+// Halves of a tick that went by and that no tick has made up for yet.
+static int32_t m_HalfTicks = 0;
 static FADER_ARGS m_PendingFadeToBlackArgs;
 
 static double m_LastFlipMs = 0.0;
@@ -108,6 +111,29 @@ static void M_SetHalfFrameRate(void)
     Interpolation_SetUIRate(0.5);
 }
 
+// Waits until a tick is due and returns how many are. With half frames the
+// clock counts halves of a tick, and slow frames take several of them on either
+// side of the half frame, so both sides count.
+static int32_t M_WaitTicks(void)
+{
+    const int32_t frames = Clock_WaitTick();
+    if (!M_HasHalfFrames()) {
+        m_HalfTicks = 0;
+        return frames;
+    }
+    m_HalfTicks += frames;
+    const int32_t ticks = MAX(m_HalfTicks / 2, 1);
+    // A loop that draws no half frame takes a tick for each half, and owes
+    // none.
+    m_HalfTicks = MAX(m_HalfTicks - ticks * 2, -1);
+    return ticks;
+}
+
+static void M_WaitHalfTick(void)
+{
+    m_HalfTicks += Clock_WaitTick();
+}
+
 static void M_DrawHeldScreen(void)
 {
     Output_BeginScene();
@@ -158,7 +184,7 @@ static GF_COMMAND M_ChangeScreen(const PHASE *const phase)
     // to end, such as to load a level, does not run as ticks of the fade.
     Clock_SyncTick();
     while (LUA_UI_IsHoldingScreen()) {
-        const int32_t nframes = Clock_WaitTick();
+        const int32_t nframes = M_WaitTicks();
         for (int32_t frame = 0; frame < nframes; frame++) {
             m_CurrentFrame++;
 
@@ -192,7 +218,7 @@ static GF_COMMAND M_ChangeScreen(const PHASE *const phase)
             M_SetHalfFrameRate();
             Output_SetTime(m_CurrentFrame - 0.5f);
             M_DrawHeldScreen();
-            Clock_WaitTick();
+            M_WaitHalfTick();
         }
 
         Interpolation_SetRate(1.0f);
@@ -420,7 +446,7 @@ GF_COMMAND PhaseExecutor_Run(PHASE *const phase)
     }
 
     while (true) {
-        int32_t nframes = Clock_WaitTick();
+        int32_t nframes = M_WaitTicks();
         int32_t frame = 0;
         while (true) {
             const PHASE_CONTROL control = M_Control(phase);
@@ -450,7 +476,7 @@ GF_COMMAND PhaseExecutor_Run(PHASE *const phase)
             M_SetHalfFrameRate();
             Output_SetTime(m_CurrentFrame - 0.5f);
             M_Draw(phase);
-            Clock_WaitTick();
+            M_WaitHalfTick();
         }
 
         Interpolation_SetRate(1.0);
