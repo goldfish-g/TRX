@@ -156,6 +156,11 @@ void TouchOverlay_ExitSelectionMode(void)
     m_Selecting = false;
 }
 
+float TouchOverlay_GetTopCenterBottom(void)
+{
+    return 0.0f;
+}
+
 bool Input_IsBackendEnabled(const INPUT_BACKEND backend)
 {
     return backend == INPUT_BACKEND_KEYBOARD;

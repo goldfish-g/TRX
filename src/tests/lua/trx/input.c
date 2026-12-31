@@ -522,6 +522,11 @@ void TouchOverlay_ExitSelectionMode(void)
     FAKE_RECORD("touch_select", FV(selecting));
 }
 
+float TouchOverlay_GetTopCenterBottom(void)
+{
+    return 0.0f;
+}
+
 void Input_EnterListenMode(void)
 {
     m_Listening = true;

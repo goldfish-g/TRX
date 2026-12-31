@@ -895,6 +895,24 @@ bool TouchOverlay_IsVisible(void)
     return m_Visible;
 }
 
+float TouchOverlay_GetTopCenterBottom(void)
+{
+    if (!m_Visible || g_Config.input.touch_opacity <= 0.0f) {
+        return 0.0f;
+    }
+    const int32_t vw = Viewport_GetWidth(VIEWPORT_WINDOW);
+    const int32_t vh = Viewport_GetHeight(VIEWPORT_WINDOW);
+    const float ref = MIN(vw, vh) * M_GetFit(vw, vh).btn_scale;
+    float result = 0.0f;
+    for (int32_t i = 0; i < M_NUM_BUTTON_DEFS; i++) {
+        const M_TOUCH_BUTTON_DEF *const def = &m_ButtonDefs[i];
+        if (def->anchor == M_ANCHOR_TOP_CENTER && M_IsDefEnabled(def)) {
+            result = MAX(result, (def->offset_y + def->radius) * ref);
+        }
+    }
+    return result;
+}
+
 void TouchOverlay_Draw(void)
 {
     if (!m_Visible) {
