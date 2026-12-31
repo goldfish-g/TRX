@@ -60,6 +60,7 @@
   - `Path:is_reachable()` → `trx.files.is_writable(path)`
 - Changed `trx.game.screenshot()` to take a path in a folder that the game writes to, such as `screenshots/title.png`, instead of a path on the disk
 - Changed `game.Level.script_path` and `Track:path()` to return a path in the game folder, such as `scripts/gym.lua`, instead of a path on the disk
+- Changed script errors to appear on the screen only while the console is open, while the log still has every error
 - Removed `trx.path.resolve`, `trx.path.resolve_all` and `trx.path.kinds` in favor of `trx.files`
 - Removed `trx.path.new`, `trx.path.trx_dir`, `trx.path.games_dir`, `trx.path.legacy_saves_dir` and the `%token%` text of paths
 - Fixed the game freezing before the title screen on slow devices, in games with scripts in many levels
