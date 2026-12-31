@@ -48,7 +48,8 @@ class PackageOptions(BaseOptions):
 
     @property
     def ship_dirs(self) -> list[Path]:
-        if self.platform == "win-installer":
+        # The browser build has the ship files in TRX.data.
+        if self.platform in ("win-installer", "webgl"):
             return []
         return [Path("/app/data/trx/ship/")]
 
@@ -59,6 +60,15 @@ class PackageOptions(BaseOptions):
 
         elif self.platform in ("win", "win32"):
             return [(self.build_root / "TRX.exe", "TRX.exe")]
+        elif self.platform == "webgl":
+            loader_dir = TOOLS_DIR / "shared/emscripten"
+            return [
+                (self.build_root / "TRX.js", "trx-engine.js"),
+                (self.build_root / "TRX.wasm", "TRX.wasm"),
+                (self.build_root / "TRX.data", "TRX.data"),
+                (loader_dir / "trx-adapter.js", "trx-adapter.js"),
+                (loader_dir / "trx-adapter.d.ts", "trx-adapter.d.ts"),
+            ]
         elif self.platform == "win-installer":
             return [
                 (

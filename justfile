@@ -95,6 +95,7 @@ trx-build-win-installer target='release' *args: \
 
 trx-package-linux target='debug' *args: (trx-build-linux target) (_docker_run "rrdash/trx-linux" "package" args)
 trx-package-win target='debug' *args: (trx-build-win target) (_docker_run "rrdash/trx-win" "package" args)
+trx-package-webgl target='debug' *args: (trx-build-webgl target) (_docker_run "rrdash/trx-webgl" "package" args)
 trx-package-win32 target='debug' *args: (trx-build-win32 target) (_docker_run "rrdash/trx-win32" "package" args)
 trx-package-win-te artifact_path output *args:
     python3 tools/lint/gen/te_symlinks
