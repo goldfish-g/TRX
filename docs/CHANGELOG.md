@@ -70,6 +70,7 @@
 
 **Rendering**
 - Changed pictures that are wider than the screen to be shown whole, with black bars above and below, instead of losing their sides
+- Changed the TR1 title screen to show the original 4:3 picture on screens that are closer to 4:3 than to 16:9
 - Fixed textures placed flush against walls, floors and ceilings disappearing
 - Fixed flare sparks, fire and smoke near Lara disappearing while she looks through the binoculars (#7251 / TRX2156)
 - Fixed some fast projectiles, such as the plasma balls of the Claw Mutants, stuttering at high frame rates
