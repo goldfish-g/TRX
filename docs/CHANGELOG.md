@@ -69,6 +69,7 @@
 - Fixed Lara slowly sinking while she stands on a flat swamp floor (TRX2275)
 
 **Rendering**
+- Changed pictures that are wider than the screen to be shown whole, with black bars above and below, instead of losing their sides
 - Fixed textures placed flush against walls, floors and ceilings disappearing
 - Fixed flare sparks, fire and smoke near Lara disappearing while she looks through the binoculars (#7251 / TRX2156)
 - Fixed some fast projectiles, such as the plasma balls of the Claw Mutants, stuttering at high frame rates
