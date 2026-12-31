@@ -184,6 +184,8 @@ int32_t Clock_WaitTick(void)
 
     // Determine how many frames we can "release" from the accumulator
     int32_t frames = (int32_t)(m_Accumulator / frame_ticks);
+    // Up to when the accumulator has the time
+    Uint64 counted = current_counter;
 
     if (frames < 1) {
         // Not enough accumulated time for even one frame
@@ -201,6 +203,7 @@ int32_t Clock_WaitTick(void)
         const double after_delay_elapsed =
             (double)(after_delay_counter - current_counter);
         m_Accumulator += after_delay_elapsed;
+        counted = after_delay_counter;
 
         // Now, we should have at least one frame available
         frames = (int32_t)(m_Accumulator / frame_ticks);
@@ -217,8 +220,9 @@ int32_t Clock_WaitTick(void)
     // Consume the frames from the m_Accumulator
     m_Accumulator -= frames * frame_ticks;
 
-    // Update the last counter to the current performance counter
-    m_LastCounter = SDL_GetPerformanceCounter();
+    // The time since then, such as the turn of the platform, counts for the
+    // next frame
+    m_LastCounter = counted;
 
     return frames;
 }
