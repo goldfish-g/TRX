@@ -32,6 +32,16 @@ extern SDL_AudioDeviceID g_AudioDeviceID;
 // Reports an audio device that is not open.
 RESULT Audio_CheckDevice(void);
 
+// The device that plays the sound, by platform. It calls the callback of the
+// spec for more, which the lock keeps out. Opening it returns 0, as SDL does,
+// if there is none.
+SDL_AudioDeviceID Audio_Device_Open(const SDL_AudioSpec *spec);
+void Audio_Device_Start(SDL_AudioDeviceID id);
+void Audio_Device_Stop(SDL_AudioDeviceID id);
+void Audio_Device_Close(SDL_AudioDeviceID id);
+void Audio_Device_Lock(SDL_AudioDeviceID id);
+void Audio_Device_Unlock(SDL_AudioDeviceID id);
+
 void Audio_LockDevice(void);
 void Audio_UnlockDevice(void);
 
