@@ -110,7 +110,9 @@ Please refer to [this document](docs/CHANGELOG.md).
 
 3. **Can I play this on Mac, Linux, Android...?**
 
-    Currently supported platforms include Windows, Linux and macOS.
+    Currently supported platforms include Windows, Linux and macOS. TRX also
+    builds for web browsers, for use in a web page. See
+    [BUILDING_FOR_WEB.md](docs/BUILDING_FOR_WEB.md).
 
 4. **Can I play this with a controller?**
 
