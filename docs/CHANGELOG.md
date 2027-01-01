@@ -9,6 +9,7 @@
 **Controls**
 - Added four touch buttons, numbered 1 to 4, which appear at the right of the screen once the player binds an action to them in the controls menu
 - Fixed the controls menu showing the wrong icons for the inventory and pause buttons of the touch controls
+- Fixed an action that a player unbound on the touch controls getting its button back after a restart
 
 **UI**
 - Changed the statistics to stand above the touch buttons on a screen held upright
