@@ -97,8 +97,8 @@ typedef struct {
     bool (*is_feature_enabled)(void);
     bool is_dpad;
     // The number on an extra button, or 0 for any other button. The extra
-    // buttons have no role of their own, and show only once the player binds
-    // one to them.
+    // buttons have no role of their own, and show only once the player or
+    // the game puts one on them.
     int32_t extra_number;
 } M_TOUCH_BUTTON_DEF;
 
@@ -1107,6 +1107,16 @@ bool TouchOverlay_ProcessEvent(const SDL_Event *const event)
 int32_t TouchOverlay_GetPositionCount(void)
 {
     return M_NUM_POSITIONS;
+}
+
+int32_t TouchOverlay_GetExtraPosition(const int32_t index)
+{
+    for (int32_t i = 0; i < M_NUM_BUTTON_DEFS; i++) {
+        if (m_ButtonDefs[i].extra_number == index + 1) {
+            return M_DEF_TO_POS(i);
+        }
+    }
+    return -1;
 }
 
 INPUT_ROLE TouchOverlay_GetPositionDefaultRole(const int32_t position)

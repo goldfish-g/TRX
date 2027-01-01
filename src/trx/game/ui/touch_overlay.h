@@ -32,6 +32,10 @@ bool TouchOverlay_TakeTap(void);
 
 // Metadata exposed to the input backend for default binding generation.
 int32_t TouchOverlay_GetPositionCount(void);
+
+// The position of an extra button. Their indices start at 0, and the numbers
+// shown on them at 1.
+int32_t TouchOverlay_GetExtraPosition(int32_t index);
 INPUT_ROLE TouchOverlay_GetPositionDefaultRole(int32_t position);
 
 // Selection mode for touch remap listen phase.

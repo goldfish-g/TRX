@@ -18,6 +18,9 @@
 - Added an optional `stats_backdrop` to `display_picture`, which shows a picture, or the level as the player left it, the way the statistics show what is behind them
 - Added an optional `near_limit`, how near to the camera the world is still drawn, for levels built with TombATI or TR1X before 4.7
 
+**Lua**
+- Added `trx.input.set_touch_buttons`, which puts roles on the extra touch buttons for a level, where the player has not bound them
+
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0
 **Lara's movement**

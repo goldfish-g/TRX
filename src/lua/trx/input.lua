@@ -442,6 +442,44 @@ end
 M.is_suppressed = raw.is_suppressed
 
 -------------------------------------------------------------------------------
+-- The extra touch buttons.
+-------------------------------------------------------------------------------
+
+local TOUCH_BUTTONS = 4
+
+---Puts roles on the extra touch buttons, which are numbered 1 to 4.
+---
+---Use this for a level that gives a role a meaning of its own, where the
+---on-screen controls have no button for that role. A button shows only while
+---something is on it.
+---
+---The player's own bindings come first. A role moves to the next free button
+---where the player uses the one named here, and gets no button where the player
+---has already bound it on the touch controls. Unbinding a role in the controls
+---menu takes its button away until the script of the level runs again. Nothing
+---is saved.
+---
+---Each call replaces the one before it. The buttons are cleared when the level
+---unloads.
+---
+---```lua
+---trx.input.set_touch_buttons({ [1] = trx.input.Role.USE_FLARE })
+---```
+---@param roles table<integer, trx.input.Role> The role for each button, by the number of the button.
+function M.set_touch_buttons(roles)
+  for button in pairs(roles) do
+    if
+      math.type(button) ~= "integer"
+      or button < 1
+      or button > TOUCH_BUTTONS
+    then
+      error("the touch buttons are numbered 1 to " .. TOUCH_BUTTONS, 2)
+    end
+  end
+  raw.set_touch_buttons(roles[1], roles[2], roles[3], roles[4])
+end
+
+-------------------------------------------------------------------------------
 -- what the player is on
 -------------------------------------------------------------------------------
 
@@ -848,4 +886,5 @@ trx.events.on_level_unload(function()
   grab_epoch = grab_epoch + 1
   raw.clear_suppressed()
   raw.hold(false)
+  raw.set_touch_buttons()
 end)

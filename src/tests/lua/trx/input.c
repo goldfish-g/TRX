@@ -5,6 +5,7 @@
 
 #include <trx/game/lua/registry.h>
 #include <trx/game/input.h>
+#include <trx/game/input/backends/touch.h>
 #include <trx/game/input/raw.h>
 #include <trx/game/lua/common.h>
 #include <trx/game/lua/events.h>
@@ -525,6 +526,14 @@ void TouchOverlay_ExitSelectionMode(void)
 float TouchOverlay_GetTopCenterBottom(void)
 {
     return 0.0f;
+}
+
+void Touch_SetGameRoles(const INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT])
+{
+    const INPUT_ROLE first = roles[0];
+    const INPUT_ROLE last = roles[TOUCH_EXTRA_BUTTON_COUNT - 1];
+    const INPUT_ROLE none = INPUT_ROLE_NUMBER_OF;
+    FAKE_RECORD("touch_buttons", FV(first), FV(last), FV(none));
 }
 
 void Input_EnterListenMode(void)
