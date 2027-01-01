@@ -12,6 +12,7 @@
 #include <trx/config/vars.h>
 #include <trx/core/memory.h>
 #include <trx/game/ui/text.h>
+#include <trx/game/ui/touch_number.h>
 
 #include <string.h>
 
@@ -66,6 +67,31 @@ static void M_CheckWrap(const char *const text, const int32_t expected_indent)
         line = end != nullptr ? end + 1 : nullptr;
     }
     Memory_Free(wrapped);
+}
+
+// The numbers on the extra touch buttons are no sprites of the font, so a text
+// that names a button has to keep room for one all the same.
+TEST(ui_text_keeps_room_for_touch_numbers)
+{
+    UI_InitText();
+    M_SetUp();
+    int32_t width = 0;
+    for (int32_t number = 1; number <= 4; number++) {
+        width += TouchNumber_GetWidth(number);
+    }
+    for (int32_t version = 1; version <= 4; version++) {
+        FakeUI_SetGame(version);
+        UI_LoadText();
+        const UI_TEXT_SETTINGS settings = { .scale = 1.0f };
+        float none = 0.0f;
+        float all = 0.0f;
+        UI_Text_Measure("||", &none, nullptr, settings);
+        UI_Text_Measure(
+            "|\\{touch 1}\\{touch 2}\\{touch 3}\\{touch 4}|", &all, nullptr,
+            settings);
+        CHECK(all - none >= width);
+    }
+    UI_ShutdownText();
 }
 
 TEST(ui_text_wrap_keeps_indent)

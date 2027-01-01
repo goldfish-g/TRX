@@ -17,6 +17,7 @@
 #include <trx/game/ui/common.h>
 #include <trx/game/ui/draw.h>
 #include <trx/game/ui/scaler.h>
+#include <trx/game/ui/touch_number.h>
 #include <trx/version.h>
 
 #include <ctype.h>
@@ -33,6 +34,10 @@
 #define M_TR4_LINE_HEIGHT 29
 #define M_TR4_LINE_PITCH 24
 #define M_TR4_BASELINE 24
+// How far the top of a touch number stands above the baseline, so that it is
+// centred on the icons of the other touch buttons.
+#define M_TOUCH_NUMBER_TOP 13
+#define M_TR4_TOUCH_NUMBER_TOP 17
 
 typedef enum {
     M_FONT_DEFAULT = 0,
@@ -53,6 +58,8 @@ typedef enum {
     GLYPH_NEW_PAGE,
     // Icon for collectible secrets, taking the sprite from O_SECRET
     GLYPH_SECRET,
+    // Number on an extra touch button. It is no sprite of the font.
+    GLYPH_TOUCH_NUMBER,
     // Icon requesting translators to verify AI-translated text.
     GLYPH_REVIEW_MARKER,
     // Marker that toggles the visibility of the following text.
@@ -404,6 +411,10 @@ static int32_t M_GetGlyphWidth(
         return 16;
     }
 
+    if (glyph->role == GLYPH_TOUCH_NUMBER) {
+        return TouchNumber_GetWidth(glyph->mesh_idx);
+    }
+
     if (glyph->mesh_idx != -1
         && (glyph->role == GLYPH_TEXT || glyph->role == GLYPH_ICON
             || glyph->role == GLYPH_REVIEW_MARKER)) {
@@ -710,6 +721,25 @@ static size_t M_WordWrap(
     return out_len;
 }
 
+static void M_DrawTouchNumber(
+    const int32_t number, const int32_t x, const int32_t y, const int32_t z,
+    const float scale, const int32_t color_idx)
+{
+    const int32_t top =
+        g_TRVersion == 4 ? M_TR4_TOUCH_NUMBER_TOP : M_TOUCH_NUMBER_TOP;
+    const float pixel = scale / UI_TEXT_BASE_SCALE;
+    RGBA_F colors[4];
+    M_ShadeCorners(color_idx, 0, M_TR4_BASE_ROW, colors);
+    TouchNumber_Draw(
+        x, y - top * pixel, z, pixel, number,
+        (RGBA_8888) {
+            .r = (uint8_t)(colors[0].r * 255.0f),
+            .g = (uint8_t)(colors[0].g * 255.0f),
+            .b = (uint8_t)(colors[0].b * 255.0f),
+            .a = (uint8_t)(colors[0].a * 255.0f),
+        });
+}
+
 // Draws one font glyph and returns how far the cursor moves past it.
 static float M_DrawGlyph(
     const M_GLYPH_INFO *const glyph, const M_FONT font, const float x,
@@ -724,7 +754,10 @@ static float M_DrawGlyph(
 
     // A non-breaking space and its like take up room without drawing anything.
     const bool renders = glyph->role != GLYPH_TEXT || glyph->mesh_idx >= 0;
-    if (renders && visible && draw_func != nullptr) {
+    const bool draws = renders && visible && draw_func != nullptr;
+    if (draws && glyph->role == GLYPH_TOUCH_NUMBER) {
+        M_DrawTouchNumber(glyph->mesh_idx, x, y, z, scale, color_idx);
+    } else if (draws) {
         const OBJECT *const object = Object_Get(m_FontObjects[glyph_font]);
         const int32_t sprite_idx = object->mesh_idx + glyph->mesh_idx;
         RGBA_F colors[4];
