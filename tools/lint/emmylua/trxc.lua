@@ -324,6 +324,7 @@ trxc = {}
 ---@field listen fun(enabled: boolean)
 ---@field reset_layout fun(backend?: trx.input.Backend, layout?: trx.input.Layout)
 ---@field role_name fun(role: trx.input.Role): string
+---@field set_touch_buttons fun(role1?: trx.input.Role, role2?: trx.input.Role, role3?: trx.input.Role, role4?: trx.input.Role)
 ---@field suppress fun(role: trx.input.Role, enabled: boolean)
 ---@field touch_select fun(enabled: boolean)
 ---@field unbind fun(role: trx.input.Role, slot?: trx.input.Slot, backend?: trx.input.Backend, layout?: trx.input.Layout)

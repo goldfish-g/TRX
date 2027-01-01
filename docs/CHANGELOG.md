@@ -46,6 +46,7 @@
 - Added the `color` kind to `trx.config.declare`, for a setting that holds a color
 - Added the `old` field to `trx.config.declare`, which names the key that an older release saved the setting under
 - Added `trx.rules.water.color`, which sets the underwater tint
+- Added `trx.input.set_touch_buttons`, which puts roles on the extra touch buttons for a level, where the player has not bound them
 - Changed `trx.mod` to be `trx.games`, which lists the games and switches between them
 - Changed `trx.lara.head_rot` and `trx.lara.torso_rot` to be writable (TRX2152)
 - Changed `trx.path.config_dir`, `trx.path.cache_dir`, `trx.path.saves_dir` and `trx.path.screenshots_dir` to be `trx.path.cfg`, `trx.path.cache`, `trx.path.saves` and `trx.path.screenshots`, which name a folder in the game tree instead of a folder on the disk

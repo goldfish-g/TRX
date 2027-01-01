@@ -467,6 +467,27 @@ test("suppressing a role that is not one raises", function()
   end, "unknown input role")
 end)
 
+test("a game puts roles on the extra touch buttons", function()
+  input.set_touch_buttons({ [1] = Role.USE_FLARE })
+  local call = fake.calls().touch_buttons
+  assert(call.first == Role.USE_FLARE)
+  assert(call.last == call.none, "a button not named stays empty")
+
+  input.set_touch_buttons({ [4] = Role.SAVE })
+  call = fake.calls().touch_buttons
+  assert(call.first == call.none, "a new call replaces the one before")
+  assert(call.last == Role.SAVE)
+end)
+
+test("the extra touch buttons end at 4", function()
+  raises(function()
+    input.set_touch_buttons({ [5] = Role.USE_FLARE })
+  end, "numbered 1 to 4")
+  raises(function()
+    input.set_touch_buttons({ [1] = 9999 })
+  end, "unknown input role")
+end)
+
 test("a key is read as hardware, not as a binding", function()
   assert(input.is_key_held("5") == false)
   assert(input.is_key_pressed("5") == false)

@@ -386,6 +386,30 @@ buttons are `"a"`, `"b"`, `"x"`, `"y"`, `"back"`, `"guide"`, `"start"`,
 
   Returns: boolean. Whether the role is held.
 
+- <a id="input.set_touch_buttons" name="input.set_touch_buttons"></a>[lua]`trx.input.set_touch_buttons(roles)`  
+  Puts roles on the extra touch buttons, which are numbered 1 to 4.
+
+  Use this for a level that gives a role a meaning of its own, where the
+  on-screen controls have no button for that role. A button shows only while
+  something is on it.
+
+  The player's own bindings come first. A role moves to the next free button
+  where the player uses the one named here, and gets no button where the player
+  has already bound it on the touch controls. Unbinding a role in the controls
+  menu takes its button away until the script of the level runs again. Nothing
+  is saved.
+
+  Each call replaces the one before it. The buttons are cleared when the level
+  unloads.
+
+  Parameters:
+  - <a id="input.set_touch_buttons.roles" name="input.set_touch_buttons.roles"></a>**`roles`** (table). The role for each button, by the number of the button.
+
+  Example:
+  ```lua
+  trx.input.set_touch_buttons({ [1] = trx.input.Role.USE_FLARE })
+  ```
+
 - <a id="input.is_backend_enabled" name="input.is_backend_enabled"></a>[lua]`trx.input.is_backend_enabled(backend)`  
   Whether an input source is enabled.
 

@@ -9,6 +9,7 @@
 #include <trx/game/clock/common.h>
 #include <trx/game/anims/types.h>
 #include <trx/game/game_strings/entries.h>
+#include <trx/game/input/backends/touch.h>
 #include <trx/game/input/common.h>
 #include <trx/game/objects/common.h>
 #include <trx/game/objects/families.h>
@@ -193,6 +194,10 @@ void TouchOverlay_EnterSelectionMode(void)
 }
 
 void TouchOverlay_ExitSelectionMode(void)
+{
+}
+
+void Touch_SetGameRoles(const INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT])
 {
 }
 
