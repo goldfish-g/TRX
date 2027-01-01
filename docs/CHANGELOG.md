@@ -32,6 +32,7 @@
 - Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
 - Fixed the Share/Create and Options buttons of PlayStation controllers showing each other's names in the controls menu (#7080 / TRX1970)
 - Fixed the controls menu showing the wrong icons for the inventory and pause buttons of the touch controls
+- Fixed an action that a player unbound on the touch controls getting its button back after a restart
 
 **Lua**
 - Added `trx.files`, which reads the game files and lists a folder from the mod, the games it builds on and the configuration directory together, and writes files in the folders that the game writes to

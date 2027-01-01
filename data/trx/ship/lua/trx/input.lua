@@ -453,17 +453,22 @@ local TOUCH_BUTTONS = 4
 ---on-screen controls have no button for that role. A button shows only while
 ---something is on it.
 ---
----The player's own bindings come first. A role moves to the next free button
----where the player uses the one named here, and gets no button where the player
----has already bound it on the touch controls. Unbinding a role in the controls
----menu takes its button away until the script of the level runs again. Nothing
----is saved.
+---The player's own bindings come first: a role that the player has bound in the
+---first slot of the touch controls keeps that binding. Where the player puts
+---another role on the same button, the controls menu shows a conflict, as it
+---does for any two roles. The player can also take the button away. What the
+---player changes is saved with the settings, and the buttons named here are not.
 ---
 ---Each call replaces the one before it. The buttons are cleared when the level
----unloads.
+---unloads. A game that wants its buttons in the main menu and in every level
+---calls this from its `scripts/_game.lua` as the title and each level start.
 ---
 ---```lua
----trx.input.set_touch_buttons({ [1] = trx.input.Role.USE_FLARE })
+---local function put_buttons()
+---  trx.input.set_touch_buttons({ [1] = trx.input.Role.USE_FLARE })
+---end
+---trx.events.on_title_start(put_buttons)
+---trx.events.on_game_start(put_buttons)
 ---```
 ---@param roles table<integer, trx.input.Role> The role for each button, by the number of the button.
 function M.set_touch_buttons(roles)
