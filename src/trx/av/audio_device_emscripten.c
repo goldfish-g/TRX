@@ -8,12 +8,10 @@
 #include <trx/core/utils.h>
 
 #include <SDL2/SDL_mutex.h>
-#include <SDL2/SDL_thread.h>
 #include <SDL2/SDL_timer.h>
 #include <emscripten.h>
-#include <emscripten/threading.h>
-#include <errno.h>
-#include <limits.h>
+#include <emscripten/console.h>
+#include <pthread.h>
 #include <stdatomic.h>
 #include <string.h>
 
@@ -47,31 +45,67 @@
 #define M_LOOK_MS 40
 #define M_STALL_MS 240
 
-// The player in the browser reads and writes this too. The counters are of
-// frames and only ever grow.
-typedef struct {
-    _Atomic int32_t played;
-    _Atomic int32_t mixed;
-    _Atomic int32_t gaps;
+// The numbers in front of the sound in the ring. The counters are of frames
+// and only ever grow.
+typedef enum {
+    M_RING_PLAYED = 0,
+    M_RING_MIXED = 1,
+    M_RING_GAPS = 2,
     // Whether the player has nothing to play right now.
-    int32_t is_dry;
+    M_RING_IS_DRY = 3,
     // How many frames the player may take at once.
-    _Atomic int32_t least;
-    int32_t padding[3];
-    float frames[M_RING_FRAMES][AUDIO_WORKING_CHANNELS];
-} M_RING;
+    M_RING_LEAST = 4,
+} M_RING_NUMBER;
 
-static M_RING m_Ring;
 static SDL_AudioSpec m_Spec;
 static SDL_AudioStream *m_Resampler = nullptr;
 static int32_t m_Rate = 0;
 static SDL_mutex *m_Mutex = nullptr;
-static SDL_Thread *m_Thread = nullptr;
+static pthread_t m_Thread;
+static bool m_HasThread = false;
 static atomic_bool m_ShouldStop = false;
 
-// Starts the player and returns the rate it plays at, or 0 without one.
+// The ring is shared memory of its own, outside that of the game. Safari keeps
+// the sound thread of a page that is gone, and with it everything that thread
+// was given: with the game's memory in its hands, each game played would leave
+// all of it behind (https://bugs.webkit.org/show_bug.cgi?id=256023).
+//
+// The mixer's thread makes the ring, as nothing can be handed to it once it
+// runs, and sends it to the page for the player.
 // clang-format off
-EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
+EM_JS(void, M_OpenRing, (int32_t ring_frames), {
+    const shared = new SharedArrayBuffer(32 + ring_frames * 8);
+    globalThis.soundRing = [new Int32Array(shared, 0, 8), new Float32Array(shared, 32)];
+    postMessage({ soundRing: shared });
+});
+
+EM_JS(void, M_CloseRing, (void), {
+    delete globalThis.soundRing;
+});
+
+EM_JS(int32_t, M_ReadRing, (M_RING_NUMBER number), {
+    return Atomics.load(globalThis.soundRing[0], number);
+});
+
+// Waits until the player has taken more than that, or for so long. Returns
+// whether it has.
+EM_JS(bool, M_WaitForPlayer, (int32_t played, int32_t wait_ms), {
+    return Atomics.wait(globalThis.soundRing[0], 0, played, wait_ms) !== 'timed-out';
+});
+
+EM_JS(void, M_FillRing, (const float *from, int32_t count), {
+    const [control, frames] = globalThis.soundRing;
+    const mixed = Atomics.load(control, 1);
+    const at = (mixed * 2) & (frames.length - 1);
+    const source = new Float32Array(wasmMemory.buffer, from, count * 2);
+    const fits = Math.min(source.length, frames.length - at);
+    frames.set(source.subarray(0, fits), at);
+    frames.set(source.subarray(fits), 0);
+    Atomics.store(control, 1, (mixed + count) | 0);
+});
+
+// Starts the player and returns the rate it plays at, or 0 without one.
+EM_JS(int32_t, M_StartPlayer, (void), {
     const Context = globalThis.AudioContext ?? globalThis.webkitAudioContext;
     if (Context === undefined) {
         return 0;
@@ -101,10 +135,7 @@ EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
         }
     };
 
-    const memory = wasmMemory.buffer;
-    const views = (memory, ring, size) =>
-        [new Int32Array(memory, ring, 8), new Float32Array(memory, ring + 32, size)];
-    const size = ring_frames * 2;
+    const views = (ring) => [new Int32Array(ring, 0, 8), new Float32Array(ring, 32)];
     let context;
     try {
         context = new Context();
@@ -112,6 +143,7 @@ EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
         return 0;
     }
     const player = { context, node: null };
+    const ringSent = new Promise((resolve) => { player.takeRing = resolve; });
     Module['sound'] = player;
 
     const playFromWorklet = async () => {
@@ -119,9 +151,9 @@ EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
             const take = ${take};
             const views = ${views};
             registerProcessor('trx-player', class extends AudioWorkletProcessor {
-                constructor({ processorOptions: { memory, ring, size } }) {
+                constructor({ processorOptions: { ring } }) {
                     super();
-                    this.views = views(memory, ring, size);
+                    this.views = views(ring);
                     this.isOpen = true;
                     this.port.onmessage = () => { this.isOpen = false; };
                 }
@@ -138,13 +170,14 @@ EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
         } finally {
             URL.revokeObjectURL(url);
         }
+        const ring = await ringSent;
         if (player.node !== null || context.state === 'closed') {
             return;
         }
         player.node = new AudioWorkletNode(context, 'trx-player', {
             numberOfInputs: 0,
             outputChannelCount: [2],
-            processorOptions: { memory, ring, size },
+            processorOptions: { ring },
         });
         player.node.onprocessorerror = () => {
             player.node.disconnect();
@@ -156,12 +189,12 @@ EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
 
     // As SDL does it, for a browser that has no worklet, or where it does not
     // start or fails.
-    const playFromPage = (reason) => {
+    const playFromPage = async (reason) => {
+        const [control, frames] = views(await ringSent);
         if (player.node !== null || context.state === 'closed') {
             return;
         }
         console.warn("The page's own thread plays the sound: " + reason);
-        const [control, frames] = views(memory, ring, size);
         const length = 2048;
         Atomics.store(control, 4, length);
         player.node = context.createScriptProcessor(length, 0, 2);
@@ -185,6 +218,19 @@ EM_JS(int32_t, M_StartPlayer, (M_RING * ring, int32_t ring_frames), {
     player.events.forEach((name) => document.addEventListener(name, player.wake, true));
     player.poll = setInterval(player.wake, 250);
     return context.sampleRate;
+});
+
+// Waits on the page for the ring that the mixer's thread sends.
+EM_JS(void, M_TakeRing, (pthread_t thread), {
+    const player = Module['sound'];
+    const worker = PThread.pthreads[thread];
+    const onMessage = ({ data }) => {
+        if (data.soundRing !== undefined) {
+            worker.removeEventListener('message', onMessage);
+            player.takeRing(data.soundRing);
+        }
+    };
+    worker.addEventListener('message', onMessage);
 });
 
 EM_JS(void, M_StopPlayer, (void), {
@@ -215,22 +261,18 @@ static void M_MixStep(const bool is_heard)
     if (!is_heard || SDL_AudioStreamPut(m_Resampler, step, M_STEP_BYTES) != 0) {
         return;
     }
-    const int32_t frame_size = sizeof(m_Ring.frames[0]);
-    int32_t mixed = atomic_load(&m_Ring.mixed);
     while (true) {
-        const int32_t at = mixed & (M_RING_FRAMES - 1);
-        const int32_t got = SDL_AudioStreamGet(
-            m_Resampler, &m_Ring.frames[at], (M_RING_FRAMES - at) * frame_size);
+        const int32_t got = SDL_AudioStreamGet(m_Resampler, step, sizeof(step));
         if (got <= 0) {
             break;
         }
-        mixed += got / frame_size;
+        M_FillRing(step, got / (AUDIO_WORKING_CHANNELS * sizeof(float)));
     }
-    atomic_store(&m_Ring.mixed, mixed);
 }
 
-static int32_t M_Thread(void *const user_data)
+static void *M_Thread(void *const user_data)
 {
+    M_OpenRing(M_RING_FRAMES);
     int32_t ready_ms = M_READY_MS;
     int32_t gaps = 0;
     int32_t stalled_ms = 0;
@@ -247,20 +289,20 @@ static int32_t M_Thread(void *const user_data)
 
         // Silence because the player is ahead is no reason to have more ready.
         if (allowed_ms < M_AHEAD_MS / 2.0) {
-            gaps = atomic_load(&m_Ring.gaps);
-        } else if (gaps != atomic_load(&m_Ring.gaps)) {
+            gaps = M_ReadRing(M_RING_GAPS);
+        } else if (gaps != M_ReadRing(M_RING_GAPS)) {
             if (gaps == 0) {
                 emscripten_console_log(
                     "The sound had a gap: from now on more of it is ready.");
             }
-            gaps = atomic_load(&m_Ring.gaps);
+            gaps = M_ReadRing(M_RING_GAPS);
             ready_ms = MIN(ready_ms + M_MORE_MS, M_MOST_MS);
         }
 
-        const int32_t played = atomic_load(&m_Ring.played);
-        const int32_t ready = atomic_load(&m_Ring.mixed) - played;
+        const int32_t played = M_ReadRing(M_RING_PLAYED);
+        const int32_t ready = M_ReadRing(M_RING_MIXED) - played;
         const int32_t wanted =
-            m_Rate / 1000 * ready_ms + atomic_load(&m_Ring.least);
+            m_Rate / 1000 * ready_ms + M_ReadRing(M_RING_LEAST);
         if (ready < MIN(wanted, M_RING_FRAMES * 3 / 4)) {
             if (allowed_ms < M_STEP_MS) {
                 SDL_Delay(M_REST_MS);
@@ -271,8 +313,7 @@ static int32_t M_Thread(void *const user_data)
             stalled_ms = 0;
             continue;
         }
-        if (emscripten_futex_wait(&m_Ring.played, played, M_LOOK_MS)
-            != -ETIMEDOUT) {
+        if (M_WaitForPlayer(played, M_LOOK_MS)) {
             continue;
         }
         // Music and films keep time by the sound, which has to go on while the
@@ -285,14 +326,14 @@ static int32_t M_Thread(void *const user_data)
             }
         }
     }
-    return 0;
+    M_CloseRing();
+    return nullptr;
 }
 
 SDL_AudioDeviceID Audio_Device_Open(const SDL_AudioSpec *const spec)
 {
-    memset(&m_Ring, 0, sizeof(m_Ring));
     m_Spec = *spec;
-    m_Rate = M_StartPlayer(&m_Ring, M_RING_FRAMES);
+    m_Rate = M_StartPlayer();
     if (m_Rate == 0) {
         SDL_SetError("the browser plays no sound");
         return 0;
@@ -308,19 +349,21 @@ SDL_AudioDeviceID Audio_Device_Open(const SDL_AudioSpec *const spec)
 void Audio_Device_Start(const SDL_AudioDeviceID id)
 {
     atomic_store(&m_ShouldStop, false);
-    m_Thread = SDL_CreateThread(M_Thread, "audio mixer", nullptr);
-    if (m_Thread == nullptr) {
-        LOG_ERROR("Failed to start the audio mixer: %s", SDL_GetError());
+    const int error = pthread_create(&m_Thread, nullptr, M_Thread, nullptr);
+    if (error != 0) {
+        LOG_ERROR("Failed to start the audio mixer: %s", strerror(error));
+        return;
     }
+    m_HasThread = true;
+    M_TakeRing(m_Thread);
 }
 
 void Audio_Device_Stop(const SDL_AudioDeviceID id)
 {
-    if (m_Thread != nullptr) {
+    if (m_HasThread) {
         atomic_store(&m_ShouldStop, true);
-        emscripten_futex_wake(&m_Ring.played, INT_MAX);
-        SDL_WaitThread(m_Thread, nullptr);
-        m_Thread = nullptr;
+        pthread_join(m_Thread, nullptr);
+        m_HasThread = false;
     }
     M_StopPlayer();
 }
