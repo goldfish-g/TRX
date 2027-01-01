@@ -399,9 +399,10 @@ buttons are `"a"`, `"b"`, `"x"`, `"y"`, `"back"`, `"guide"`, `"start"`,
   does for any two roles. The player can also take the button away. What the
   player changes is saved with the settings, and the buttons named here are not.
 
-  Each call replaces the one before it. The buttons are cleared when the level
-  unloads. A game that wants its buttons in the main menu and in every level
-  calls this from its `scripts/_game.lua` as the title and each level start.
+  Each call replaces the one before it. The buttons last until the next level or
+  the main menu starts, so they stay on the screen while it loads. A game that
+  wants its buttons in the main menu and in every level calls this from its
+  `scripts/_game.lua` as the title and each level start.
 
   Parameters:
   - <a id="input.set_touch_buttons.roles" name="input.set_touch_buttons.roles"></a>**`roles`** (table). The role for each button, by the number of the button.
