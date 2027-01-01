@@ -39,9 +39,8 @@ static const char *const m_PosGlyphs[] = {
     "\\{touch draw weapon}",   // m_ButtonDefs[6]  (TR1/2)
     "\\{touch run}",           // m_ButtonDefs[7]  (TR3 sprint)
     "\\{touch crouch}",        // m_ButtonDefs[8]  (TR3)
-    "\\{touch draw weapon}",   // m_ButtonDefs[9]  (TR3 draw weapon)
-    "\\{touch menu}",          // m_ButtonDefs[10]
-    "\\{touch pause}",         // m_ButtonDefs[11]
+    "\\{touch menu}",          // m_ButtonDefs[9]
+    "\\{touch pause}",         // m_ButtonDefs[10]
 };
 // clang-format on
 

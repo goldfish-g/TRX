@@ -6,6 +6,9 @@
 - Fixed the game closing at the start of a level that has a door at the edge of its room facing out of it
 - Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
 
+**Controls**
+- Fixed the controls menu showing the wrong icons for the inventory and pause buttons of the touch controls
+
 **UI**
 - Changed the statistics to stand above the touch buttons on a screen held upright
 
