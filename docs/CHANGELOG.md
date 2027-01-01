@@ -28,6 +28,7 @@
 - Fixed a random crash when starting a level that has more than one injection (TRX2299)
 
 **Controls**
+- Added four touch buttons, numbered 1 to 4, which appear at the right of the screen once the player binds an action to them in the controls menu
 - Removed reading saved games from the top of the TRX folder and from the top of the `saves` folder. Each game reads its saved games from its own folder in `saves/`, such as `saves/tr1`
 - Fixed the Share/Create and Options buttons of PlayStation controllers showing each other's names in the controls menu (#7080 / TRX1970)
 - Fixed the controls menu showing the wrong icons for the inventory and pause buttons of the touch controls

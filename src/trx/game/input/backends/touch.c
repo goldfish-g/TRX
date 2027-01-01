@@ -42,6 +42,10 @@ static const char *const m_PosGlyphs[] = {
     "\\{touch crouch}",        // m_ButtonDefs[8]  (TR3)
     "\\{touch menu}",          // m_ButtonDefs[9]
     "\\{touch pause}",         // m_ButtonDefs[10]
+    "1",                       // m_ButtonDefs[11]
+    "2",                       // m_ButtonDefs[12]
+    "3",                       // m_ButtonDefs[13]
+    "4",                       // m_ButtonDefs[14]
 };
 // clang-format on
 
@@ -711,6 +715,22 @@ INPUT_ROLE Touch_GetPositionRole(const int32_t position)
         }
     }
     return (INPUT_ROLE)-1;
+}
+
+bool Touch_IsPositionBound(const int32_t position)
+{
+    const INPUT_LAYOUT layout = g_Config.input.layout[INPUT_BACKEND_TOUCH];
+    for (INPUT_ROLE r = 0; r < INPUT_ROLE_NUMBER_OF; r++) {
+        for (int32_t s = 0; s < INPUT_BINDING_SLOTS; s++) {
+            const M_BINDING *const b = M_GetBinding(layout, r, s);
+            for (int32_t k = 0; k < b->pos_count; k++) {
+                if (b->positions[k] == position) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
 bool Touch_HasHardwareSupport(void)
