@@ -28,7 +28,8 @@ typedef struct {
     M_BINDING slots[INPUT_BINDING_SLOTS];
 } M_ROLE_BINDING;
 
-// Position names as glyph escape strings (matching text_autogen.def).
+// Position names as glyph escape strings (matching text_autogen.def and
+// text.def).
 // clang-format off
 static const char *const m_PosGlyphs[] = {
     "\\{controller lstick up}",    // TOUCH_POS_DPAD_UP
@@ -45,10 +46,10 @@ static const char *const m_PosGlyphs[] = {
     "\\{touch crouch}",        // m_ButtonDefs[8]  (TR3)
     "\\{touch menu}",          // m_ButtonDefs[9]
     "\\{touch pause}",         // m_ButtonDefs[10]
-    "1",                       // m_ButtonDefs[11]
-    "2",                       // m_ButtonDefs[12]
-    "3",                       // m_ButtonDefs[13]
-    "4",                       // m_ButtonDefs[14]
+    "\\{touch 1}",             // m_ButtonDefs[11]
+    "\\{touch 2}",             // m_ButtonDefs[12]
+    "\\{touch 3}",             // m_ButtonDefs[13]
+    "\\{touch 4}",             // m_ButtonDefs[14]
 };
 // clang-format on
 

@@ -15,6 +15,7 @@
 #include <trx/game/output/textures.h>
 #include <trx/game/ui/common.h>
 #include <trx/game/ui/draw.h>
+#include <trx/game/ui/touch_number.h>
 #include <trx/game/viewport.h>
 #include <trx/gl/renderer.h>
 
@@ -66,10 +67,7 @@
 #define M_SPRITE_BULLET 792
 #define M_SPRITE_SWIM 793
 
-#define M_DIGIT_COLUMNS 8
-#define M_DIGIT_ROWS 11
-// How many pixels of a digit fit beside each other in an icon, so that they
-// match those of the icon sprites.
+// How many pixels of an icon sprite fit beside each other in a button.
 #define M_ICON_PIXELS 15
 
 #define M_NUM_BUTTON_DEFS ((int32_t)ARRAY_SIZE(m_ButtonDefs))
@@ -133,24 +131,6 @@ typedef struct {
 
 static bool M_IsSprintEnabled(void);
 static bool M_IsCrouchEnabled(void);
-
-// The numbers on the extra buttons, side by side. Those of the game's font come
-// in the color of its text, which is hard to read next to the icons.
-// clang-format off
-static const uint8_t m_Digits[M_DIGIT_ROWS][4] = {
-    { 0b00011000, 0b01111110, 0b01111110, 0b00000110 },
-    { 0b00111000, 0b11111111, 0b11111111, 0b00001110 },
-    { 0b01111000, 0b11000011, 0b11000011, 0b00011110 },
-    { 0b01011000, 0b00000011, 0b00000011, 0b00110110 },
-    { 0b00011000, 0b00000110, 0b00011111, 0b01100110 },
-    { 0b00011000, 0b00001100, 0b00011110, 0b11000110 },
-    { 0b00011000, 0b00011000, 0b00011111, 0b11111111 },
-    { 0b00011000, 0b00110000, 0b00000011, 0b11111111 },
-    { 0b00011000, 0b01100000, 0b11000011, 0b00000110 },
-    { 0b01111110, 0b11111111, 0b11111111, 0b00000110 },
-    { 0b01111110, 0b11111111, 0b01111110, 0b00000110 },
-};
-// clang-format on
 
 // Button layout matching the WebGL implementation.
 // Sizes/offsets are fractions of the window's min(width, height). The buttons
@@ -568,33 +548,6 @@ static RGBA_8888 M_ApplyOpacity(const RGBA_8888 color, const float opacity)
     };
 }
 
-// Draws the number of an extra button in place of an icon.
-static void M_DrawDigit(
-    const int32_t cx, const int32_t cy, const int32_t z, const int32_t number,
-    const int32_t diameter, const RGBA_8888 color)
-{
-    const float pixel = (float)diameter / M_ICON_PIXELS;
-    const float x = cx - M_DIGIT_COLUMNS * pixel / 2.0f;
-    const float y = cy - M_DIGIT_ROWS * pixel / 2.0f;
-    for (int32_t row = 0; row < M_DIGIT_ROWS; row++) {
-        const int32_t y0 = (int32_t)roundf(y + row * pixel);
-        const int32_t y1 = (int32_t)roundf(y + (row + 1) * pixel);
-        const int32_t bits = m_Digits[row][number - 1] << 1;
-        int32_t x0 = 0;
-        for (int32_t col = 0; col <= M_DIGIT_COLUMNS; col++) {
-            // A run of pixels starts or ends between this column and the last.
-            const int32_t edge = (bits >> (M_DIGIT_COLUMNS - col)) & 0b11;
-            const int32_t x1 = (int32_t)roundf(x + col * pixel);
-            if (edge == 0b01) {
-                x0 = x1;
-            } else if (edge == 0b10) {
-                UI_ScheduleDrawScreenFlatQuad(
-                    x0, y0, z, x1 - x0, y1 - y0, color);
-            }
-        }
-    }
-}
-
 static void M_DrawButton(
     const M_TOUCH_BUTTON *const btn, const int32_t z, const float opacity)
 {
@@ -620,8 +573,11 @@ static void M_DrawButton(
     const int32_t number = m_ButtonDefs[btn->def_index].extra_number;
     const int32_t icon_d = (int32_t)((float)r * M_ICON_SCALE);
     if (number != 0) {
-        M_DrawDigit(
-            cx, cy, z + 1, number, icon_d, M_ApplyOpacity(border_raw, opacity));
+        const float pixel = (float)icon_d / M_ICON_PIXELS;
+        TouchNumber_Draw(
+            cx - TouchNumber_GetWidth(number) * pixel / 2.0f,
+            cy - TOUCH_NUMBER_HEIGHT * pixel / 2.0f, z + 1, pixel, number,
+            M_ApplyOpacity(border_raw, opacity));
         return;
     }
 
