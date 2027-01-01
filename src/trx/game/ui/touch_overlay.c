@@ -66,6 +66,12 @@
 #define M_SPRITE_BULLET 792
 #define M_SPRITE_SWIM 793
 
+#define M_DIGIT_COLUMNS 8
+#define M_DIGIT_ROWS 11
+// How many pixels of a digit fit beside each other in an icon, so that they
+// match those of the icon sprites.
+#define M_ICON_PIXELS 15
+
 #define M_NUM_BUTTON_DEFS ((int32_t)ARRAY_SIZE(m_ButtonDefs))
 #define M_MAX_BUTTONS M_NUM_BUTTON_DEFS
 
@@ -76,6 +82,7 @@ typedef enum {
     M_ANCHOR_BOTTOM_LEFT,
     M_ANCHOR_BOTTOM_RIGHT,
     M_ANCHOR_TOP_CENTER,
+    M_ANCHOR_RIGHT,
 } M_TOUCH_ANCHOR;
 
 typedef struct {
@@ -89,6 +96,10 @@ typedef struct {
     // any feature and is always shown.
     bool (*is_feature_enabled)(void);
     bool is_dpad;
+    // The number on an extra button, or 0 for any other button. The extra
+    // buttons have no role of their own, and show only once the player binds
+    // one to them.
+    int32_t extra_number;
 } M_TOUCH_BUTTON_DEF;
 
 typedef struct {
@@ -123,10 +134,30 @@ typedef struct {
 static bool M_IsSprintEnabled(void);
 static bool M_IsCrouchEnabled(void);
 
+// The numbers on the extra buttons, side by side. Those of the game's font come
+// in the color of its text, which is hard to read next to the icons.
+// clang-format off
+static const uint8_t m_Digits[M_DIGIT_ROWS][4] = {
+    { 0b00011000, 0b01111110, 0b01111110, 0b00000110 },
+    { 0b00111000, 0b11111111, 0b11111111, 0b00001110 },
+    { 0b01111000, 0b11000011, 0b11000011, 0b00011110 },
+    { 0b01011000, 0b00000011, 0b00000011, 0b00110110 },
+    { 0b00011000, 0b00000110, 0b00011111, 0b01100110 },
+    { 0b00011000, 0b00001100, 0b00011110, 0b11000110 },
+    { 0b00011000, 0b00011000, 0b00011111, 0b11111111 },
+    { 0b00011000, 0b00110000, 0b00000011, 0b11111111 },
+    { 0b00011000, 0b01100000, 0b11000011, 0b00000110 },
+    { 0b01111110, 0b11111111, 0b11111111, 0b00000110 },
+    { 0b01111110, 0b11111111, 0b01111110, 0b00000110 },
+};
+// clang-format on
+
 // Button layout matching the WebGL implementation.
 // Sizes/offsets are fractions of the window's min(width, height). The buttons
 // use the whole window, bars included, because that is what the events of a
 // touch screen refer to.
+// Saved bindings refer to a button by its place in this list, so new buttons go
+// to the end.
 // Draw-weapon's offset is resolved at layout time: when sprint is enabled it
 // moves out of the way so sprint can take the slot right of jump.
 // clang-format off
@@ -149,6 +180,12 @@ static const M_TOUCH_BUTTON_DEF m_ButtonDefs[] = {
     // Top bar
     { .role = INPUT_ROLE_INVENTORY,   .anchor = M_ANCHOR_TOP_CENTER,   .offset_x = -0.05f, .offset_y = 0.04f, .radius = 0.03f },
     { .role = INPUT_ROLE_PAUSE,       .anchor = M_ANCHOR_TOP_CENTER,   .offset_x = 0.05f, .offset_y = 0.04f, .radius = 0.03f },
+
+    // Extra buttons, see M_LayOutExtraButtons for where they stand
+    { .role = (INPUT_ROLE)-1,         .anchor = M_ANCHOR_RIGHT,        .radius = 0.03f, .extra_number = 1 },
+    { .role = (INPUT_ROLE)-1,         .anchor = M_ANCHOR_RIGHT,        .radius = 0.03f, .extra_number = 2 },
+    { .role = (INPUT_ROLE)-1,         .anchor = M_ANCHOR_RIGHT,        .radius = 0.03f, .extra_number = 3 },
+    { .role = (INPUT_ROLE)-1,         .anchor = M_ANCHOR_RIGHT,        .radius = 0.03f, .extra_number = 4 },
 };
 // clang-format on
 
@@ -205,6 +242,10 @@ static bool M_IsCrouchEnabled(void)
 
 static bool M_IsDefEnabled(const M_TOUCH_BUTTON_DEF *const def)
 {
+    if (def->extra_number != 0) {
+        const int32_t pos = M_DEF_TO_POS((int32_t)(def - m_ButtonDefs));
+        return m_SelectionMode || Touch_IsPositionBound(pos);
+    }
     return def->is_feature_enabled == nullptr || def->is_feature_enabled();
 }
 
@@ -321,6 +362,49 @@ static M_TOUCH_FIT M_GetFit(const float vw, const float vh)
     return result;
 }
 
+// Stands the extra buttons in a column, as close to each other and to the edge
+// of the screen as the buttons at the bottom right, and in the middle between
+// the highest of those and the top of the screen. In too little room they get
+// smaller.
+static void M_LayOutExtraButtons(const float vh)
+{
+    M_TOUCH_BUTTON *column[TOUCH_EXTRA_BUTTON_COUNT];
+    int32_t count = 0;
+    float right = 0.0f;
+    float bottom = vh;
+    const M_TOUCH_BUTTON *walk = nullptr;
+    const M_TOUCH_BUTTON *look = nullptr;
+    for (int32_t i = 0; i < m_NumButtons; i++) {
+        M_TOUCH_BUTTON *const btn = &m_Buttons[i];
+        const M_TOUCH_BUTTON_DEF *const def = &m_ButtonDefs[btn->def_index];
+        if (def->extra_number != 0) {
+            column[count++] = btn;
+        } else if (def->anchor == M_ANCHOR_BOTTOM_RIGHT) {
+            right = MAX(right, btn->cx + btn->radius);
+            bottom = MIN(bottom, btn->cy - btn->radius);
+        }
+        if (def->role == INPUT_ROLE_SLOW) {
+            walk = btn;
+        } else if (def->role == INPUT_ROLE_LOOK) {
+            look = btn;
+        }
+    }
+    if (count == 0) {
+        return;
+    }
+
+    // The gap between two small buttons side by side.
+    const float gap = hypotf(walk->cx - look->cx, walk->cy - look->cy)
+        - walk->radius - look->radius;
+    const float step = 2.0f * column[0]->radius + gap;
+    const float scale = MIN(1.0f, bottom / (count * step - gap));
+    for (int32_t i = 0; i < count; i++) {
+        column[i]->radius *= scale;
+        column[i]->cx = right - column[i]->radius;
+        column[i]->cy = bottom / 2.0f + (i - (count - 1) / 2.0f) * step * scale;
+    }
+}
+
 static void M_ComputeButtonLayout(void)
 {
     const int32_t vw = Viewport_GetWidth(VIEWPORT_WINDOW);
@@ -352,6 +436,8 @@ static void M_ComputeButtonLayout(void)
     for (int32_t i = 0; i < M_NUM_BUTTON_DEFS; i++) {
         const M_TOUCH_BUTTON_DEF *def = &m_ButtonDefs[i];
         if (!M_IsDefEnabled(def)) {
+            // A button that goes away under a finger lets go.
+            Touch_SetPositionState(M_DEF_TO_POS(i), false);
             continue;
         }
 
@@ -390,10 +476,13 @@ static void M_ComputeButtonLayout(void)
             btn->cx = ax + offset_x * ref * scale;
             btn->cy = ay + offset_y * ref * scale;
             break;
+        case M_ANCHOR_RIGHT:
+            break;
         }
 
         m_NumButtons++;
     }
+    M_LayOutExtraButtons(vh);
 }
 
 static int32_t M_GetGlyphIndex(const INPUT_ROLE role)
@@ -479,6 +568,33 @@ static RGBA_8888 M_ApplyOpacity(const RGBA_8888 color, const float opacity)
     };
 }
 
+// Draws the number of an extra button in place of an icon.
+static void M_DrawDigit(
+    const int32_t cx, const int32_t cy, const int32_t z, const int32_t number,
+    const int32_t diameter, const RGBA_8888 color)
+{
+    const float pixel = (float)diameter / M_ICON_PIXELS;
+    const float x = cx - M_DIGIT_COLUMNS * pixel / 2.0f;
+    const float y = cy - M_DIGIT_ROWS * pixel / 2.0f;
+    for (int32_t row = 0; row < M_DIGIT_ROWS; row++) {
+        const int32_t y0 = (int32_t)roundf(y + row * pixel);
+        const int32_t y1 = (int32_t)roundf(y + (row + 1) * pixel);
+        const int32_t bits = m_Digits[row][number - 1] << 1;
+        int32_t x0 = 0;
+        for (int32_t col = 0; col <= M_DIGIT_COLUMNS; col++) {
+            // A run of pixels starts or ends between this column and the last.
+            const int32_t edge = (bits >> (M_DIGIT_COLUMNS - col)) & 0b11;
+            const int32_t x1 = (int32_t)roundf(x + col * pixel);
+            if (edge == 0b01) {
+                x0 = x1;
+            } else if (edge == 0b10) {
+                UI_ScheduleDrawScreenFlatQuad(
+                    x0, y0, z, x1 - x0, y1 - y0, color);
+            }
+        }
+    }
+}
+
 static void M_DrawButton(
     const M_TOUCH_BUTTON *const btn, const int32_t z, const float opacity)
 {
@@ -501,9 +617,15 @@ static void M_DrawButton(
         cx, cy, r_inner, r, z, M_ApplyOpacity(ring_raw, opacity));
 
     const int32_t pos = M_DEF_TO_POS(btn->def_index);
-    const INPUT_ROLE bound_role = Touch_GetPositionRole(pos);
-    const int32_t glyph_idx = M_GetGlyphIndex(bound_role);
+    const int32_t number = m_ButtonDefs[btn->def_index].extra_number;
     const int32_t icon_d = (int32_t)((float)r * M_ICON_SCALE);
+    if (number != 0) {
+        M_DrawDigit(
+            cx, cy, z + 1, number, icon_d, M_ApplyOpacity(border_raw, opacity));
+        return;
+    }
+
+    const int32_t glyph_idx = M_GetGlyphIndex(Touch_GetPositionRole(pos));
     const float icon_a = ((float)border_raw.a / 255.0f) * opacity;
     const RGBA_F icon_f = {
         .r = ((float)border_raw.r / 255.0f) * icon_a,
@@ -611,6 +733,30 @@ static bool M_IsInDpad(
         <= dpad->radius * dpad->radius * M_HIT_GENEROSITY * M_HIT_GENEROSITY;
 }
 
+static bool M_IsExtra(const M_TOUCH_BUTTON *const btn)
+{
+    return m_ButtonDefs[btn->def_index].extra_number != 0;
+}
+
+// The button whose edge is the nearest to a point, without the D-pad.
+static const M_TOUCH_BUTTON *M_FindNearestButton(const float x, const float y)
+{
+    const M_TOUCH_BUTTON *result = nullptr;
+    float min_dist = 0.0f;
+    for (int32_t i = 0; i < m_NumButtons; i++) {
+        const M_TOUCH_BUTTON *const btn = &m_Buttons[i];
+        if (!btn->visible || btn->is_dpad) {
+            continue;
+        }
+        const float dist = hypotf(x - btn->cx, y - btn->cy) - btn->radius;
+        if (result == nullptr || dist < min_dist) {
+            result = btn;
+            min_dist = dist;
+        }
+    }
+    return result;
+}
+
 static void M_SyncButtonStates(void)
 {
     for (int32_t i = 0; i < m_NumButtons; i++) {
@@ -623,7 +769,8 @@ static void M_SyncButtonStates(void)
 
     // Each active finger activates all buttons whose circle overlaps the
     // finger's contact circle (radius m_FingerRadius), allowing a single
-    // finger to press two adjacent buttons at once.
+    // finger to press two adjacent buttons at once. It presses an extra button
+    // only alone, where that is the nearest one.
     for (int32_t f = 0; f < M_MAX_FINGERS; f++) {
         if (!m_Fingers[f].active || m_Fingers[f].lost) {
             continue;
@@ -633,6 +780,7 @@ static void M_SyncButtonStates(void)
         }
         const float fx = m_Fingers[f].x;
         const float fy = m_Fingers[f].y;
+        const M_TOUCH_BUTTON *const nearest = M_FindNearestButton(fx, fy);
         for (int32_t i = 0; i < m_NumButtons; i++) {
             M_TOUCH_BUTTON *btn = &m_Buttons[i];
             if (!btn->visible || btn->is_dpad) {
@@ -641,7 +789,9 @@ static void M_SyncButtonStates(void)
             const float dx = fx - btn->cx;
             const float dy = fy - btn->cy;
             const float hit_r = btn->radius * M_HIT_GENEROSITY + m_FingerRadius;
-            if (dx * dx + dy * dy <= hit_r * hit_r) {
+            if (dx * dx + dy * dy <= hit_r * hit_r
+                && (btn == nearest
+                    || (!M_IsExtra(btn) && !M_IsExtra(nearest)))) {
                 btn->active = true;
             }
         }

@@ -4,6 +4,9 @@
 
 union SDL_Event;
 
+// How many buttons there are that have no role of their own.
+#define TOUCH_EXTRA_BUTTON_COUNT 4
+
 void TouchOverlay_Init(void);
 void TouchOverlay_Shutdown(void);
 

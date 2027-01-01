@@ -7,6 +7,7 @@
 - Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
 
 **Controls**
+- Added four touch buttons, numbered 1 to 4, which appear at the right of the screen once the player binds an action to them in the controls menu
 - Fixed the controls menu showing the wrong icons for the inventory and pause buttons of the touch controls
 
 **UI**
