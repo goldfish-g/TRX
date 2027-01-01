@@ -1,0 +1,1288 @@
+INF | 2027-01-01 22:29:00.490 [game/shell/main.c:62:main] Starting TRX 1.13-174-ga96786a
+INF | 2027-01-01 22:29:00.490 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.490 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.490 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.490 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/games/tr1/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.491 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr1 (priority 1)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.491 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.491 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title.webp
+WRN | 2027-01-01 22:29:00.492 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr1' has invalid gameflow data: Error parsing 'games/tr1/gameflow.json5' (line 61, col 21): levels[0].path - no file named by 'path' is installed, starting with 'levels/gym.phd'
+INF | 2027-01-01 22:29:00.492 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.492 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.492 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.492 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/games/tr1/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.493 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 5)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 4)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 3)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr1-ub (priority 2)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr1 (priority 1)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.493 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.493 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title_ub.webp
+WRN | 2027-01-01 22:29:00.493 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr1-ub' has invalid gameflow data: Error parsing 'games/tr1-ub/gameflow.json5' (line 65, col 21): levels[0].path - no file named by 'path' is installed, starting with 'levels/egypt.phd'
+INF | 2027-01-01 22:29:00.494 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.494 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.494 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.494 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/games/tr1/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.495 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 5)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 4)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 3)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr1-demo-pc (priority 2)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr1 (priority 1)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.495 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.495 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title.webp
+WRN | 2027-01-01 22:29:00.495 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr1-demo-pc' has invalid gameflow data: Error parsing 'games/tr1-demo-pc/gameflow.json5' (line 58, col 21): levels[0].path - no file named by 'path' is installed, starting with 'levels/level2.phd'
+INF | 2027-01-01 22:29:00.495 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.496 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.496 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.496 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/games/tr2/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.496 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.497 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.497 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr2 (priority 1)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.497 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.497 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title_eu.webp
+WRN | 2027-01-01 22:29:00.497 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Error parsing 'games/tr2/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2027-01-01 22:29:00.498 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr2' has invalid gameflow data: Error parsing 'games/tr2/gameflow.json5' (line 57, col 21): levels[0].path - no file named by 'path' is installed, starting with 'levels/assault.tr2'
+INF | 2027-01-01 22:29:00.498 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.498 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.498 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.498 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/games/tr2/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.499 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 5)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 4)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 3)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr2-gm (priority 2)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr2 (priority 1)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.499 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.499 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title_eu_gm.webp
+WRN | 2027-01-01 22:29:00.499 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Error parsing 'games/tr2-gm/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main_gm.sfx'
+WRN | 2027-01-01 22:29:00.499 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr2-gm' has invalid gameflow data: Error parsing 'games/tr2-gm/gameflow.json5' (line 58, col 21): levels[1].path - no file named by 'path' is installed, starting with 'levels/level1.tr2'
+INF | 2027-01-01 22:29:00.500 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.500 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.500 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.500 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.500 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.501 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr3 (priority 1)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.501 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.501 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title_eu.webp
+WRN | 2027-01-01 22:29:00.501 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Error parsing 'games/tr3/gameflow.json5' (line 34, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2027-01-01 22:29:00.502 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr3' has invalid gameflow data: Error parsing 'games/tr3/gameflow.json5' (line 65, col 21): levels[0].path - no file named by 'path' is installed, starting with 'levels/house.tr2'
+INF | 2027-01-01 22:29:00.502 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.502 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.502 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.502 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.503 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 5)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 4)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 3)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr3-la (priority 2)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr3 (priority 1)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.503 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.503 [game/game_flow/reader.c:214:M_FindFile] Failed to find file: images/title_eu_la.webp
+WRN | 2027-01-01 22:29:00.503 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Error parsing 'games/tr3-la/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main_la.sfx'
+WRN | 2027-01-01 22:29:00.503 [core/json/util/read_io.c:738:JSON_ReadIO_Fail] Game 'tr3-la' has invalid gameflow data: Error parsing 'games/tr3-la/gameflow.json5' (line 59, col 21): levels[1].path - no file named by 'path' is installed, starting with 'levels/scotland.tr2'
+INF | 2027-01-01 22:29:00.504 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.504 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.504 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.504 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.504 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.504 [game/paths.c:306:M_ReportReplaced] /tmp/g/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.504 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.505 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr4 (priority 1)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.505 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'fmv/fmv00.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 2's 'path' is installed, starting with 'fmv/fmv01.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 3's 'path' is installed, starting with 'fmv/fmv02.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 4's 'path' is installed, starting with 'fmv/fmv03.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 5's 'path' is installed, starting with 'fmv/fmv04.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 6's 'path' is installed, starting with 'fmv/fmv05.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 7's 'path' is installed, starting with 'fmv/fmv06.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 8's 'path' is installed, starting with 'fmv/fmv07.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 9's 'path' is installed, starting with 'fmv/fmv08.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 10's 'path' is installed, starting with 'fmv/fmv09.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 11's 'path' is installed, starting with 'fmv/fmv10.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 12's 'path' is installed, starting with 'fmv/fmv11.avi'
+ERR | 2027-01-01 22:29:00.508 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 13's 'path' is installed, starting with 'fmv/fmv12.avi'
+INF | 2027-01-01 22:29:00.508 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.509 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.509 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.509 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.509 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.510 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.510 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr4 (priority 1)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.510 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+INF | 2027-01-01 22:29:00.510 [game/shell/flow.c:131:M_SetupSDL] SDL version: 2.33.0
+DBG | 2027-01-01 22:29:00.519 [game/random.c:22:Random_SeedControl] 79599
+DBG | 2027-01-01 22:29:00.519 [game/random.c:34:Random_SeedDraw] 77741
+DBG | 2027-01-01 22:29:00.532 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module api.lua
+DBG | 2027-01-01 22:29:00.535 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module argparse.lua
+DBG | 2027-01-01 22:29:00.535 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module assault.lua
+DBG | 2027-01-01 22:29:00.535 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module camera.lua
+DBG | 2027-01-01 22:29:00.535 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module catalog.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module config.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module console.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module creatures.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module cutscenes.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module events.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module files.lua
+DBG | 2027-01-01 22:29:00.537 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module fx.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module game.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module games.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module inject.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module input.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/check.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/helpers.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/paint.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/themes.lua
+DBG | 2027-01-01 22:29:00.538 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module inventory.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module items.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module json.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module lara.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module locale.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module log.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module lua.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module math.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module mods.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module music.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module objects.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module overlay.lua
+DBG | 2027-01-01 22:29:00.539 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module path.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module query.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module random.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module rooms.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module rules.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module savegame.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module scene.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module signal.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module sound.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module stats.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module store.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module strings.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/layers.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/primitive.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/regions.lua
+DBG | 2027-01-01 22:29:00.540 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/screens.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/tween.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/bar.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/base.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/carousel.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/custom.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/digits.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/image.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/input_hint.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/label.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/layout.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/list.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/model.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets/sleek_bar.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui/widgets.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module ui.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module waypoints.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module weapons.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module weather.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module zones.lua
+DBG | 2027-01-01 22:29:00.541 [game/lua/common.c:282:M_LoadTRXModules] Loading TRX module internal/signatures.lua
+DBG | 2027-01-01 22:29:00.543 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script ui/console.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/clear.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/burn.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/copy.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/debug.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/die.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/disco.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/dry.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/easy_config.lua
+DBG | 2027-01-01 22:29:00.544 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/electric.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/end_level.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/exit_game.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/exit_to_title.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/flipmap.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/flood.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/fly.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/game.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/give.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/golden.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/heal.lua
+DBG | 2027-01-01 22:29:00.545 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/help.lua
+DBG | 2027-01-01 22:29:00.546 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/immune.lua
+DBG | 2027-01-01 22:29:00.546 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/inf_sprint.lua
+DBG | 2027-01-01 22:29:00.546 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/kill.lua
+DBG | 2027-01-01 22:29:00.546 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/load_game.lua
+DBG | 2027-01-01 22:29:00.547 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/lua.lua
+DBG | 2027-01-01 22:29:00.547 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_cutscene.lua
+DBG | 2027-01-01 22:29:00.547 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_demo.lua
+DBG | 2027-01-01 22:29:00.547 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_fmv.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/music.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/outfit.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_gym.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/play_level.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/restart_level.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/pos.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/rule.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/save_game.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/screenshot.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/secret.lua
+DBG | 2027-01-01 22:29:00.548 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/set.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/poison.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/set_health.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/sfx.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/spawn.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/speed.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/strings.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/teleport.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/test_text.lua
+DBG | 2027-01-01 22:29:00.549 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/trigger.lua
+DBG | 2027-01-01 22:29:00.550 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/version.lua
+DBG | 2027-01-01 22:29:00.550 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/winston.lua
+DBG | 2027-01-01 22:29:00.550 [game/lua/common.c:299:M_RunTRXRuntimeScripts] Running TRX script commands/weather.lua
+INF | 2027-01-01 22:29:00.550 [game/shell/flow.c:227:M_PrepareSystem] Engine version: 4
+INF | 2027-01-01 22:29:00.550 [game/shell/flow.c:231:M_PrepareSystem] Game: tr4
+DBG | 2027-01-01 22:29:00.550 [core/json/util/file.c:77:JSONFile_Write] saving JSON to cfg/shell.json5
+INF | 2027-01-01 22:29:00.552 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.553 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.553 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.553 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.554 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr4 (priority 1)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.554 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+INF | 2027-01-01 22:29:00.560 [game/lara/skin/storage.c:498:M_LoadFrom] Reading outfit definitions from cfg/outfits.json5
+DBG | 2027-01-01 22:29:00.561 [config/common.c:114:Config_Read] Reading config
+DBG | 2027-01-01 22:29:00.561 [config/common.c:115:Config_Read]   default_path=cfg/TR4X.json5
+DBG | 2027-01-01 22:29:00.561 [config/common.c:116:Config_Read]   enforced_path=games/tr4/gameflow.json5
+INF | 2027-01-01 22:29:00.563 [game/input/backends/controller.c:471:M_FindController] 0 controllers
+WRN | 2027-01-01 22:29:00.563 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:1 points to missing file: audio/044_attack_part_i.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:2 points to missing file: audio/008_voncroy9a.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:3 points to missing file: audio/100_attack_part_ii.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:4 points to missing file: audio/010_voncroy10.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:5 points to missing file: audio/015_voncroy14.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:6 points to missing file: audio/073_secret.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:7 points to missing file: audio/109_lyre_01.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:8 points to missing file: audio/042_action_part_iv.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:9 points to missing file: audio/043_action_part_v.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:10 points to missing file: audio/030_voncroy30.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:11 points to missing file: audio/012_voncroy11b.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:12 points to missing file: audio/011_voncroy11a.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:13 points to missing file: audio/063_misc_inc_01.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:14 points to missing file: audio/014_voncroy13b.wav
+WRN | 2027-01-01 22:29:00.564 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:15 points to missing file: audio/111_charmer.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:16 points to missing file: audio/025_voncroy24b.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:17 points to missing file: audio/023_voncroy23.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:18 points to missing file: audio/006_voncroy7.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:19 points to missing file: audio/024_voncroy24a.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:20 points to missing file: audio/110_lyre_02.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:21 points to missing file: audio/020_voncroy19.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:22 points to missing file: audio/034_voncroy34.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:23 points to missing file: audio/054_general_part_ii.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:24 points to missing file: audio/036_voncroy36.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:25 points to missing file: audio/004_voncroy5.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:26 points to missing file: audio/035_voncroy35.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:27 points to missing file: audio/027_voncroy27.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:28 points to missing file: audio/053_general_part_i.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:29 points to missing file: audio/022_voncroy22b.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:30 points to missing file: audio/028_voncroy28_l11.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:31 points to missing file: audio/003_voncroy4.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:32 points to missing file: audio/001_voncroy2.wav
+WRN | 2027-01-01 22:29:00.565 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:33 points to missing file: audio/041_action_part_iii.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:34 points to missing file: audio/057_general_part_v.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:35 points to missing file: audio/018_voncroy17.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:36 points to missing file: audio/064_misc_inc_02.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:37 points to missing file: audio/033_voncroy33.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:38 points to missing file: audio/031_voncroy31_l12.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:39 points to missing file: audio/032_voncroy32_l13.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:40 points to missing file: audio/016_voncroy15.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:41 points to missing file: audio/065_misc_inc_03.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:42 points to missing file: audio/040_action_part_ii.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:43 points to missing file: audio/112_gods_part_iv.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:44 points to missing file: audio/029_voncroy29.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:45 points to missing file: audio/007_voncroy8.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:46 points to missing file: audio/013_voncroy12_13a_lara4.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:47 points to missing file: audio/009_voncroy9b_lara3.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:48 points to missing file: audio/081_dig.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:49 points to missing file: audio/085_intro.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:50 points to missing file: audio/071_ominous_part_i.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:51 points to missing file: audio/095_phildoor.wav
+WRN | 2027-01-01 22:29:00.566 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:52 points to missing file: audio/061_in_the_pyramid_part_i.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:53 points to missing file: audio/050_underwater_find_part_i.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:54 points to missing file: audio/058_gods_part_i.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:55 points to missing file: audio/005_voncroy6_lara2.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:56 points to missing file: audio/045_authentic_tr.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:57 points to missing file: audio/060_gods_part_iii.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:58 points to missing file: audio/055_general_part_iii.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:59 points to missing file: audio/059_gods_part_ii.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:60 points to missing file: audio/068_mystery_part_ii.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:61 points to missing file: audio/076_captain2.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:62 points to missing file: audio/019_lara6_voncroy18.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:63 points to missing file: audio/002_voncroy3.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:64 points to missing file: audio/066_misc_inc_04.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:65 points to missing file: audio/067_mystery_part_i.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:66 points to missing file: audio/038_a_short_01.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:67 points to missing file: audio/088_key.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:68 points to missing file: audio/017_voncroy16_lara5.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:69 points to missing file: audio/026_vc25_l9_vc26_l10.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:70 points to missing file: audio/056_general_part_iv.wav
+WRN | 2027-01-01 22:29:00.567 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:71 points to missing file: audio/021_vc20_l7_vc21_l8_vc22a.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:72 points to missing file: audio/096_sarcoph.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:73 points to missing file: audio/087_jeepb.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:74 points to missing file: audio/091_minilib1.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:75 points to missing file: audio/086_jeepa.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:76 points to missing file: audio/051_egyptian_mood_part_i.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:77 points to missing file: audio/078_croywon.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:78 points to missing file: audio/092_minilib2.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:79 points to missing file: audio/083_horus.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:80 points to missing file: audio/049_close_to_the_end_part_ii.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:81 points to missing file: audio/037_vc37_l15_vc38.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:82 points to missing file: audio/097_scorpion.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:83 points to missing file: audio/089_larawon.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:84 points to missing file: audio/094_minilib4.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:85 points to missing file: audio/098_throne.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:86 points to missing file: audio/048_close_to_the_end.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:87 points to missing file: audio/070_mystery_part_iv.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:88 points to missing file: audio/093_minilib3.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:89 points to missing file: audio/072_puzzle_part_i.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:90 points to missing file: audio/074_backpack.wav
+WRN | 2027-01-01 22:29:00.568 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:91 points to missing file: audio/069_mystery_part_iii.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:92 points to missing file: audio/052_egyptian_mood_part_ii.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:93 points to missing file: audio/084_inscrip.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:94 points to missing file: audio/099_whouse.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:95 points to missing file: audio/047_boss_02.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:96 points to missing file: audio/080_crypt2.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:97 points to missing file: audio/090_libend.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:98 points to missing file: audio/046_boss_01.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:99 points to missing file: audio/062_jeep_thrills_max.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:100 points to missing file: audio/079_crypt1.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:101 points to missing file: audio/082_finale.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:102 points to missing file: audio/075_captain1.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:103 points to missing file: audio/105_a5_battle.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:104 points to missing file: audio/077_crocgod.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:105 points to missing file: audio/039_tr4_title_q10.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:106 points to missing file: audio/108_a8_coastal.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:107 points to missing file: audio/107_a7_train+.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:108 points to missing file: audio/101_a1_in_dark.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:109 points to missing file: audio/102_a2_in_drips.wav
+WRN | 2027-01-01 22:29:00.569 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:110 points to missing file: audio/104_a4_weird1.wav
+WRN | 2027-01-01 22:29:00.570 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:111 points to missing file: audio/106_a6_out_day.wav
+WRN | 2027-01-01 22:29:00.570 [game/music/backend_files.c:257:M_LoadCatalogLine] Music file catalog row catalog_music_files.csv:112 points to missing file: audio/103_a3_out_night.wav
+ERR | 2027-01-01 22:29:00.570 [game/music/common.c:577:Music_Init] No music backend is available
+INF | 2027-01-01 22:29:00.576 [game/paths.c:550:M_DetectInstall] Install: portable, ship root /tmp/g
+INF | 2027-01-01 22:29:00.577 [game/mods.c:899:GameMods_Mount] Mod bfg (/tmp/g/mods/bfg) applies to all games
+INF | 2027-01-01 22:29:00.578 [game/mods.c:899:GameMods_Mount] Mod layered_secret_music (/tmp/g/mods/layered_secret_music) applies to all games
+INF | 2027-01-01 22:29:00.578 [game/mods.c:899:GameMods_Mount] Mod water_colors (/tmp/g/mods/water_colors) applies to all games
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-de.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-de.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/cfg/strings-en-gb.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-en-gb.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-es.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-es.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-fr.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-fr.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-gd.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-gd.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-it.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-it.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-pl.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-pl.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-ru.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-ru.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings-uk.txt is replaced by /tmp/g/mods/water_colors/cfg/strings-uk.txt
+INF | 2027-01-01 22:29:00.578 [game/paths.c:306:M_ReportReplaced] /tmp/g/mods/layered_secret_music/cfg/strings.txt is replaced by /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /games: /tmp/g/games (priority 1000)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /screenshots: /tmp/g/screenshots (priority 1000, writable)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /saves: /tmp/g/saves (priority 1000, writable)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /cache: /tmp/g/cache (priority 1000, writable)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/water_colors (priority 4)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/layered_secret_music (priority 3)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/mods/bfg (priority 2)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /: /tmp/g/games/tr4 (priority 1)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /lua: /tmp/g/lua (priority 0)
+INF | 2027-01-01 22:29:00.578 [core/vfs.c:814:Vfs_LogMounts] Mount /cfg: /tmp/g/cfg (priority 0, writable)
+INF | 2027-01-01 22:29:00.694 [gl/context.c:117:TRX_GL_Context_Attach] Attaching to window 0x55f86cae49e0
+INF | 2027-01-01 22:29:00.709 [gl/context.c:147:TRX_GL_Context_Attach] OpenGL vendor string:   Mesa
+INF | 2027-01-01 22:29:00.709 [gl/context.c:148:TRX_GL_Context_Attach] OpenGL renderer string: llvmpipe (LLVM 19.1.7, 256 bits)
+INF | 2027-01-01 22:29:00.709 [gl/context.c:149:TRX_GL_Context_Attach] OpenGL version string:  4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+INF | 2027-01-01 22:29:00.709 [gl/context.c:153:TRX_GL_Context_Attach] Shading version string: 4.50
+INF | 2027-01-01 22:29:00.747 [gl/context.c:93:M_GLDebug] 33352 #1 0:262(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #2 0:264(34): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #3 0:269(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #4 0:271(33): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #5 0:276(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #6 0:389(50): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #7 0:390(44): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #8 0:421(29): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #9 0:422(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #10 0:423(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #11 0:426(37): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.748 [gl/context.c:93:M_GLDebug] 33352 #12 0:460(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #13 0:263(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #14 0:265(34): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #15 0:270(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #16 0:272(33): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #17 0:277(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #18 0:390(50): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #19 0:391(44): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #20 0:422(29): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #21 0:423(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #22 0:424(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #23 0:427(37): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.813 [gl/context.c:93:M_GLDebug] 33352 #24 0:461(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #25 0:263(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #26 0:265(34): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #27 0:270(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #28 0:272(33): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #29 0:277(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #30 0:390(50): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #31 0:391(44): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #32 0:422(29): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #33 0:423(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #34 0:424(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #35 0:427(37): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.883 [gl/context.c:93:M_GLDebug] 33352 #36 0:461(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #37 0:264(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #38 0:266(34): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #39 0:271(36): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #40 0:273(33): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #41 0:278(20): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #42 0:391(50): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #43 0:392(44): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #44 0:423(29): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #45 0:424(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #46 0:425(15): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #47 0:428(37): warning: `gSlot' used uninitialized
+INF | 2027-01-01 22:29:00.956 [gl/context.c:93:M_GLDebug] 33352 #48 0:462(20): warning: `gSlot' used uninitialized
+DBG | 2027-01-01 22:29:01.104 [game/shell/config.c:75:Shell_SyncToWindow] is_fullscreen=1 is_borderless=0 is_maximized=1 x=-1 y=-1 width=1280 height=720
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'fmv/fmv00.avi'
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 2's 'path' is installed, starting with 'fmv/fmv01.avi'
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 3's 'path' is installed, starting with 'fmv/fmv02.avi'
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 4's 'path' is installed, starting with 'fmv/fmv03.avi'
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 5's 'path' is installed, starting with 'fmv/fmv04.avi'
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 6's 'path' is installed, starting with 'fmv/fmv05.avi'
+ERR | 2027-01-01 22:29:01.265 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 7's 'path' is installed, starting with 'fmv/fmv06.avi'
+ERR | 2027-01-01 22:29:01.266 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 8's 'path' is installed, starting with 'fmv/fmv07.avi'
+ERR | 2027-01-01 22:29:01.266 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 9's 'path' is installed, starting with 'fmv/fmv08.avi'
+ERR | 2027-01-01 22:29:01.266 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 10's 'path' is installed, starting with 'fmv/fmv09.avi'
+ERR | 2027-01-01 22:29:01.266 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 11's 'path' is installed, starting with 'fmv/fmv10.avi'
+ERR | 2027-01-01 22:29:01.266 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 12's 'path' is installed, starting with 'fmv/fmv11.avi'
+ERR | 2027-01-01 22:29:01.266 [game/game_flow/reader.c:1269:M_LoadFMV] No file named by FMV 13's 'path' is installed, starting with 'fmv/fmv12.avi'
+DBG | 2027-01-01 22:29:01.285 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/cfg/strings.txt
+DBG | 2027-01-01 22:29:01.285 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/games/tr4/cfg/strings.txt
+DBG | 2027-01-01 22:29:01.285 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/mods/bfg/cfg/strings.txt
+DBG | 2027-01-01 22:29:01.286 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/mods/layered_secret_music/cfg/strings.txt
+DBG | 2027-01-01 22:29:01.286 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/mods/water_colors/cfg/strings.txt
+INF | 2027-01-01 22:29:01.289 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/ammo_cycle.lua
+INF | 2027-01-01 22:29:01.290 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/inv_ring.lua
+INF | 2027-01-01 22:29:01.293 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/mods_report.lua
+INF | 2027-01-01 22:29:01.293 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/ui.lua
+INF | 2027-01-01 22:29:01.310 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/weapons.lua
+INF | 2027-01-01 22:29:01.310 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/bignasty/init.lua
+INF | 2027-01-01 22:29:01.311 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/layered.lua
+INF | 2027-01-01 22:29:01.311 [game/lua/startup.c:133:LUA_RunStartupScripts] Running Lua startup script: lua/startup/water_colors.lua
+DBG | 2027-01-01 22:29:01.311 [game/savegame/manager.c:470:SG_Manager_ScanSavedGames] took 0.01 ms
+INF | 2027-01-01 22:29:01.311 [game/lua/scripts.c:30:LUA_RunGameScript] Loading game script: scripts/_game.lua
+DBG | 2027-01-01 22:29:01.341 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.406 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 174
+DBG | 2027-01-01 22:29:01.414 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 8.13 ms
+INF | 2027-01-01 22:29:01.414 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 74
+DBG | 2027-01-01 22:29:01.414 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-01 22:29:01.414 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 114
+DBG | 2027-01-01 22:29:01.415 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.38 ms
+DBG | 2027-01-01 22:29:01.415 [game/stats/scan.c:321:Stats_ScanLevel] took 0.17 ms
+DBG | 2027-01-01 22:29:01.416 [game/inject/common.c:891:Inject_Cleanup] took 1.13 ms
+DBG | 2027-01-01 22:29:01.430 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.485 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 158
+DBG | 2027-01-01 22:29:01.492 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 7.17 ms
+INF | 2027-01-01 22:29:01.492 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 80
+DBG | 2027-01-01 22:29:01.492 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-01 22:29:01.492 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 88
+DBG | 2027-01-01 22:29:01.492 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.29 ms
+DBG | 2027-01-01 22:29:01.492 [game/stats/scan.c:321:Stats_ScanLevel] took 0.09 ms
+DBG | 2027-01-01 22:29:01.492 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.508 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.548 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 170
+DBG | 2027-01-01 22:29:01.554 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.19 ms
+INF | 2027-01-01 22:29:01.554 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 107
+DBG | 2027-01-01 22:29:01.554 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:01.554 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 151
+DBG | 2027-01-01 22:29:01.554 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.33 ms
+DBG | 2027-01-01 22:29:01.554 [game/stats/scan.c:321:Stats_ScanLevel] took 0.11 ms
+DBG | 2027-01-01 22:29:01.554 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.566 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-01 22:29:01.604 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 126
+WRN | 2027-01-01 22:29:01.606 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 75, portal normal 1
+WRN | 2027-01-01 22:29:01.606 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 85, portal normal 0
+DBG | 2027-01-01 22:29:01.607 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.52 ms
+INF | 2027-01-01 22:29:01.607 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 123
+DBG | 2027-01-01 22:29:01.608 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:01.608 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 240
+DBG | 2027-01-01 22:29:01.608 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.33 ms
+DBG | 2027-01-01 22:29:01.608 [game/stats/scan.c:321:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-01 22:29:01.608 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.615 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.650 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 45
+DBG | 2027-01-01 22:29:01.654 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.19 ms
+INF | 2027-01-01 22:29:01.654 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 89
+DBG | 2027-01-01 22:29:01.654 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:01.654 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 48
+DBG | 2027-01-01 22:29:01.654 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.33 ms
+DBG | 2027-01-01 22:29:01.654 [game/stats/scan.c:321:Stats_ScanLevel] took 0.05 ms
+DBG | 2027-01-01 22:29:01.654 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.664 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.716 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 88
+DBG | 2027-01-01 22:29:01.722 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.30 ms
+INF | 2027-01-01 22:29:01.722 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 93
+DBG | 2027-01-01 22:29:01.722 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:01.722 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 108
+DBG | 2027-01-01 22:29:01.722 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.32 ms
+DBG | 2027-01-01 22:29:01.723 [game/stats/scan.c:321:Stats_ScanLevel] took 0.09 ms
+DBG | 2027-01-01 22:29:01.723 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.732 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.774 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 127
+DBG | 2027-01-01 22:29:01.779 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 5.37 ms
+INF | 2027-01-01 22:29:01.780 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 108
+DBG | 2027-01-01 22:29:01.780 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:01.780 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 99
+DBG | 2027-01-01 22:29:01.780 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.34 ms
+DBG | 2027-01-01 22:29:01.780 [game/stats/scan.c:321:Stats_ScanLevel] took 0.08 ms
+DBG | 2027-01-01 22:29:01.780 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.788 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.832 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 194
+DBG | 2027-01-01 22:29:01.840 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 8.19 ms
+INF | 2027-01-01 22:29:01.840 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 103
+DBG | 2027-01-01 22:29:01.840 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:01.840 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 86
+DBG | 2027-01-01 22:29:01.841 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.32 ms
+DBG | 2027-01-01 22:29:01.841 [game/stats/scan.c:321:Stats_ScanLevel] took 0.11 ms
+DBG | 2027-01-01 22:29:01.841 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.849 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.897 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 180
+DBG | 2027-01-01 22:29:01.903 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.66 ms
+INF | 2027-01-01 22:29:01.903 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 101
+DBG | 2027-01-01 22:29:01.904 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:01.904 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 95
+DBG | 2027-01-01 22:29:01.904 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.30 ms
+DBG | 2027-01-01 22:29:01.904 [game/stats/scan.c:321:Stats_ScanLevel] took 0.15 ms
+DBG | 2027-01-01 22:29:01.904 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.907 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:01.961 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 180
+DBG | 2027-01-01 22:29:01.970 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 9.48 ms
+INF | 2027-01-01 22:29:01.970 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 101
+DBG | 2027-01-01 22:29:01.970 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:01.970 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 95
+DBG | 2027-01-01 22:29:01.971 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.38 ms
+DBG | 2027-01-01 22:29:01.971 [game/stats/scan.c:321:Stats_ScanLevel] took 0.22 ms
+DBG | 2027-01-01 22:29:01.971 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:01.988 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.034 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 198
+DBG | 2027-01-01 22:29:02.045 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 11.16 ms
+INF | 2027-01-01 22:29:02.045 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 122
+DBG | 2027-01-01 22:29:02.045 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:02.045 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 241
+DBG | 2027-01-01 22:29:02.046 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.44 ms
+DBG | 2027-01-01 22:29:02.046 [game/stats/scan.c:321:Stats_ScanLevel] took 0.23 ms
+DBG | 2027-01-01 22:29:02.046 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.055 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.093 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 77
+DBG | 2027-01-01 22:29:02.096 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.35 ms
+INF | 2027-01-01 22:29:02.096 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 112
+DBG | 2027-01-01 22:29:02.096 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:02.096 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 133
+DBG | 2027-01-01 22:29:02.096 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.30 ms
+DBG | 2027-01-01 22:29:02.097 [game/stats/scan.c:321:Stats_ScanLevel] took 0.05 ms
+DBG | 2027-01-01 22:29:02.097 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.103 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.138 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 154
+DBG | 2027-01-01 22:29:02.143 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 5.69 ms
+INF | 2027-01-01 22:29:02.143 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 95
+DBG | 2027-01-01 22:29:02.143 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-01 22:29:02.143 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 79
+DBG | 2027-01-01 22:29:02.144 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.28 ms
+DBG | 2027-01-01 22:29:02.144 [game/stats/scan.c:321:Stats_ScanLevel] took 0.08 ms
+DBG | 2027-01-01 22:29:02.144 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.151 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.187 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 77
+DBG | 2027-01-01 22:29:02.189 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.83 ms
+INF | 2027-01-01 22:29:02.189 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 134
+DBG | 2027-01-01 22:29:02.189 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:02.189 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 49
+DBG | 2027-01-01 22:29:02.189 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.27 ms
+DBG | 2027-01-01 22:29:02.190 [game/stats/scan.c:321:Stats_ScanLevel] took 0.03 ms
+DBG | 2027-01-01 22:29:02.190 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.197 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.233 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 177
+DBG | 2027-01-01 22:29:02.240 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.17 ms
+INF | 2027-01-01 22:29:02.240 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 130
+DBG | 2027-01-01 22:29:02.240 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:02.240 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 92
+DBG | 2027-01-01 22:29:02.240 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.35 ms
+DBG | 2027-01-01 22:29:02.240 [game/stats/scan.c:321:Stats_ScanLevel] took 0.10 ms
+DBG | 2027-01-01 22:29:02.240 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.249 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.289 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 80
+DBG | 2027-01-01 22:29:02.292 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.95 ms
+INF | 2027-01-01 22:29:02.292 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 143
+DBG | 2027-01-01 22:29:02.292 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:02.292 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 105
+DBG | 2027-01-01 22:29:02.292 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.31 ms
+DBG | 2027-01-01 22:29:02.292 [game/stats/scan.c:321:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-01 22:29:02.292 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.302 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-01 22:29:02.343 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 114
+DBG | 2027-01-01 22:29:02.346 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.26 ms
+INF | 2027-01-01 22:29:02.346 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 131
+DBG | 2027-01-01 22:29:02.347 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:02.347 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 129
+DBG | 2027-01-01 22:29:02.347 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.32 ms
+DBG | 2027-01-01 22:29:02.347 [game/stats/scan.c:321:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-01 22:29:02.347 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.356 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.390 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 123
+DBG | 2027-01-01 22:29:02.395 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.59 ms
+INF | 2027-01-01 22:29:02.395 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 123
+DBG | 2027-01-01 22:29:02.395 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:02.395 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 128
+DBG | 2027-01-01 22:29:02.395 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.29 ms
+DBG | 2027-01-01 22:29:02.396 [game/stats/scan.c:321:Stats_ScanLevel] took 0.06 ms
+DBG | 2027-01-01 22:29:02.396 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.404 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.441 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 118
+DBG | 2027-01-01 22:29:02.444 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.34 ms
+INF | 2027-01-01 22:29:02.444 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 116
+DBG | 2027-01-01 22:29:02.444 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:02.444 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 107
+DBG | 2027-01-01 22:29:02.444 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.32 ms
+DBG | 2027-01-01 22:29:02.444 [game/stats/scan.c:321:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-01 22:29:02.444 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.452 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.488 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 182
+DBG | 2027-01-01 22:29:02.497 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 8.68 ms
+INF | 2027-01-01 22:29:02.497 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 146
+DBG | 2027-01-01 22:29:02.497 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.10 ms
+INF | 2027-01-01 22:29:02.497 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 210
+WRN | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 73
+WRN | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 74
+WRN | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 75
+WRN | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 95
+WRN | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 96
+WRN | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 97
+DBG | 2027-01-01 22:29:02.498 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.48 ms
+DBG | 2027-01-01 22:29:02.498 [game/stats/scan.c:321:Stats_ScanLevel] took 0.18 ms
+DBG | 2027-01-01 22:29:02.498 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.504 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.533 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 36
+DBG | 2027-01-01 22:29:02.534 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.03 ms
+INF | 2027-01-01 22:29:02.534 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 114
+DBG | 2027-01-01 22:29:02.534 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:02.534 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 16
+DBG | 2027-01-01 22:29:02.534 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.28 ms
+DBG | 2027-01-01 22:29:02.535 [game/stats/scan.c:321:Stats_ScanLevel] took 0.01 ms
+DBG | 2027-01-01 22:29:02.535 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.542 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.584 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 212
+DBG | 2027-01-01 22:29:02.588 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.67 ms
+INF | 2027-01-01 22:29:02.588 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 124
+DBG | 2027-01-01 22:29:02.588 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:02.588 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 93
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 8
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 11
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 14
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 17
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 23
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 26
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 101 on item 27
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 30
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 36
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 37
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 38
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 68
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 107 on item 71
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 72
+WRN | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 121 on item 73
+DBG | 2027-01-01 22:29:02.589 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.47 ms
+DBG | 2027-01-01 22:29:02.589 [game/stats/scan.c:321:Stats_ScanLevel] took 0.06 ms
+DBG | 2027-01-01 22:29:02.589 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.597 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.637 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 195
+DBG | 2027-01-01 22:29:02.641 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.46 ms
+INF | 2027-01-01 22:29:02.641 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 129
+DBG | 2027-01-01 22:29:02.641 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:02.641 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 74
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 0
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 15
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 16
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 107 on item 39
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 40
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 45
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 46
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 61
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 66
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 68
+WRN | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 71
+DBG | 2027-01-01 22:29:02.642 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.48 ms
+DBG | 2027-01-01 22:29:02.642 [game/stats/scan.c:321:Stats_ScanLevel] took 0.06 ms
+DBG | 2027-01-01 22:29:02.642 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.649 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.688 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 162
+DBG | 2027-01-01 22:29:02.691 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.70 ms
+INF | 2027-01-01 22:29:02.691 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 131
+DBG | 2027-01-01 22:29:02.692 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 58
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 77 on item 2
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 6
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 7
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 11
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 19
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 23
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 31
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 35
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 36
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 39
+WRN | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 49
+DBG | 2027-01-01 22:29:02.692 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.42 ms
+DBG | 2027-01-01 22:29:02.692 [game/stats/scan.c:321:Stats_ScanLevel] took 0.05 ms
+DBG | 2027-01-01 22:29:02.692 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.700 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.738 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 122
+DBG | 2027-01-01 22:29:02.740 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.84 ms
+INF | 2027-01-01 22:29:02.740 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 133
+DBG | 2027-01-01 22:29:02.741 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 55
+WRN | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 13
+WRN | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 22
+WRN | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 107 on item 37
+WRN | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 95 on item 39
+WRN | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 107 on item 50
+WRN | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 107 on item 54
+DBG | 2027-01-01 22:29:02.741 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.38 ms
+DBG | 2027-01-01 22:29:02.741 [game/stats/scan.c:321:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-01 22:29:02.741 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.748 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.789 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 157
+DBG | 2027-01-01 22:29:02.793 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.01 ms
+INF | 2027-01-01 22:29:02.793 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 128
+DBG | 2027-01-01 22:29:02.793 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 66
+WRN | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 1
+WRN | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 63 on item 5
+WRN | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 8
+WRN | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 43
+WRN | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 56
+WRN | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 57
+DBG | 2027-01-01 22:29:02.793 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.37 ms
+DBG | 2027-01-01 22:29:02.794 [game/stats/scan.c:321:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-01 22:29:02.794 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.802 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.849 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 185
+DBG | 2027-01-01 22:29:02.856 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 7.14 ms
+INF | 2027-01-01 22:29:02.856 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 126
+DBG | 2027-01-01 22:29:02.856 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.09 ms
+INF | 2027-01-01 22:29:02.856 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 108
+WRN | 2027-01-01 22:29:02.857 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 61 on item 16
+WRN | 2027-01-01 22:29:02.857 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 61 on item 18
+WRN | 2027-01-01 22:29:02.857 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 61 on item 67
+WRN | 2027-01-01 22:29:02.857 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 61 on item 68
+DBG | 2027-01-01 22:29:02.857 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.44 ms
+DBG | 2027-01-01 22:29:02.857 [game/stats/scan.c:321:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-01 22:29:02.857 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.865 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.918 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 98
+DBG | 2027-01-01 22:29:02.925 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 7.27 ms
+INF | 2027-01-01 22:29:02.925 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 114
+DBG | 2027-01-01 22:29:02.925 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:02.925 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 41
+DBG | 2027-01-01 22:29:02.926 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.34 ms
+DBG | 2027-01-01 22:29:02.926 [game/stats/scan.c:321:Stats_ScanLevel] took 0.10 ms
+DBG | 2027-01-01 22:29:02.926 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:02.942 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:02.987 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 82
+DBG | 2027-01-01 22:29:02.992 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.66 ms
+INF | 2027-01-01 22:29:02.992 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 109
+DBG | 2027-01-01 22:29:02.992 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:02.992 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 1
+DBG | 2027-01-01 22:29:02.992 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.28 ms
+DBG | 2027-01-01 22:29:02.992 [game/stats/scan.c:321:Stats_ScanLevel] took 0.05 ms
+DBG | 2027-01-01 22:29:02.992 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.013 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.061 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 198
+DBG | 2027-01-01 22:29:03.067 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 5.99 ms
+INF | 2027-01-01 22:29:03.067 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 132
+DBG | 2027-01-01 22:29:03.067 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 224
+WRN | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 212
+WRN | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 213
+WRN | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 216
+WRN | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 217
+WRN | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 218
+WRN | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 219
+DBG | 2027-01-01 22:29:03.067 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.43 ms
+DBG | 2027-01-01 22:29:03.067 [game/stats/scan.c:321:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-01 22:29:03.067 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.081 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.121 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 153
+DBG | 2027-01-01 22:29:03.129 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 8.42 ms
+INF | 2027-01-01 22:29:03.129 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 113
+DBG | 2027-01-01 22:29:03.129 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 45
+WRN | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 5
+WRN | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 6
+WRN | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 15
+WRN | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 32
+WRN | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 35
+WRN | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 36
+DBG | 2027-01-01 22:29:03.129 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.35 ms
+DBG | 2027-01-01 22:29:03.130 [game/stats/scan.c:321:Stats_ScanLevel] took 0.13 ms
+DBG | 2027-01-01 22:29:03.130 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.138 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.190 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 167
+DBG | 2027-01-01 22:29:03.199 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 8.97 ms
+INF | 2027-01-01 22:29:03.199 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 123
+DBG | 2027-01-01 22:29:03.199 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:03.199 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 198
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 31
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 170 on item 32
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 39
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 40
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 47
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 48
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 61
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 79 on item 160
+WRN | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 195
+DBG | 2027-01-01 22:29:03.200 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.41 ms
+DBG | 2027-01-01 22:29:03.200 [game/stats/scan.c:321:Stats_ScanLevel] took 0.12 ms
+DBG | 2027-01-01 22:29:03.200 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.216 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.270 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 133
+DBG | 2027-01-01 22:29:03.276 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.03 ms
+INF | 2027-01-01 22:29:03.276 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 127
+DBG | 2027-01-01 22:29:03.276 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 189
+WRN | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 174 on item 29
+WRN | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 174 on item 30
+WRN | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 174 on item 31
+WRN | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 174 on item 32
+WRN | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 51
+WRN | 2027-01-01 22:29:03.276 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 52
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 53
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 64
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 65
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 66
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 75
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 76
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 77
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 87
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 88
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 97
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 98
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 99
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 149
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 150
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 151
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 71 on item 167
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 69 on item 168
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 67 on item 169
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 174
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 175
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 184
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 185
+WRN | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 312 on item 186
+DBG | 2027-01-01 22:29:03.277 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.63 ms
+DBG | 2027-01-01 22:29:03.277 [game/stats/scan.c:321:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-01 22:29:03.277 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.284 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.318 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 108
+DBG | 2027-01-01 22:29:03.323 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.52 ms
+INF | 2027-01-01 22:29:03.323 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 113
+DBG | 2027-01-01 22:29:03.323 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 44
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 0
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 2
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 3
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 4
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 5
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 6
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 25
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 26
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 33
+WRN | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 39
+DBG | 2027-01-01 22:29:03.323 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.59 ms
+DBG | 2027-01-01 22:29:03.324 [game/stats/scan.c:321:Stats_ScanLevel] took 0.09 ms
+DBG | 2027-01-01 22:29:03.324 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.333 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.376 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 183
+DBG | 2027-01-01 22:29:03.383 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 7.74 ms
+INF | 2027-01-01 22:29:03.383 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 130
+DBG | 2027-01-01 22:29:03.383 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:03.383 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 165
+WRN | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 71
+WRN | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 84
+WRN | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 85
+WRN | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 101
+WRN | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 84 on item 102
+WRN | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 79 on item 138
+DBG | 2027-01-01 22:29:03.384 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.36 ms
+DBG | 2027-01-01 22:29:03.384 [game/stats/scan.c:321:Stats_ScanLevel] took 0.17 ms
+DBG | 2027-01-01 22:29:03.384 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.397 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.432 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 129
+DBG | 2027-01-01 22:29:03.434 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.63 ms
+INF | 2027-01-01 22:29:03.434 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 133
+DBG | 2027-01-01 22:29:03.434 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-01 22:29:03.434 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 177
+WRN | 2027-01-01 22:29:03.434 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 154 on item 161
+WRN | 2027-01-01 22:29:03.434 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 154 on item 162
+DBG | 2027-01-01 22:29:03.434 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.33 ms
+DBG | 2027-01-01 22:29:03.434 [game/stats/scan.c:321:Stats_ScanLevel] took 0.03 ms
+DBG | 2027-01-01 22:29:03.434 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.441 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.487 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 144
+DBG | 2027-01-01 22:29:03.490 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.35 ms
+INF | 2027-01-01 22:29:03.490 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 126
+DBG | 2027-01-01 22:29:03.491 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 154
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 113 on item 7
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 102 on item 13
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 14
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 15
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 135 on item 52
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 102 on item 57
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 113 on item 64
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 102 on item 71
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 113 on item 78
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 137
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 138
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 150
+WRN | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 151
+DBG | 2027-01-01 22:29:03.491 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.94 ms
+DBG | 2027-01-01 22:29:03.492 [game/stats/scan.c:321:Stats_ScanLevel] took 0.06 ms
+DBG | 2027-01-01 22:29:03.492 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.505 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.546 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 93
+DBG | 2027-01-01 22:29:03.548 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.35 ms
+INF | 2027-01-01 22:29:03.548 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 126
+DBG | 2027-01-01 22:29:03.548 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 73
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 154 on item 0
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 154 on item 1
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 7
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 8
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 9
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 12
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 13
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 19
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 20
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 24
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 25
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 26
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 27
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 155 on item 28
+WRN | 2027-01-01 22:29:03.548 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 154 on item 32
+WRN | 2027-01-01 22:29:03.549 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 113 on item 36
+WRN | 2027-01-01 22:29:03.549 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 49
+WRN | 2027-01-01 22:29:03.549 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 50
+WRN | 2027-01-01 22:29:03.549 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 67
+WRN | 2027-01-01 22:29:03.549 [game/level/format/format_tr4.c:257:M_ReadItemsTR4] Unsupported TR4 item object 348 on item 68
+DBG | 2027-01-01 22:29:03.549 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.53 ms
+DBG | 2027-01-01 22:29:03.549 [game/stats/scan.c:321:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-01 22:29:03.549 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.551 [core/json/util/file.c:77:JSONFile_Write] saving JSON to cache/tr4/max_stats.cache.json
+INF | 2027-01-01 22:29:03.552 [game/stats/init.c:419:Stats_CalculateMaxStats] Max pickups: 616
+INF | 2027-01-01 22:29:03.552 [game/stats/init.c:420:Stats_CalculateMaxStats] Max kills:   461
+INF | 2027-01-01 22:29:03.552 [game/stats/init.c:421:Stats_CalculateMaxStats]   allies:    4
+INF | 2027-01-01 22:29:03.552 [game/stats/init.c:422:Stats_CalculateMaxStats]   enemies:   457
+INF | 2027-01-01 22:29:03.552 [game/stats/init.c:424:Stats_CalculateMaxStats] Max crystals: 0
+INF | 2027-01-01 22:29:03.552 [game/stats/init.c:425:Stats_CalculateMaxStats] Max secrets: 71
+DBG | 2027-01-01 22:29:03.552 [game/stats/init.c:426:Stats_CalculateMaxStats] took 2235.70 ms
+INF | 2027-01-01 22:29:03.552 [game/game_flow/sequencer_misc.c:361:GF_RunUntilExit] action=(null) param=0
+DBG | 2027-01-01 22:29:03.552 [game/game_flow/sequencer.c:152:GF_InterpretSequence] running sequence for level=0 type=1 seq_ctx=3
+DBG | 2027-01-01 22:29:03.552 [game/game_flow/sequencer.c:26:M_RunEvent] event type=setup_horizon(25) data=0x55f8700634a0
+DBG | 2027-01-01 22:29:03.552 [game/game_flow/sequencer.c:42:M_RunEvent] event type=setup_horizon(25) data=0x55f8700634a0 finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.552 [game/game_flow/sequencer.c:26:M_RunEvent] event type=setup_uv_rotate(26) data=0x4
+DBG | 2027-01-01 22:29:03.552 [game/game_flow/sequencer.c:42:M_RunEvent] event type=setup_uv_rotate(26) data=0x4 finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.552 [game/level/common.c:82:Level_Initialise] num=0 (levels/angkor1.tr4)
+INF | 2027-01-01 22:29:03.561 [game/cutseq/pak.c:136:CutSeq_Pak_Load] Loaded levels/cutseq.pak: 1345536 bytes, 512 cutscene slots
+WRN | 2027-01-01 22:29:03.562 [game/cutseq/playback.c:565:CutSeq_Load] cutseq.pak holds 512 cutscenes; only the first 32 are playable
+INF | 2027-01-01 22:29:03.563 [game/level/pipeline.c:188:Level_Pipeline_Load] 0 (levels/angkor1.tr4)
+INF | 2027-01-01 22:29:03.565 [game/inject/common.c:521:M_ReadFile] injections/angkor_fd.bin queued for injection
+INF | 2027-01-01 22:29:03.565 [game/inject/common.c:521:M_ReadFile] injections/angkor_textures.bin queued for injection
+INF | 2027-01-01 22:29:03.568 [game/inject/common.c:521:M_ReadFile] injections/lara_animations.bin queued for injection
+DBG | 2027-01-01 22:29:03.568 [game/inject/common.c:789:Inject_InitLevel] took 4.98 ms
+DBG | 2027-01-01 22:29:03.571 [game/level/format/pipeline.c:77:Level_Format_GuessLoader] took 0.00 ms
+INF | 2027-01-01 22:29:03.622 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 174
+DBG | 2027-01-01 22:29:03.630 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 7.95 ms
+INF | 2027-01-01 22:29:03.630 [game/level/sections/meshes.c:164:Level_Section_ReadObjectMeshes] object mesh data: 69670
+INF | 2027-01-01 22:29:03.630 [game/level/sections/meshes.c:171:Level_Section_ReadObjectMeshes] object mesh offsets: 417
+INF | 2027-01-01 22:29:03.632 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 270 unique meshes constructed
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/meshes.c:191:Level_Section_ReadObjectMeshes] took 1.50 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:46:Level_Section_ReadAnims] anims: 729
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:49:Level_Section_ReadAnims] took 0.26 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:91:Level_Section_ReadAnimChanges] anim changes: 437
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:95:Level_Section_ReadAnimChanges] took 0.03 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:117:Level_Section_ReadAnimRanges] anim ranges: 512
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:121:Level_Section_ReadAnimRanges] took 0.04 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:144:Level_Section_ReadAnimCommands] anim commands: 2016
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:149:Level_Section_ReadAnimCommands] took 0.01 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:168:Level_Section_ReadAnimBones] anim bones: 333
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:171:Level_Section_ReadAnimBones] took 0.03 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:197:Level_Section_ReadAnimFrames] raw anim frames: 177383
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/anims.c:203:Level_Section_ReadAnimFrames] took 0.15 ms
+INF | 2027-01-01 22:29:03.632 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 74
+DBG | 2027-01-01 22:29:03.632 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-01 22:29:03.633 [game/level/sections/objects.c:88:Level_Section_ReadStaticObjects] static objects: 10
+INF | 2027-01-01 22:29:03.633 [game/level/sections/objects.c:116:Level_Section_ReadStaticObjects] max static id: 45
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/objects.c:140:Level_Section_ReadStaticObjects] took 0.02 ms
+INF | 2027-01-01 22:29:03.633 [game/level/format/format_tr4.c:190:M_ReadSpriteTexturesTR4] sprite textures: 37
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/objects.c:150:Level_Section_ReadSpriteSequences] sprite sequences: 2
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/objects.c:190:Level_Section_ReadSpriteSequences] took 0.01 ms
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/cinematics.c:57:Level_Section_ReadCamerasAndSinks] fixed cameras/sinks: 7
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/cinematics.c:63:Level_Section_ReadCamerasAndSinks] took 0.01 ms
+INF | 2027-01-01 22:29:03.633 [game/level/sections/cinematics.c:83:Level_Section_ReadFlybyCameras] flyby cameras: 0
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/cinematics.c:86:Level_Section_ReadFlybyCameras] took 0.01 ms
+INF | 2027-01-01 22:29:03.633 [game/level/sections/cinematics.c:144:Level_Section_ReadSoundSources] sound sources: 10
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/cinematics.c:150:Level_Section_ReadSoundSources] took 0.01 ms
+DBG | 2027-01-01 22:29:03.633 [game/level/sections/pathing.c:80:Level_Section_ReadPathingData] took 0.07 ms
+INF | 2027-01-01 22:29:03.633 [game/level/format/format_tr4.c:138:M_ReadAnimatedTextureRangesTR4] animated texture ranges: 3
+INF | 2027-01-01 22:29:03.633 [game/level/format/format_tr4.c:156:M_ReadAnimatedTextureRangesTR4] uv rotate ranges: 2
+INF | 2027-01-01 22:29:03.633 [game/level/format/format_tr4.c:172:M_ReadObjectTexturesTR4] object textures: 2185
+INF | 2027-01-01 22:29:03.633 [game/level/format/format_tr4.c:223:M_ReadItemsTR4] items: 114
+DBG | 2027-01-01 22:29:03.633 [game/level/format/format_tr4.c:263:M_ReadItemsTR4] took 0.30 ms
+INF | 2027-01-01 22:29:03.634 [game/level/sections/cinematics.c:133:Level_Section_ReadDemoData] demo buffer size: 0
+DBG | 2027-01-01 22:29:03.634 [game/level/sections/cinematics.c:135:Level_Section_ReadDemoData] took 0.01 ms
+INF | 2027-01-01 22:29:03.634 [game/level/sections/audio.c:45:Level_Section_ReadSamples] sample infos: 115
+INF | 2027-01-01 22:29:03.634 [game/level/sections/audio.c:122:Level_Section_ReadSamples] samples: 140
+DBG | 2027-01-01 22:29:03.634 [game/level/sections/audio.c:132:Level_Section_ReadSamples] took 0.08 ms
+INF | 2027-01-01 22:29:03.634 [game/level/format/format_tr4.c:304:M_ReadSampleData] 832416 sample data size
+DBG | 2027-01-01 22:29:03.634 [game/level/format/pipeline.c:115:Level_Format_LoadFromFile] took 65.22 ms
+DBG | 2027-01-01 22:29:03.634 [game/inject/common.c:827:Inject_AllInjections] Processing injections/font.bin
+DBG | 2027-01-01 22:29:03.636 [game/inject/common.c:827:Inject_AllInjections] Processing injections/lara_outfits.bin
+INF | 2027-01-01 22:29:03.650 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 573 unique meshes constructed
+DBG | 2027-01-01 22:29:03.651 [game/inject/common.c:827:Inject_AllInjections] Processing injections/lara_animations.bin
+DBG | 2027-01-01 22:29:03.660 [game/inject/common.c:827:Inject_AllInjections] Processing injections/sparks_gfx.bin
+DBG | 2027-01-01 22:29:03.660 [game/inject/common.c:827:Inject_AllInjections] Processing injections/shadow_sprite.bin
+DBG | 2027-01-01 22:29:03.661 [game/inject/common.c:827:Inject_AllInjections] Processing injections/pickup_aid.bin
+DBG | 2027-01-01 22:29:03.661 [game/inject/common.c:827:Inject_AllInjections] Processing injections/inventory_models.bin
+INF | 2027-01-01 22:29:03.662 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 16 unique meshes constructed
+DBG | 2027-01-01 22:29:03.662 [game/inject/common.c:827:Inject_AllInjections] Processing injections/controls_models.bin
+INF | 2027-01-01 22:29:03.663 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2027-01-01 22:29:03.663 [game/inject/common.c:827:Inject_AllInjections] Processing injections/shell_casings.bin
+INF | 2027-01-01 22:29:03.664 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2027-01-01 22:29:03.664 [game/inject/common.c:827:Inject_AllInjections] Processing injections/grenade_colours.bin
+INF | 2027-01-01 22:29:03.664 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2027-01-01 22:29:03.664 [game/inject/common.c:827:Inject_AllInjections] Processing injections/angkor_fd.bin
+DBG | 2027-01-01 22:29:03.664 [game/inject/common.c:827:Inject_AllInjections] Processing injections/angkor_textures.bin
+DBG | 2027-01-01 22:29:03.664 [game/inject/common.c:827:Inject_AllInjections] Processing lua/startup/bignasty/bfg.bin
+INF | 2027-01-01 22:29:03.667 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 5 unique meshes constructed
+DBG | 2027-01-01 22:29:03.667 [game/inject/common.c:853:Inject_AllInjections] took 33.60 ms
+INF | 2027-01-01 22:29:03.667 [game/anims/frames.c:166:Anim_InitialiseFrames] 14321 anim frames
+DBG | 2027-01-01 22:29:03.670 [game/anims/frames.c:228:Anim_LoadFrames] took 2.33 ms
+DBG | 2027-01-01 22:29:03.670 [game/anims/commands.c:121:Anim_LoadCommands] took 0.06 ms
+WRN | 2027-01-01 22:29:03.674 [game/level/finalize/rooms.c:344:M_FixStaticsCollision] Collidable statics found to have degenerate hitboxes (their meshes will have no collision):
+  - static #40 (0 x 0 x 0)
+  - static #44 (0 x 0 x 0)
+WRN | 2027-01-01 22:29:03.674 [game/level/finalize/rooms.c:184:M_ReportBleeds] Statics found to extend beyond their room:
+  - mesh #0 of static #45 in room #23 extends into room #33
+  - mesh #1 of static #45 in room #23 extends into room #33
+  - mesh #2 of static #45 in room #23 extends into room #33
+  - mesh #14 of static #41 in room #26 extends into room #143
+  - mesh #15 of static #41 in room #26 extends into room #143
+  - mesh #24 of static #44 in room #38 extends into room #43
+  - mesh #25 of static #44 in room #38 extends into room #44
+  - mesh #33 of static #43 in room #42 extends into rooms #41, #96
+  - mesh #32 of static #43 in room #42 extends into rooms #2, #40
+  - mesh #36 of static #45 in room #51 extends into rooms #76, #77
+  - mesh #37 of static #41 in room #59 extends into room #131
+  - mesh #38 of static #41 in room #59 extends into room #131
+  - mesh #39 of static #41 in room #59 extends into room #131
+  - mesh #40 of static #41 in room #59 extends into room #131
+  - mesh #41 of static #41 in room #59 extends into room #131
+  - mesh #69 of static #40 in room #163 extends into room #165
+  - mesh #70 of static #40 in room #164 extends into room #163
+DBG | 2027-01-01 22:29:03.694 [game/level/finalize/render_assets.c:231:Level_Finalize_LoadTexturePages] copied texture data: took 14.05 ms
+DBG | 2027-01-01 22:29:03.698 [game/level/finalize/render_assets.c:245:Level_Finalize_LoadTexturePages] premultiplied alpha: took 17.26 ms
+DBG | 2027-01-01 22:29:03.700 [game/level/finalize/render_assets.c:249:Level_Finalize_LoadTexturePages] took 19.99 ms
+DBG | 2027-01-01 22:29:03.701 [game/level/pipeline.c:122:M_InitialiseSamplesFromLevelInfo] took 0.17 ms
+DBG | 2027-01-01 22:29:03.701 [game/level/pipeline.c:183:M_CompleteSetup] took 66.73 ms
+DBG | 2027-01-01 22:29:03.701 [game/inject/common.c:891:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-01 22:29:03.701 [game/level/pipeline.c:199:Level_Pipeline_Load] took 137.94 ms
+INF | 2027-01-01 22:29:03.876 [game/output/mesh_batcher/batcher.c:1355:M_RecalculateLayout] Mesh batching on: max_texels=134217728 max_vertices=11184810 vertices=192561
+DBG | 2027-01-01 22:29:03.901 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/cfg/strings.txt
+DBG | 2027-01-01 22:29:03.901 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/games/tr4/cfg/strings.txt
+DBG | 2027-01-01 22:29:03.901 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/mods/bfg/cfg/strings.txt
+DBG | 2027-01-01 22:29:03.901 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/mods/layered_secret_music/cfg/strings.txt
+DBG | 2027-01-01 22:29:03.901 [game/game_strings/table/common.c:55:M_ApplyLayer] applying layer: /tmp/g/mods/water_colors/cfg/strings.txt
+DBG | 2027-01-01 22:29:03.902 [game/level/common.c:158:Level_Initialise] took 349.88 ms
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=play_fmv(3) data=0xc
+WRN | 2027-01-01 22:29:03.902 [game/fmv.c:330:FMV_Play] the FMV has no file installed
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:42:M_RunEvent] event type=play_fmv(3) data=0xc finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=loading_camera(11) data=0x55f8700634b0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:42:M_RunEvent] event type=loading_camera(11) data=0x55f8700634b0 finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=remove_weapons(14) data=(nil)
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:42:M_RunEvent] event type=remove_weapons(14) data=(nil) finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=remove_ammo(15) data=(nil)
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:42:M_RunEvent] event type=remove_ammo(15) data=(nil) finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=give_item(12) data=0x55f8700634e8
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:42:M_RunEvent] event type=give_item(12) data=0x55f8700634e8 finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=give_item(12) data=0x55f8700634f8
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:42:M_RunEvent] event type=give_item(12) data=0x55f8700634f8 finished, result: action=(null), param=0
+DBG | 2027-01-01 22:29:03.902 [game/game_flow/sequencer.c:26:M_RunEvent] event type=loop_game(1) data=(nil)
+DBG | 2027-01-01 22:29:03.922 [core/json/util/file.c:77:JSONFile_Write] saving JSON to cfg/TR4X.json5
+DBG | 2027-01-01 22:29:03.922 [game/shell/events.c:156:M_HandleWindowShown] 
+WRN | 2027-01-01 22:29:09.431 [game/music/common.c:521:M_Play] Not playing track 110 because no backend is available
+DBG | 2027-01-01 22:29:09.601 [game/cutseq/playback.c:371:M_Begin] Playing cutscene 6: 2 actors, 430 frames, audio track 48
+WRN | 2027-01-01 22:29:09.601 [game/music/common.c:521:M_Play] Not playing track 48 because no backend is available
+WRN | 2027-01-01 22:29:09.601 [game/music/common.c:521:M_Play] Not playing track 110 because no backend is available
+INF | 2027-01-01 22:29:34.196 [game/console/common.c:155:Console_Eval] executing command: lua trx.lara.teleport({ x = 56520, y = 4640, z = 48640 }, 68) trx.lara.item.rot = { x = 0, y = 0, z = 0 }
+INF | 2027-01-01 22:29:44.600 [game/console/common.c:155:Console_Eval] executing command: lua trx.lara.teleport({ x = 56520, y = 4640, z = 48640 }, 68) trx.lara.item.rot = { x = 0, y = 0, z = 0 }
+INF | 2027-01-01 22:29:55.065 [game/console/common.c:155:Console_Eval] executing command: lua trx.lara.teleport({ x = 56700, y = 4640, z = 48640 }, 68) trx.lara.item.rot = { x = 0, y = 0, z = 0 }
+INF | 2027-01-01 22:30:05.526 [game/console/common.c:155:Console_Eval] executing command: lua trx.lara.teleport({ x = 57000, y = 4640, z = 48640 }, 68) trx.lara.item.rot = { x = 0, y = -3536, z = 0 }
+INF | 2027-01-01 22:30:16.208 [game/console/common.c:155:Console_Eval] executing command: lua trx.lara.teleport({ x = 57000, y = 4640, z = 48640 }, 68) trx.lara.item.rot = { x = 0, y = -3536, z = 0 }
+INF | 2027-01-01 22:30:17.863 [game/console/common.c:155:Console_Eval] executing command: save 1
+DBG | 2027-01-01 22:30:17.863 [game/savegame/manager.c:203:SG_Manager_BindSlot] Binding save slot 0:0
+INF | 2027-01-01 22:30:17.880 [[C]:-1:?] Saved game to save slot 1
+DBG | 2027-01-01 22:30:31.035 [game/game_flow/sequencer.c:42:M_RunEvent] event type=loop_game(1) data=(nil) finished, result: action=(null), param=0
+INF | 2027-01-01 22:30:31.035 [game/game_flow/sequencer_misc.c:361:GF_RunUntilExit] action=(null) param=0
+DBG | 2027-01-01 22:30:31.116 [core/json/util/file.c:77:JSONFile_Write] saving JSON to cfg/TR4X_console_history.json5
+INF | 2027-01-01 22:30:31.121 [gl/renderer.c:397:M_Shutdown] 
