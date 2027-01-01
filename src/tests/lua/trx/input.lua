@@ -479,6 +479,43 @@ test("a game puts roles on the extra touch buttons", function()
   assert(call.last == Role.SAVE)
 end)
 
+test("the extra touch buttons stay until the next level starts", function()
+  for _, is_title in ipairs({ false, true }) do
+    input.set_touch_buttons({ [1] = Role.USE_FLARE })
+    fake.end_level()
+    local call = fake.calls().touch_buttons
+    assert(
+      call.first == Role.USE_FLARE,
+      "the button went while the level loads"
+    )
+
+    fake.start_level(is_title)
+    call = fake.calls().touch_buttons
+    assert(call.first == call.none, "the button outlived its level")
+  end
+end)
+
+test("extra touch buttons named while a level loads are its own", function()
+  input.set_touch_buttons({ [1] = Role.USE_FLARE })
+  fake.end_level()
+  input.set_touch_buttons({ [2] = Role.SAVE, [4] = Role.SAVE })
+  fake.start_level()
+  local call = fake.calls().touch_buttons
+  assert(call.first == call.none)
+  assert(call.last == Role.SAVE, "the start took the buttons of its own level")
+end)
+
+test("a game names its extra touch buttons as a level starts", function()
+  local listener = trx.events.on_game_start(function()
+    input.set_touch_buttons({ [1] = Role.USE_FLARE })
+  end)
+  fake.start_level()
+  fake.end_level()
+  fake.start_level()
+  assert(fake.calls().touch_buttons.first == Role.USE_FLARE)
+  listener:detach()
+end)
+
 test("the extra touch buttons end at 4", function()
   raises(function()
     input.set_touch_buttons({ [5] = Role.USE_FLARE })

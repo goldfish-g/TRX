@@ -206,12 +206,26 @@ static int M_FakeEndLevel(lua_State *const L)
     return 0;
 }
 
+// fake.start_level(is_title) - the start of the next level, or of the main
+// menu.
+static int M_FakeStartLevel(lua_State *const L)
+{
+    if (lua_toboolean(L, 1)) {
+        LUA_FireEvent(LUA_EVENT_TITLE_START);
+    } else {
+        LUA_FireEventBool(LUA_EVENT_GAME_START, false);
+    }
+    return 0;
+}
+
 static void M_PushFake(lua_State *const L)
 {
     lua_pushcfunction(L, M_FakeSetButtonHeld);
     lua_setfield(L, -2, "set_button_held");
     lua_pushcfunction(L, M_FakeEndLevel);
     lua_setfield(L, -2, "end_level");
+    lua_pushcfunction(L, M_FakeStartLevel);
+    lua_setfield(L, -2, "start_level");
     lua_pushcfunction(L, M_FakeSetButtonPressed);
     lua_setfield(L, -2, "set_button_pressed");
     lua_pushcfunction(L, M_FakeSetAxis);

@@ -447,6 +447,10 @@ M.is_suppressed = raw.is_suppressed
 
 local TOUCH_BUTTONS = 4
 
+-- Whether the level that named the buttons is gone. They stay on the screen while
+-- the next one loads, which drops those it does not name again.
+local touch_buttons_stale = false
+
 ---Puts roles on the extra touch buttons, which are numbered 1 to 4.
 ---
 ---Use this for a level that gives a role a meaning of its own, where the
@@ -459,9 +463,10 @@ local TOUCH_BUTTONS = 4
 ---does for any two roles. The player can also take the button away. What the
 ---player changes is saved with the settings, and the buttons named here are not.
 ---
----Each call replaces the one before it. The buttons are cleared when the level
----unloads. A game that wants its buttons in the main menu and in every level
----calls this from its `scripts/_game.lua` as the title and each level start.
+---Each call replaces the one before it. The buttons last until the next level or
+---the main menu starts, so they stay on the screen while it loads. A game that
+---wants its buttons in the main menu and in every level calls this from its
+---`scripts/_game.lua` as the title and each level start.
 ---
 ---```lua
 ---local function put_buttons()
@@ -481,6 +486,7 @@ function M.set_touch_buttons(roles)
       error("the touch buttons are numbered 1 to " .. TOUCH_BUTTONS, 2)
     end
   end
+  touch_buttons_stale = false
   raw.set_touch_buttons(roles[1], roles[2], roles[3], roles[4])
 end
 
@@ -884,6 +890,15 @@ function M.signals.pressed(role)
   return shared(pressed, role, raw.is_pressed)
 end
 
+-- This listener comes before those of the game's scripts, which name the buttons
+-- again within the same event.
+local function drop_stale_touch_buttons()
+  if touch_buttons_stale then
+    touch_buttons_stale = false
+    raw.set_touch_buttons()
+  end
+end
+
 trx.events.on_level_unload(function()
   suppressed = {}
   grabs = 0
@@ -891,5 +906,8 @@ trx.events.on_level_unload(function()
   grab_epoch = grab_epoch + 1
   raw.clear_suppressed()
   raw.hold(false)
-  raw.set_touch_buttons()
+  touch_buttons_stale = true
 end)
+
+trx.events.on_title_start(drop_stale_touch_buttons)
+trx.events.on_game_start(drop_stale_touch_buttons)
