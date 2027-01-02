@@ -5,9 +5,9 @@
 // Safari before 27.3 cannot end a thread that sleeps without a time limit
 // (https://bugs.webkit.org/show_bug.cgi?id=289686). The thread stays for good,
 // and with it all of the game's memory and the compiled engine, even once the
-// page is loaded anew. So none sleeps for long at once here. Whatever waits,
-// in the C library, in SDL or in FFmpeg, does it with emscripten_futex_wait(),
-// which the linker puts the function below in place of (src/meson.build).
+// page is loaded anew. So none sleeps for long at once here. Every wait in the
+// C library, in SDL and in FFmpeg goes through emscripten_futex_wait(), which
+// the linker puts the function below in place of (src/meson.build).
 
 #include <emscripten.h>
 #include <emscripten/threading.h>
