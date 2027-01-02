@@ -1,6 +1,7 @@
 #pragma once
 
 #include <trx/game/input/backends/base.h>
+#include <trx/game/ui/touch_overlay.h>
 
 extern INPUT_BACKEND_IMPL g_Input_Touch;
 
@@ -21,6 +22,15 @@ void Touch_SetPositionState(int32_t position, bool pressed);
 
 // Get the role currently bound to a touch position in the active layout.
 INPUT_ROLE Touch_GetPositionRole(int32_t position);
+
+// Whether any role of the active layout uses a touch position, alone or as part
+// of a combo, whether the player or the game put it there.
+bool Touch_IsPositionBound(int32_t position);
+
+// Puts the roles of a game on the extra buttons, in the order of the buttons,
+// with INPUT_ROLE_NUMBER_OF for a button that gets none. The player's own
+// bindings go before them, and they are never saved.
+void Touch_SetGameRoles(const INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT]);
 
 // Whether the running platform has a touchscreen. SDL also reports trackpads
 // as touch devices.

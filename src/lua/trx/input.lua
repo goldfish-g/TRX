@@ -442,6 +442,55 @@ end
 M.is_suppressed = raw.is_suppressed
 
 -------------------------------------------------------------------------------
+-- The extra touch buttons.
+-------------------------------------------------------------------------------
+
+local TOUCH_BUTTONS = 4
+
+-- Whether the level that named the buttons is gone. They stay on the screen while
+-- the next one loads, which drops those it does not name again.
+local touch_buttons_stale = false
+
+---Puts roles on the extra touch buttons, which are numbered 1 to 4.
+---
+---Use this for a level that gives a role a meaning of its own, where the
+---on-screen controls have no button for that role. A button shows only while
+---something is on it.
+---
+---The player's own bindings come first: a role that the player has bound in the
+---first slot of the touch controls keeps that binding. Where the player puts
+---another role on the same button, the controls menu shows a conflict, as it
+---does for any two roles. The player can also take the button away. What the
+---player changes is saved with the settings, and the buttons named here are not.
+---
+---Each call replaces the one before it. The buttons last until the next level or
+---the main menu starts, so they stay on the screen while it loads. A game that
+---wants its buttons in the main menu and in every level calls this from its
+---`scripts/_game.lua` as the title and each level start.
+---
+---```lua
+---local function put_buttons()
+---  trx.input.set_touch_buttons({ [1] = trx.input.Role.USE_FLARE })
+---end
+---trx.events.on_title_start(put_buttons)
+---trx.events.on_game_start(put_buttons)
+---```
+---@param roles table<integer, trx.input.Role> The role for each button, by the number of the button.
+function M.set_touch_buttons(roles)
+  for button in pairs(roles) do
+    if
+      math.type(button) ~= "integer"
+      or button < 1
+      or button > TOUCH_BUTTONS
+    then
+      error("the touch buttons are numbered 1 to " .. TOUCH_BUTTONS, 2)
+    end
+  end
+  touch_buttons_stale = false
+  raw.set_touch_buttons(roles[1], roles[2], roles[3], roles[4])
+end
+
+-------------------------------------------------------------------------------
 -- what the player is on
 -------------------------------------------------------------------------------
 
@@ -841,6 +890,15 @@ function M.signals.pressed(role)
   return shared(pressed, role, raw.is_pressed)
 end
 
+-- This listener comes before those of the game's scripts, which name the buttons
+-- again within the same event.
+local function drop_stale_touch_buttons()
+  if touch_buttons_stale then
+    touch_buttons_stale = false
+    raw.set_touch_buttons()
+  end
+end
+
 trx.events.on_level_unload(function()
   suppressed = {}
   grabs = 0
@@ -848,4 +906,8 @@ trx.events.on_level_unload(function()
   grab_epoch = grab_epoch + 1
   raw.clear_suppressed()
   raw.hold(false)
+  touch_buttons_stale = true
 end)
+
+trx.events.on_title_start(drop_stale_touch_buttons)
+trx.events.on_game_start(drop_stale_touch_buttons)

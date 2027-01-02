@@ -18,13 +18,18 @@
 typedef struct {
     int32_t pos_count;
     int32_t positions[INPUT_COMBO_MAX_KEYS];
+    // The button that the script of the game gave the role. It is never saved.
+    bool is_game;
+    // The player took the button of the game away, which is saved.
+    bool is_taken;
 } M_BINDING;
 
 typedef struct {
     M_BINDING slots[INPUT_BINDING_SLOTS];
 } M_ROLE_BINDING;
 
-// Position names as glyph escape strings (matching text_autogen.def).
+// Position names as glyph escape strings (matching text_autogen.def and
+// text.def).
 // clang-format off
 static const char *const m_PosGlyphs[] = {
     "\\{controller lstick up}",    // TOUCH_POS_DPAD_UP
@@ -39,14 +44,21 @@ static const char *const m_PosGlyphs[] = {
     "\\{touch draw weapon}",   // m_ButtonDefs[6]  (TR1/2)
     "\\{touch run}",           // m_ButtonDefs[7]  (TR3 sprint)
     "\\{touch crouch}",        // m_ButtonDefs[8]  (TR3)
-    "\\{touch draw weapon}",   // m_ButtonDefs[9]  (TR3 draw weapon)
-    "\\{touch menu}",          // m_ButtonDefs[10]
-    "\\{touch pause}",         // m_ButtonDefs[11]
+    "\\{touch menu}",          // m_ButtonDefs[9]
+    "\\{touch pause}",         // m_ButtonDefs[10]
+    "\\{touch 1}",             // m_ButtonDefs[11]
+    "\\{touch 2}",             // m_ButtonDefs[12]
+    "\\{touch 3}",             // m_ButtonDefs[13]
+    "\\{touch 4}",             // m_ButtonDefs[14]
 };
 // clang-format on
 
 static M_ROLE_BINDING m_Layout[INPUT_LAYOUT_NUMBER_OF][INPUT_ROLE_NUMBER_OF];
 static bool m_Conflicts[INPUT_LAYOUT_NUMBER_OF][INPUT_ROLE_NUMBER_OF];
+
+// The roles that the script of a game puts on the extra buttons. A button that
+// gets none holds INPUT_ROLE_NUMBER_OF.
+static INPUT_ROLE m_GameRoles[TOUCH_EXTRA_BUTTON_COUNT];
 
 // Per-position press state (set by overlay during gameplay).
 static bool m_PosState[M_MAX_POSITIONS];
@@ -243,8 +255,39 @@ static bool M_ComboStartsWithImmediate(
     return M_IsPositionImmediate(layout, bind->positions[0]);
 }
 
+// Puts the roles of the game on their buttons, each in its first slot, unless
+// the player has a binding there or took the button away.
+static void M_PlaceGameRoles(const INPUT_LAYOUT layout)
+{
+    for (int32_t i = 0; i < TOUCH_EXTRA_BUTTON_COUNT; i++) {
+        const INPUT_ROLE role = m_GameRoles[i];
+        if (role == INPUT_ROLE_NUMBER_OF) {
+            continue;
+        }
+        M_BINDING *const bind = &m_Layout[layout][role].slots[0];
+        if (bind->pos_count == 0 && !bind->is_taken) {
+            *bind = (M_BINDING) {
+                .pos_count = 1,
+                .positions = { TouchOverlay_GetExtraPosition(i) },
+                .is_game = true,
+            };
+        }
+    }
+}
+
+static void M_RemoveGameRoles(const INPUT_LAYOUT layout)
+{
+    for (INPUT_ROLE role = 0; role < INPUT_ROLE_NUMBER_OF; role++) {
+        M_BINDING *const bind = &m_Layout[layout][role].slots[0];
+        if (bind->is_game) {
+            *bind = (M_BINDING) {};
+        }
+    }
+}
+
 static void M_CheckConflicts(const INPUT_LAYOUT layout)
 {
+    M_PlaceGameRoles(layout);
     Input_ConflictHelper(layout, M_CheckConflict, M_AssignConflict);
     for (INPUT_ROLE role = 0; role < INPUT_ROLE_NUMBER_OF; role++) {
         if (m_Conflicts[layout][role]) {
@@ -364,6 +407,9 @@ static void M_InitDefaultBindings(void)
 static void M_Init(void)
 {
     TouchOverlay_Init();
+    for (int32_t i = 0; i < TOUCH_EXTRA_BUTTON_COUNT; i++) {
+        m_GameRoles[i] = INPUT_ROLE_NUMBER_OF;
+    }
     M_InitDefaultBindings();
 }
 
@@ -444,7 +490,10 @@ static const char *M_GetName(
 static void M_UnassignRole(
     const INPUT_LAYOUT layout, const INPUT_ROLE role, const int32_t slot)
 {
-    const M_BINDING empty = { .pos_count = 0 };
+    const M_BINDING empty = {
+        .pos_count = 0,
+        .is_taken = M_GetBinding(layout, role, slot)->is_game,
+    };
     M_AssignBinding(layout, role, slot, &empty);
 }
 
@@ -506,14 +555,14 @@ static bool M_AssignFromJSONObject(
         }
         M_AssignBinding(layout, role, slot, &bind);
     } else {
+        // Position -1 stands for an action that the player unbound.
         const int32_t pos = JSON_ObjectGetInt(bind_obj, "position", -1);
-        if (pos >= 0) {
-            const M_BINDING bind = {
-                .pos_count = 1,
-                .positions = { pos },
-            };
-            M_AssignBinding(layout, role, slot, &bind);
-        }
+        const M_BINDING bind = {
+            .pos_count = pos >= 0 ? 1 : 0,
+            .positions = { pos },
+            .is_taken = pos < 0,
+        };
+        M_AssignBinding(layout, role, slot, &bind);
     }
     return true;
 }
@@ -525,8 +574,11 @@ static bool M_AssignToJSONObject(
     const M_BINDING *user = M_GetBinding(layout, role, slot);
     const M_BINDING *def = M_GetBinding(INPUT_LAYOUT_DEFAULT, role, slot);
 
-    if (M_BindingsEqual(user, def)
-        || (user->pos_count == 0 && def->pos_count == 0)) {
+    // The button of the game belongs to that game alone, while the settings
+    // serve others too. What differs from them without it is the player's.
+    const bool has_default = def->pos_count != 0 && !def->is_game;
+    if (user->is_game || (has_default && M_BindingsEqual(user, def))
+        || (!has_default && user->pos_count == 0 && !user->is_taken)) {
         return false;
     }
 
@@ -710,6 +762,31 @@ INPUT_ROLE Touch_GetPositionRole(const int32_t position)
         }
     }
     return (INPUT_ROLE)-1;
+}
+
+bool Touch_IsPositionBound(const int32_t position)
+{
+    const INPUT_LAYOUT layout = g_Config.input.layout[INPUT_BACKEND_TOUCH];
+    for (INPUT_ROLE r = 0; r < INPUT_ROLE_NUMBER_OF; r++) {
+        for (int32_t s = 0; s < INPUT_BINDING_SLOTS; s++) {
+            const M_BINDING *const b = M_GetBinding(layout, r, s);
+            for (int32_t k = 0; k < b->pos_count; k++) {
+                if (b->positions[k] == position) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+void Touch_SetGameRoles(const INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT])
+{
+    memcpy(m_GameRoles, roles, sizeof(m_GameRoles));
+    for (INPUT_LAYOUT layout = 0; layout < INPUT_LAYOUT_NUMBER_OF; layout++) {
+        M_RemoveGameRoles(layout);
+        M_CheckConflicts(layout);
+    }
 }
 
 bool Touch_HasHardwareSupport(void)

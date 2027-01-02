@@ -6,6 +6,11 @@
 - Fixed the game closing at the start of a level that has a door at the edge of its room facing out of it
 - Fixed the game closing at a passage to a room the level does not have, which levels from before TRX can hold as room 255
 
+**Controls**
+- Added four touch buttons, numbered 1 to 4, which appear at the right of the screen once the player binds an action to them in the controls menu
+- Fixed the controls menu showing the wrong icons for the inventory and pause buttons of the touch controls
+- Fixed an action that a player unbound on the touch controls getting its button back after a restart
+
 **UI**
 - Changed the statistics to stand above the touch buttons on a screen held upright
 
@@ -13,6 +18,9 @@
 - Added an optional `background_path` to `level_stats`, a picture that takes the place of the level behind the statistics
 - Added an optional `stats_backdrop` to `display_picture`, which shows a picture, or the level as the player left it, the way the statistics show what is behind them
 - Added an optional `near_limit`, how near to the camera the world is still drawn, for levels built with TombATI or TR1X before 4.7
+
+**Lua**
+- Added `trx.input.set_touch_buttons`, which puts roles on the extra touch buttons for a level, where the player has not bound them
 
 ## [1.13](https://github.com/LostArtefacts/TRX/compare/trx-1.12...trx-1.13) - 2026-12-24
 Showcase: https://youtu.be/z60YBXcOTO0

@@ -9,6 +9,7 @@
 #include <trx/game/clock/common.h>
 #include <trx/game/anims/types.h>
 #include <trx/game/game_strings/entries.h>
+#include <trx/game/input/backends/touch.h>
 #include <trx/game/input/common.h>
 #include <trx/game/objects/common.h>
 #include <trx/game/objects/families.h>
@@ -204,6 +205,10 @@ void TouchOverlay_ExitSelectionMode(void)
 float TouchOverlay_GetTopCenterBottom(void)
 {
     return 0.0f;
+}
+
+void Touch_SetGameRoles(const INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT])
+{
 }
 
 // Include only the secret glyph family because the shipped game text defines

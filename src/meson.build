@@ -1042,6 +1042,7 @@ common_sources = [
   'trx/game/ui/scaler.c',
   'trx/game/ui/takeover.c',
   'trx/game/ui/text.c',
+  'trx/game/ui/touch_number.c',
   'trx/game/ui/touch_overlay.c',
   'trx/game/ui/tween.c',
   'trx/game/viewport.c',

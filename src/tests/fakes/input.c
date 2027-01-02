@@ -5,6 +5,7 @@
 
 #include <fakes/input.h>
 
+#include <trx/game/input/backends/touch.h>
 #include <trx/game/input/raw.h>
 
 #include <lauxlib.h>
@@ -159,6 +160,10 @@ void TouchOverlay_ExitSelectionMode(void)
 float TouchOverlay_GetTopCenterBottom(void)
 {
     return 0.0f;
+}
+
+void Touch_SetGameRoles(const INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT])
+{
 }
 
 bool Input_IsBackendEnabled(const INPUT_BACKEND backend)

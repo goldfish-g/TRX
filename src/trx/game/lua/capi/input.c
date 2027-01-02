@@ -418,6 +418,18 @@ static int M_L_InputTouchSelect(lua_State *const L)
     return 0;
 }
 
+// trxc.input.set_touch_buttons(role1?: trx.input.Role, role2?: trx.input.Role, role3?: trx.input.Role, role4?: trx.input.Role)
+static int M_L_InputSetTouchButtons(lua_State *const L)
+{
+    INPUT_ROLE roles[TOUCH_EXTRA_BUTTON_COUNT];
+    for (int32_t i = 0; i < TOUCH_EXTRA_BUTTON_COUNT; i++) {
+        roles[i] = lua_isnoneornil(L, i + 1) ? INPUT_ROLE_NUMBER_OF
+                                             : M_CheckRole(L, i + 1);
+    }
+    Touch_SetGameRoles(roles);
+    return 0;
+}
+
 // trxc.input.is_listening(): boolean
 static int M_L_InputIsListening(lua_State *const L)
 {
@@ -468,6 +480,7 @@ static const luaL_Reg m_Module[] = {
     { "listen", M_L_InputListen },
     { "reset_layout", M_L_InputResetLayout },
     { "role_name", M_L_InputRoleName },
+    { "set_touch_buttons", M_L_InputSetTouchButtons },
     { "suppress", M_L_InputSuppress },
     { "touch_select", M_L_InputTouchSelect },
     { "unbind", M_L_InputUnbind },

@@ -4,6 +4,9 @@
 
 union SDL_Event;
 
+// How many buttons there are that have no role of their own.
+#define TOUCH_EXTRA_BUTTON_COUNT 4
+
 void TouchOverlay_Init(void);
 void TouchOverlay_Shutdown(void);
 
@@ -29,6 +32,10 @@ bool TouchOverlay_TakeTap(void);
 
 // Metadata exposed to the input backend for default binding generation.
 int32_t TouchOverlay_GetPositionCount(void);
+
+// The position of an extra button. Their indices start at 0, and the numbers
+// shown on them at 1.
+int32_t TouchOverlay_GetExtraPosition(int32_t index);
 INPUT_ROLE TouchOverlay_GetPositionDefaultRole(int32_t position);
 
 // Selection mode for touch remap listen phase.
