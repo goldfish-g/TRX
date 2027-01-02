@@ -1,0 +1,764 @@
+INF | 2027-01-02 10:58:09.192 [game/shell/main.c:39:main] Starting TRX 1.13
+WRN | 2027-01-02 10:58:09.194 [game/game_flow/reader.c:1310:GF_ValidateMod] Mod 'tr1' has invalid gameflow data
+WRN | 2027-01-02 10:58:09.195 [game/game_flow/reader.c:1310:GF_ValidateMod] Mod 'tr1-ub' has invalid gameflow data
+WRN | 2027-01-02 10:58:09.198 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing '/tmp/trx/games/tr2/gameflow.json5' (line 35, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+WRN | 2027-01-02 10:58:09.199 [game/game_flow/reader.c:1310:GF_ValidateMod] Mod 'tr2' has invalid gameflow data
+ERR | 2027-01-02 10:58:09.203 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'LOGO.AVI'
+WRN | 2027-01-02 10:58:09.203 [core/json/util/read_io.c:703:JSON_ReadIO_Fail] Error parsing '/tmp/trx/games/tr2-level/gameflow.json5' (line 13, col 17): sfx_path - no file named by 'sfx_path' is installed, starting with 'main.sfx'
+ERR | 2027-01-02 10:58:09.209 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'logo.avi'
+ERR | 2027-01-02 10:58:09.209 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 2's 'path' is installed, starting with 'intr_eng.avi'
+ERR | 2027-01-02 10:58:09.210 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 3's 'path' is installed, starting with 'sail_eng.avi'
+ERR | 2027-01-02 10:58:09.210 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 4's 'path' is installed, starting with 'crsh_eng.avi'
+ERR | 2027-01-02 10:58:09.210 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 5's 'path' is installed, starting with 'endgame.avi'
+WRN | 2027-01-02 10:58:09.211 [game/game_flow/reader.c:1310:GF_ValidateMod] Mod 'tr3-la' has invalid gameflow data
+WRN | 2027-01-02 10:58:09.213 [game/game_flow/reader.c:1310:GF_ValidateMod] Mod 'tr4' has invalid gameflow data
+INF | 2027-01-02 10:58:09.214 [game/shell/flow.c:364:Shell_Main] Game directory: /tmp/trx
+INF | 2027-01-02 10:58:09.214 [game/shell/flow.c:126:M_SetupSDL] SDL version: 2.33.0
+DBG | 2027-01-02 10:58:09.220 [game/random.c:22:Random_SeedControl] 38745
+DBG | 2027-01-02 10:58:09.220 [game/random.c:34:Random_SeedDraw] 37273
+DBG | 2027-01-02 10:58:09.221 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module api.lua
+DBG | 2027-01-02 10:58:09.224 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module argparse.lua
+DBG | 2027-01-02 10:58:09.226 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module assault.lua
+DBG | 2027-01-02 10:58:09.226 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module camera.lua
+DBG | 2027-01-02 10:58:09.226 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module catalog.lua
+DBG | 2027-01-02 10:58:09.228 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module config.lua
+DBG | 2027-01-02 10:58:09.229 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module console.lua
+DBG | 2027-01-02 10:58:09.229 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module creatures.lua
+DBG | 2027-01-02 10:58:09.229 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module cutscenes.lua
+DBG | 2027-01-02 10:58:09.229 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module events.lua
+DBG | 2027-01-02 10:58:09.229 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module fx.lua
+DBG | 2027-01-02 10:58:09.230 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module game.lua
+DBG | 2027-01-02 10:58:09.230 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module inject.lua
+DBG | 2027-01-02 10:58:09.230 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module input.lua
+DBG | 2027-01-02 10:58:09.231 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module internal/check.lua
+DBG | 2027-01-02 10:58:09.231 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module internal/helpers.lua
+DBG | 2027-01-02 10:58:09.231 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module internal/paint.lua
+DBG | 2027-01-02 10:58:09.231 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module internal/themes.lua
+DBG | 2027-01-02 10:58:09.232 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module inventory.lua
+DBG | 2027-01-02 10:58:09.232 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module items.lua
+DBG | 2027-01-02 10:58:09.232 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module json.lua
+DBG | 2027-01-02 10:58:09.232 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module lara.lua
+DBG | 2027-01-02 10:58:09.233 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module locale.lua
+DBG | 2027-01-02 10:58:09.233 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module log.lua
+DBG | 2027-01-02 10:58:09.233 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module lua.lua
+DBG | 2027-01-02 10:58:09.233 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module math.lua
+DBG | 2027-01-02 10:58:09.233 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module mod.lua
+DBG | 2027-01-02 10:58:09.233 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module music.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module objects.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module path.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module overlay.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module query.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module random.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module rooms.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module rules.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module savegame.lua
+DBG | 2027-01-02 10:58:09.234 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module scene.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module signal.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module sound.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module stats.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module store.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module strings.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui.lua
+DBG | 2027-01-02 10:58:09.235 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/layers.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/primitive.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/regions.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/screens.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/tween.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/bar.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/base.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/carousel.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/custom.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/digits.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/image.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/input_hint.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/label.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/layout.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/list.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/model.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module ui/widgets/sleek_bar.lua
+DBG | 2027-01-02 10:58:09.237 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module waypoints.lua
+DBG | 2027-01-02 10:58:09.238 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module weapons.lua
+DBG | 2027-01-02 10:58:09.238 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module weather.lua
+DBG | 2027-01-02 10:58:09.238 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module zones.lua
+DBG | 2027-01-02 10:58:09.238 [game/lua/common.c:185:M_LoadTRXModules] Loading TRX module internal/signatures.lua
+DBG | 2027-01-02 10:58:09.240 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script ui/console.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/clear.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/burn.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/copy.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/debug.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/die.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/disco.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/dry.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/easy_config.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/electric.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/end_level.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/exit_game.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/exit_to_title.lua
+DBG | 2027-01-02 10:58:09.241 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/flipmap.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/flood.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/fly.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/give.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/golden.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/heal.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/help.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/immune.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/inf_sprint.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/kill.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/load_game.lua
+DBG | 2027-01-02 10:58:09.242 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/lua.lua
+DBG | 2027-01-02 10:58:09.243 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/mod.lua
+DBG | 2027-01-02 10:58:09.243 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/play_cutscene.lua
+DBG | 2027-01-02 10:58:09.243 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/play_demo.lua
+DBG | 2027-01-02 10:58:09.243 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/play_fmv.lua
+DBG | 2027-01-02 10:58:09.243 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/music.lua
+DBG | 2027-01-02 10:58:09.243 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/outfit.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/play_gym.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/play_level.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/restart_level.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/pos.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/rule.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/save_game.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/screenshot.lua
+DBG | 2027-01-02 10:58:09.244 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/secret.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/set.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/poison.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/set_health.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/sfx.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/spawn.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/speed.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/strings.lua
+DBG | 2027-01-02 10:58:09.245 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/teleport.lua
+DBG | 2027-01-02 10:58:09.246 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/test_text.lua
+DBG | 2027-01-02 10:58:09.246 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/trigger.lua
+DBG | 2027-01-02 10:58:09.246 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/version.lua
+DBG | 2027-01-02 10:58:09.246 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/winston.lua
+DBG | 2027-01-02 10:58:09.246 [game/lua/common.c:200:M_RunTRXRuntimeScripts] Running TRX script commands/weather.lua
+INF | 2027-01-02 10:58:09.246 [game/shell/flow.c:222:M_PrepareSystem] Engine version: 3
+INF | 2027-01-02 10:58:09.246 [game/shell/flow.c:225:M_PrepareSystem] Mod: tr3
+WRN | 2027-01-02 10:58:09.248 [game/catalog/manager.c:298:Catalog_BindSlot] duplicate game ID 12 for context 1
+INF | 2027-01-02 10:58:09.251 [game/lara/skin/storage.c:497:M_LoadFrom] Reading outfit definitions from /tmp/trx/cfg/outfits.json5
+DBG | 2027-01-02 10:58:09.251 [config/common.c:114:Config_Read] Reading config
+DBG | 2027-01-02 10:58:09.251 [config/common.c:115:Config_Read]   default_path=/tmp/trx/cfg/TR3X.json5
+DBG | 2027-01-02 10:58:09.251 [config/common.c:116:Config_Read]   enforced_path=/tmp/trx/games/tr3/gameflow.json5
+INF | 2027-01-02 10:58:09.253 [game/input/backends/controller.c:471:M_FindController] 0 controllers
+ERR | 2027-01-02 10:58:09.253 [game/music/common.c:534:Music_Init] No music backend is available
+INF | 2027-01-02 10:58:09.387 [gl/context.c:117:TRX_GL_Context_Attach] Attaching to window 0x154cfd451eb0
+INF | 2027-01-02 10:58:09.407 [gl/context.c:147:TRX_GL_Context_Attach] OpenGL vendor string:   Mesa
+INF | 2027-01-02 10:58:09.407 [gl/context.c:148:TRX_GL_Context_Attach] OpenGL renderer string: llvmpipe (LLVM 19.1.7, 256 bits)
+INF | 2027-01-02 10:58:09.407 [gl/context.c:149:TRX_GL_Context_Attach] OpenGL version string:  4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+INF | 2027-01-02 10:58:09.407 [gl/context.c:153:TRX_GL_Context_Attach] Shading version string: 4.50
+DBG | 2027-01-02 10:58:09.810 [game/shell/config.c:74:Shell_SyncToWindow] is_fullscreen=1 is_borderless=0 is_maximized=1 x=-1 y=-1 width=1280 height=720
+ERR | 2027-01-02 10:58:09.935 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 1's 'path' is installed, starting with 'logo.avi'
+ERR | 2027-01-02 10:58:09.935 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 2's 'path' is installed, starting with 'intr_eng.avi'
+ERR | 2027-01-02 10:58:09.935 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 3's 'path' is installed, starting with 'sail_eng.avi'
+ERR | 2027-01-02 10:58:09.936 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 4's 'path' is installed, starting with 'crsh_eng.avi'
+ERR | 2027-01-02 10:58:09.936 [game/game_flow/reader.c:1198:M_LoadFMV] No file named by FMV 5's 'path' is installed, starting with 'endgame.avi'
+DBG | 2027-01-02 10:58:09.949 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/cfg/base_strings.json5
+DBG | 2027-01-02 10:58:09.950 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/games/tr3/strings.json5
+INF | 2027-01-02 10:58:09.953 [game/lua/startup.c:129:LUA_RunStartupScripts] Running Lua startup script: /tmp/trx/scripts/ammo_cycle.lua
+INF | 2027-01-02 10:58:09.953 [game/lua/startup.c:129:LUA_RunStartupScripts] Running Lua startup script: /tmp/trx/scripts/inv_ring.lua
+INF | 2027-01-02 10:58:09.955 [game/lua/startup.c:129:LUA_RunStartupScripts] Running Lua startup script: /tmp/trx/scripts/secret_music.lua
+INF | 2027-01-02 10:58:09.955 [game/lua/startup.c:129:LUA_RunStartupScripts] Running Lua startup script: /tmp/trx/scripts/ui.lua
+INF | 2027-01-02 10:58:09.978 [game/lua/startup.c:129:LUA_RunStartupScripts] Running Lua startup script: /tmp/trx/scripts/weapons.lua
+INF | 2027-01-02 10:58:09.980 [game/lua/startup.c:129:LUA_RunStartupScripts] Running Lua startup script: /tmp/trx/scripts/bignasty/init.lua
+DBG | 2027-01-02 10:58:09.981 [game/savegame/manager.c:476:SG_Manager_ScanSavedGames] took 0.27 ms
+INF | 2027-01-02 10:58:09.981 [game/lua/scripts.c:31:LUA_RunGameScript] Loading game script: /tmp/trx/games/tr3/scripts/_game.lua
+DBG | 2027-01-02 10:58:10.015 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.06 ms
+INF | 2027-01-02 10:58:10.046 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 165
+DBG | 2027-01-02 10:58:10.053 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.48 ms
+INF | 2027-01-02 10:58:10.053 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 95
+DBG | 2027-01-02 10:58:10.053 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-02 10:58:10.053 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 142
+DBG | 2027-01-02 10:58:10.055 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 2.25 ms
+DBG | 2027-01-02 10:58:10.056 [game/stats/scan.c:315:Stats_ScanLevel] took 0.36 ms
+DBG | 2027-01-02 10:58:10.058 [game/inject/common.c:874:Inject_Cleanup] took 1.13 ms
+DBG | 2027-01-02 10:58:10.070 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.04 ms
+INF | 2027-01-02 10:58:10.083 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 224
+DBG | 2027-01-02 10:58:10.088 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.69 ms
+INF | 2027-01-02 10:58:10.088 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 111
+DBG | 2027-01-02 10:58:10.088 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-02 10:58:10.088 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 229
+DBG | 2027-01-02 10:58:10.088 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.29 ms
+DBG | 2027-01-02 10:58:10.089 [game/stats/scan.c:315:Stats_ScanLevel] took 0.21 ms
+DBG | 2027-01-02 10:58:10.089 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.099 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.04 ms
+INF | 2027-01-02 10:58:10.114 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 177
+DBG | 2027-01-02 10:58:10.118 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.83 ms
+INF | 2027-01-02 10:58:10.118 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 101
+DBG | 2027-01-02 10:58:10.118 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-02 10:58:10.118 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 117
+DBG | 2027-01-02 10:58:10.119 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.37 ms
+DBG | 2027-01-02 10:58:10.119 [game/stats/scan.c:315:Stats_ScanLevel] took 0.25 ms
+DBG | 2027-01-02 10:58:10.119 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.127 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-02 10:58:10.132 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 25
+DBG | 2027-01-02 10:58:10.133 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 0.92 ms
+INF | 2027-01-02 10:58:10.133 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 91
+DBG | 2027-01-02 10:58:10.133 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-02 10:58:10.133 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 33
+DBG | 2027-01-02 10:58:10.134 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.48 ms
+DBG | 2027-01-02 10:58:10.134 [game/stats/scan.c:315:Stats_ScanLevel] took 0.06 ms
+DBG | 2027-01-02 10:58:10.134 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.151 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.07 ms
+INF | 2027-01-02 10:58:10.165 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 198
+DBG | 2027-01-02 10:58:10.171 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 5.52 ms
+INF | 2027-01-02 10:58:10.171 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 112
+DBG | 2027-01-02 10:58:10.171 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-02 10:58:10.171 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 178
+DBG | 2027-01-02 10:58:10.171 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.32 ms
+DBG | 2027-01-02 10:58:10.172 [game/stats/scan.c:315:Stats_ScanLevel] took 0.22 ms
+DBG | 2027-01-02 10:58:10.172 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.181 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.02 ms
+INF | 2027-01-02 10:58:10.191 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 98
+DBG | 2027-01-02 10:58:10.193 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 2.91 ms
+INF | 2027-01-02 10:58:10.193 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 129
+DBG | 2027-01-02 10:58:10.194 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-02 10:58:10.194 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 148
+DBG | 2027-01-02 10:58:10.194 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.27 ms
+DBG | 2027-01-02 10:58:10.194 [game/stats/scan.c:315:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-02 10:58:10.194 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.204 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.04 ms
+INF | 2027-01-02 10:58:10.212 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 146
+DBG | 2027-01-02 10:58:10.215 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.82 ms
+INF | 2027-01-02 10:58:10.215 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 102
+DBG | 2027-01-02 10:58:10.215 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-02 10:58:10.216 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 135
+DBG | 2027-01-02 10:58:10.216 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.24 ms
+DBG | 2027-01-02 10:58:10.216 [game/stats/scan.c:315:Stats_ScanLevel] took 0.09 ms
+DBG | 2027-01-02 10:58:10.216 [game/inject/common.c:874:Inject_Cleanup] took 0.02 ms
+DBG | 2027-01-02 10:58:10.223 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-02 10:58:10.229 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 30
+DBG | 2027-01-02 10:58:10.230 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.08 ms
+INF | 2027-01-02 10:58:10.230 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 101
+DBG | 2027-01-02 10:58:10.230 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-02 10:58:10.230 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 65
+DBG | 2027-01-02 10:58:10.230 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.29 ms
+DBG | 2027-01-02 10:58:10.230 [game/stats/scan.c:315:Stats_ScanLevel] took 0.02 ms
+DBG | 2027-01-02 10:58:10.231 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.243 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.03 ms
+INF | 2027-01-02 10:58:10.251 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 190
+WRN | 2027-01-02 10:58:10.255 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 127, portal normal 2
+WRN | 2027-01-02 10:58:10.255 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 129, portal normal 0
+DBG | 2027-01-02 10:58:10.256 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.79 ms
+INF | 2027-01-02 10:58:10.256 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 112
+DBG | 2027-01-02 10:58:10.256 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-02 10:58:10.256 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 217
+DBG | 2027-01-02 10:58:10.257 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.30 ms
+DBG | 2027-01-02 10:58:10.257 [game/stats/scan.c:315:Stats_ScanLevel] took 0.10 ms
+DBG | 2027-01-02 10:58:10.257 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.266 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.03 ms
+INF | 2027-01-02 10:58:10.274 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 163
+WRN | 2027-01-02 10:58:10.279 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 41, portal normal 7
+WRN | 2027-01-02 10:58:10.279 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 42, portal normal 5
+WRN | 2027-01-02 10:58:10.279 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 73, portal normal 5
+DBG | 2027-01-02 10:58:10.281 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 6.19 ms
+INF | 2027-01-02 10:58:10.281 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 134
+DBG | 2027-01-02 10:58:10.281 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-02 10:58:10.281 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 248
+DBG | 2027-01-02 10:58:10.281 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.30 ms
+DBG | 2027-01-02 10:58:10.281 [game/stats/scan.c:315:Stats_ScanLevel] took 0.12 ms
+DBG | 2027-01-02 10:58:10.282 [game/inject/common.c:874:Inject_Cleanup] took 0.02 ms
+DBG | 2027-01-02 10:58:10.292 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.05 ms
+INF | 2027-01-02 10:58:10.299 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 210
+WRN | 2027-01-02 10:58:10.331 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 4, portal normal 1
+WRN | 2027-01-02 10:58:10.331 [game/level/sections/rooms.c:525:Level_Section_ReadRooms] Fixed room 38, portal normal 1
+DBG | 2027-01-02 10:58:10.333 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 34.27 ms
+INF | 2027-01-02 10:58:10.333 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 119
+DBG | 2027-01-02 10:58:10.333 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.08 ms
+INF | 2027-01-02 10:58:10.335 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 212
+DBG | 2027-01-02 10:58:10.335 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.23 ms
+DBG | 2027-01-02 10:58:10.335 [game/stats/scan.c:315:Stats_ScanLevel] took 0.13 ms
+DBG | 2027-01-02 10:58:10.335 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.344 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-02 10:58:10.349 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 20
+DBG | 2027-01-02 10:58:10.350 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.11 ms
+INF | 2027-01-02 10:58:10.350 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 90
+DBG | 2027-01-02 10:58:10.350 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.09 ms
+INF | 2027-01-02 10:58:10.350 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 44
+DBG | 2027-01-02 10:58:10.350 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.30 ms
+DBG | 2027-01-02 10:58:10.351 [game/stats/scan.c:315:Stats_ScanLevel] took 0.04 ms
+DBG | 2027-01-02 10:58:10.351 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.361 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.05 ms
+INF | 2027-01-02 10:58:10.367 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 181
+DBG | 2027-01-02 10:58:10.371 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 3.56 ms
+INF | 2027-01-02 10:58:10.371 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 103
+DBG | 2027-01-02 10:58:10.371 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-02 10:58:10.371 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 154
+DBG | 2027-01-02 10:58:10.371 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.27 ms
+DBG | 2027-01-02 10:58:10.371 [game/stats/scan.c:315:Stats_ScanLevel] took 0.06 ms
+DBG | 2027-01-02 10:58:10.371 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.381 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.04 ms
+INF | 2027-01-02 10:58:10.389 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 186
+DBG | 2027-01-02 10:58:10.394 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 5.30 ms
+INF | 2027-01-02 10:58:10.394 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 128
+DBG | 2027-01-02 10:58:10.394 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-02 10:58:10.394 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 241
+DBG | 2027-01-02 10:58:10.394 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.27 ms
+DBG | 2027-01-02 10:58:10.395 [game/stats/scan.c:315:Stats_ScanLevel] took 0.12 ms
+DBG | 2027-01-02 10:58:10.395 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.403 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.02 ms
+INF | 2027-01-02 10:58:10.408 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 156
+DBG | 2027-01-02 10:58:10.412 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.29 ms
+INF | 2027-01-02 10:58:10.412 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 143
+DBG | 2027-01-02 10:58:10.412 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.09 ms
+INF | 2027-01-02 10:58:10.412 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 242
+DBG | 2027-01-02 10:58:10.412 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.28 ms
+DBG | 2027-01-02 10:58:10.413 [game/stats/scan.c:315:Stats_ScanLevel] took 0.08 ms
+DBG | 2027-01-02 10:58:10.413 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.422 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.03 ms
+INF | 2027-01-02 10:58:10.428 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 204
+DBG | 2027-01-02 10:58:10.432 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.23 ms
+INF | 2027-01-02 10:58:10.432 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 114
+DBG | 2027-01-02 10:58:10.432 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-02 10:58:10.432 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 152
+DBG | 2027-01-02 10:58:10.432 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.22 ms
+DBG | 2027-01-02 10:58:10.432 [game/stats/scan.c:315:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-02 10:58:10.432 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.441 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.03 ms
+INF | 2027-01-02 10:58:10.446 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 199
+DBG | 2027-01-02 10:58:10.451 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.95 ms
+INF | 2027-01-02 10:58:10.451 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 115
+DBG | 2027-01-02 10:58:10.451 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-02 10:58:10.451 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 186
+DBG | 2027-01-02 10:58:10.451 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.29 ms
+DBG | 2027-01-02 10:58:10.452 [game/stats/scan.c:315:Stats_ScanLevel] took 0.08 ms
+DBG | 2027-01-02 10:58:10.452 [game/inject/common.c:874:Inject_Cleanup] took 0.02 ms
+DBG | 2027-01-02 10:58:10.460 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.04 ms
+INF | 2027-01-02 10:58:10.465 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 233
+DBG | 2027-01-02 10:58:10.469 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.22 ms
+INF | 2027-01-02 10:58:10.470 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 115
+DBG | 2027-01-02 10:58:10.470 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2027-01-02 10:58:10.470 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 202
+DBG | 2027-01-02 10:58:10.470 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.26 ms
+DBG | 2027-01-02 10:58:10.470 [game/stats/scan.c:315:Stats_ScanLevel] took 0.07 ms
+DBG | 2027-01-02 10:58:10.470 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.477 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-02 10:58:10.482 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 44
+DBG | 2027-01-02 10:58:10.483 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 1.18 ms
+INF | 2027-01-02 10:58:10.483 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 106
+DBG | 2027-01-02 10:58:10.483 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.05 ms
+INF | 2027-01-02 10:58:10.483 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 51
+DBG | 2027-01-02 10:58:10.484 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.24 ms
+DBG | 2027-01-02 10:58:10.484 [game/stats/scan.c:315:Stats_ScanLevel] took 0.03 ms
+DBG | 2027-01-02 10:58:10.484 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.492 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.01 ms
+INF | 2027-01-02 10:58:10.495 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 68
+DBG | 2027-01-02 10:58:10.496 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 0.87 ms
+INF | 2027-01-02 10:58:10.496 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 104
+DBG | 2027-01-02 10:58:10.496 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.07 ms
+INF | 2027-01-02 10:58:10.496 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 103
+DBG | 2027-01-02 10:58:10.496 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.44 ms
+DBG | 2027-01-02 10:58:10.497 [game/stats/scan.c:315:Stats_ScanLevel] took 0.03 ms
+DBG | 2027-01-02 10:58:10.497 [game/inject/common.c:874:Inject_Cleanup] took 0.01 ms
+DBG | 2027-01-02 10:58:10.498 [core/json/util/file.c:64:JSONFile_Write] saving JSON to /tmp/trx/cache/tr3/max_stats.cache.json
+INF | 2027-01-02 10:58:10.499 [game/stats/init.c:417:Stats_CalculateMaxStats] Max pickups: 554
+INF | 2027-01-02 10:58:10.499 [game/stats/init.c:418:Stats_CalculateMaxStats] Max kills:   527
+INF | 2027-01-02 10:58:10.499 [game/stats/init.c:419:Stats_CalculateMaxStats]   allies:    24
+INF | 2027-01-02 10:58:10.499 [game/stats/init.c:420:Stats_CalculateMaxStats]   enemies:   503
+INF | 2027-01-02 10:58:10.499 [game/stats/init.c:422:Stats_CalculateMaxStats] Max crystals: 98
+INF | 2027-01-02 10:58:10.499 [game/stats/init.c:423:Stats_CalculateMaxStats] Max secrets: 60
+DBG | 2027-01-02 10:58:10.499 [game/stats/init.c:424:Stats_CalculateMaxStats] took 512.25 ms
+DBG | 2027-01-02 10:58:10.499 [game/game_flow/sequencer.c:152:GF_InterpretSequence] running sequence for level=0 type=0 seq_ctx=0
+DBG | 2027-01-02 10:58:10.499 [game/level/common.c:81:Level_Initialise] num=0 (/tmp/trx/games/tr3/levels/title.tr2)
+INF | 2027-01-02 10:58:10.499 [game/level/pipeline.c:188:Level_Pipeline_Load] 0 (/tmp/trx/games/tr3/levels/title.tr2)
+INF | 2027-01-02 10:58:10.503 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/title_textures.bin queued for injection
+INF | 2027-01-02 10:58:10.509 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/lara_animations.bin queued for injection
+DBG | 2027-01-02 10:58:10.509 [game/inject/common.c:772:Inject_InitLevel] took 9.89 ms
+DBG | 2027-01-02 10:58:10.513 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.00 ms
+DBG | 2027-01-02 10:58:10.514 [game/level/sections/textures.c:145:Level_Section_ReadPalettes] took 0.00 ms
+INF | 2027-01-02 10:58:10.514 [game/level/sections/textures.c:158:Level_Section_ReadTexturePages] texture pages: 4
+DBG | 2027-01-02 10:58:10.514 [game/level/sections/textures.c:202:Level_Section_ReadTexturePages] took 0.88 ms
+INF | 2027-01-02 10:58:10.514 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 2
+DBG | 2027-01-02 10:58:10.514 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 0.02 ms
+INF | 2027-01-02 10:58:10.514 [game/level/sections/meshes.c:164:Level_Section_ReadObjectMeshes] object mesh data: 53976
+INF | 2027-01-02 10:58:10.514 [game/level/sections/meshes.c:171:Level_Section_ReadObjectMeshes] object mesh offsets: 258
+INF | 2027-01-02 10:58:10.515 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 132 unique meshes constructed
+DBG | 2027-01-02 10:58:10.515 [game/level/sections/meshes.c:191:Level_Section_ReadObjectMeshes] took 0.67 ms
+INF | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:46:Level_Section_ReadAnims] anims: 418
+DBG | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:49:Level_Section_ReadAnims] took 0.06 ms
+INF | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:91:Level_Section_ReadAnimChanges] anim changes: 379
+DBG | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:95:Level_Section_ReadAnimChanges] took 0.02 ms
+INF | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:117:Level_Section_ReadAnimRanges] anim ranges: 460
+DBG | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:121:Level_Section_ReadAnimRanges] took 0.03 ms
+INF | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:144:Level_Section_ReadAnimCommands] anim commands: 1865
+DBG | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:149:Level_Section_ReadAnimCommands] took 0.01 ms
+INF | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:168:Level_Section_ReadAnimBones] anim bones: 190
+DBG | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:171:Level_Section_ReadAnimBones] took 0.02 ms
+INF | 2027-01-02 10:58:10.515 [game/level/sections/anims.c:197:Level_Section_ReadAnimFrames] raw anim frames: 161925
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/anims.c:203:Level_Section_ReadAnimFrames] took 0.17 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 68
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.03 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:88:Level_Section_ReadStaticObjects] static objects: 0
+INF | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:116:Level_Section_ReadStaticObjects] max static id: -1
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:140:Level_Section_ReadStaticObjects] took 0.02 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:264:Level_Section_ReadSpriteTextures] sprite textures: 139
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:269:Level_Section_ReadSpriteTextures] took 0.02 ms
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:150:Level_Section_ReadSpriteSequences] sprite sequences: 6
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:190:Level_Section_ReadSpriteSequences] took 0.01 ms
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:57:Level_Section_ReadCamerasAndSinks] fixed cameras/sinks: 0
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:63:Level_Section_ReadCamerasAndSinks] took 0.01 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:144:Level_Section_ReadSoundSources] sound sources: 0
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:150:Level_Section_ReadSoundSources] took 0.01 ms
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/pathing.c:80:Level_Section_ReadPathingData] took 0.00 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:301:Level_Section_ReadAnimatedTextureRanges] animated texture ranges: 0
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:321:Level_Section_ReadAnimatedTextureRanges] took 0.01 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:213:Level_Section_ReadObjectTextures] object textures: 691
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:226:Level_Section_ReadObjectTextures] took 0.13 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 0
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.28 ms
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/textures.c:343:Level_Section_ReadLightMap] took 0.04 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:38:Level_Section_ReadCinematicFrames] cinematic frames: 0
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:48:Level_Section_ReadCinematicFrames] took 0.01 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:133:Level_Section_ReadDemoData] demo buffer size: 0
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/cinematics.c:135:Level_Section_ReadDemoData] took 0.01 ms
+INF | 2027-01-02 10:58:10.516 [game/level/sections/audio.c:45:Level_Section_ReadSamples] sample infos: 86
+INF | 2027-01-02 10:58:10.516 [game/level/sections/audio.c:122:Level_Section_ReadSamples] samples: 108
+DBG | 2027-01-02 10:58:10.516 [game/level/sections/audio.c:132:Level_Section_ReadSamples] took 0.04 ms
+DBG | 2027-01-02 10:58:10.516 [game/level/format/pipeline.c:113:Level_Format_LoadFromFile] took 6.57 ms
+DBG | 2027-01-02 10:58:10.516 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/font.bin
+DBG | 2027-01-02 10:58:10.519 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_animations.bin
+DBG | 2027-01-02 10:58:10.522 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/pda_model.bin
+INF | 2027-01-02 10:58:10.523 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2027-01-02 10:58:10.523 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/controls_models.bin
+INF | 2027-01-02 10:58:10.523 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2027-01-02 10:58:10.524 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_extra.bin
+INF | 2027-01-02 10:58:10.524 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:10.526 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/misc_sprites.bin
+DBG | 2027-01-02 10:58:10.527 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_outfits.bin
+INF | 2027-01-02 10:58:10.537 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 573 unique meshes constructed
+DBG | 2027-01-02 10:58:10.537 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/pickup_aid.bin
+DBG | 2027-01-02 10:58:10.538 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/winston_model.bin
+INF | 2027-01-02 10:58:10.538 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 26 unique meshes constructed
+DBG | 2027-01-02 10:58:10.539 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/sparks_gfx.bin
+DBG | 2027-01-02 10:58:10.539 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/inv_background.bin
+INF | 2027-01-02 10:58:10.540 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:10.540 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/binoculars.bin
+INF | 2027-01-02 10:58:10.540 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2027-01-02 10:58:10.540 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/crystal.bin
+INF | 2027-01-02 10:58:10.541 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 4 unique meshes constructed
+DBG | 2027-01-02 10:58:10.541 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_rifle_sfx.bin
+DBG | 2027-01-02 10:58:10.541 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/common_pickup_meshes.bin
+INF | 2027-01-02 10:58:10.541 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 4 unique meshes constructed
+DBG | 2027-01-02 10:58:10.541 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/inv_background.bin
+INF | 2027-01-02 10:58:10.542 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:10.542 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/title_textures.bin
+DBG | 2027-01-02 10:58:10.542 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/scripts/bignasty/bfg.bin
+INF | 2027-01-02 10:58:10.546 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 5 unique meshes constructed
+DBG | 2027-01-02 10:58:10.546 [game/inject/common.c:836:Inject_AllInjections] took 30.00 ms
+INF | 2027-01-02 10:58:10.546 [game/anims/frames.c:166:Anim_InitialiseFrames] 15827 anim frames
+DBG | 2027-01-02 10:58:10.547 [game/anims/frames.c:223:Anim_LoadFrames] took 0.88 ms
+DBG | 2027-01-02 10:58:10.547 [game/anims/commands.c:121:Anim_LoadCommands] took 0.03 ms
+DBG | 2027-01-02 10:58:10.560 [game/level/finalize/render_assets.c:231:Level_Finalize_LoadTexturePages] copied texture data: took 11.57 ms
+DBG | 2027-01-02 10:58:10.562 [game/level/finalize/render_assets.c:245:Level_Finalize_LoadTexturePages] premultiplied alpha: took 13.04 ms
+DBG | 2027-01-02 10:58:10.565 [game/level/finalize/render_assets.c:249:Level_Finalize_LoadTexturePages] took 15.77 ms
+DBG | 2027-01-02 10:58:10.565 [game/level/pipeline.c:53:M_InitialiseSamplesFromFile] Loading samples from /tmp/trx/games/tr3/main.sfx
+DBG | 2027-01-02 10:58:10.567 [game/level/pipeline.c:99:M_InitialiseSamplesFromFile] took 2.85 ms
+DBG | 2027-01-02 10:58:10.567 [game/level/pipeline.c:183:M_CompleteSetup] took 51.14 ms
+DBG | 2027-01-02 10:58:10.568 [game/inject/common.c:874:Inject_Cleanup] took 0.02 ms
+DBG | 2027-01-02 10:58:10.568 [game/level/pipeline.c:199:Level_Pipeline_Load] took 68.53 ms
+DBG | 2027-01-02 10:58:10.674 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/cfg/base_strings.json5
+DBG | 2027-01-02 10:58:10.674 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/games/tr3/strings.json5
+DBG | 2027-01-02 10:58:10.675 [game/level/common.c:156:Level_Initialise] took 176.06 ms
+DBG | 2027-01-02 10:58:10.675 [game/game_flow/sequencer.c:26:M_RunEvent] event type=display_picture(0) data=0x154ce3801de0
+INF | 2027-01-02 10:58:10.675 [game/output/sources/overlay.c:300:M_ImageCandidates_Scan] Searching for overlay images
+INF | 2027-01-02 10:58:10.675 [game/output/sources/overlay.c:352:M_ImageCandidates_Scan] 1. /tmp/trx/games/tr3/images/legal_eu.webp (16:9)
+INF | 2027-01-02 10:58:10.675 [game/output/sources/overlay.c:352:M_ImageCandidates_Scan] 2. /tmp/trx/games/tr3/images/3x2/legal_eu.webp (3:2)
+INF | 2027-01-02 10:58:10.675 [game/output/sources/overlay.c:352:M_ImageCandidates_Scan] 3. /tmp/trx/games/tr3/images/4x3/legal_eu.webp (4:3)
+DBG | 2027-01-02 10:58:10.779 [core/json/util/file.c:64:JSONFile_Write] saving JSON to /tmp/trx/cfg/TR3X.json5
+DBG | 2027-01-02 10:58:10.779 [game/shell/events.c:156:M_HandleWindowShown] 
+DBG | 2027-01-02 10:58:17.557 [game/game_flow/sequencer.c:42:M_RunEvent] event type=display_picture(0) data=0x154ce3801de0 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:17.557 [game/game_flow/sequencer.c:26:M_RunEvent] event type=play_fmv(3) data=(nil)
+WRN | 2027-01-02 10:58:17.558 [game/fmv.c:333:FMV_Play] the FMV has no file installed
+DBG | 2027-01-02 10:58:17.558 [game/game_flow/sequencer.c:42:M_RunEvent] event type=play_fmv(3) data=(nil) finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:17.558 [game/game_flow/sequencer.c:26:M_RunEvent] event type=exit_to_title(5) data=(nil)
+DBG | 2027-01-02 10:58:17.558 [game/game_flow/sequencer.c:42:M_RunEvent] event type=exit_to_title(5) data=(nil) finished, result: action=(null), param=0
+INF | 2027-01-02 10:58:17.558 [game/game_flow/sequencer_misc.c:361:GF_RunUntilExit] action=(null) param=0
+DBG | 2027-01-02 10:58:17.558 [game/savegame/manager.c:214:SG_Manager_UnbindSlot] Resetting the save slot
+DBG | 2027-01-02 10:58:17.559 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/cfg/base_strings.json5
+DBG | 2027-01-02 10:58:17.559 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/games/tr3/strings.json5
+DBG | 2027-01-02 10:58:17.559 [game/level/common.c:81:Level_Initialise] num=0 (/tmp/trx/games/tr3/levels/title.tr2)
+INF | 2027-01-02 10:58:17.569 [game/level/pipeline.c:188:Level_Pipeline_Load] 0 (/tmp/trx/games/tr3/levels/title.tr2)
+DBG | 2027-01-02 10:58:17.576 [game/inject/common.c:772:Inject_InitLevel] took 7.05 ms
+DBG | 2027-01-02 10:58:17.584 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.00 ms
+DBG | 2027-01-02 10:58:17.584 [game/level/sections/textures.c:145:Level_Section_ReadPalettes] took 0.00 ms
+INF | 2027-01-02 10:58:17.584 [game/level/sections/textures.c:158:Level_Section_ReadTexturePages] texture pages: 4
+DBG | 2027-01-02 10:58:17.595 [game/level/sections/textures.c:202:Level_Section_ReadTexturePages] took 11.66 ms
+INF | 2027-01-02 10:58:17.595 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 2
+DBG | 2027-01-02 10:58:17.595 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 0.03 ms
+INF | 2027-01-02 10:58:17.595 [game/level/sections/meshes.c:164:Level_Section_ReadObjectMeshes] object mesh data: 53976
+INF | 2027-01-02 10:58:17.596 [game/level/sections/meshes.c:171:Level_Section_ReadObjectMeshes] object mesh offsets: 258
+INF | 2027-01-02 10:58:17.597 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 132 unique meshes constructed
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/meshes.c:191:Level_Section_ReadObjectMeshes] took 1.09 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:46:Level_Section_ReadAnims] anims: 418
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:49:Level_Section_ReadAnims] took 0.06 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:91:Level_Section_ReadAnimChanges] anim changes: 379
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:95:Level_Section_ReadAnimChanges] took 0.02 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:117:Level_Section_ReadAnimRanges] anim ranges: 460
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:121:Level_Section_ReadAnimRanges] took 0.03 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:144:Level_Section_ReadAnimCommands] anim commands: 1865
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:149:Level_Section_ReadAnimCommands] took 0.01 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:168:Level_Section_ReadAnimBones] anim bones: 190
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:171:Level_Section_ReadAnimBones] took 0.03 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:197:Level_Section_ReadAnimFrames] raw anim frames: 161925
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/anims.c:203:Level_Section_ReadAnimFrames] took 0.33 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 68
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.06 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:88:Level_Section_ReadStaticObjects] static objects: 0
+INF | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:116:Level_Section_ReadStaticObjects] max static id: -1
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:140:Level_Section_ReadStaticObjects] took 0.02 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/textures.c:264:Level_Section_ReadSpriteTextures] sprite textures: 139
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/textures.c:269:Level_Section_ReadSpriteTextures] took 0.02 ms
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:150:Level_Section_ReadSpriteSequences] sprite sequences: 6
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/objects.c:190:Level_Section_ReadSpriteSequences] took 0.02 ms
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/cinematics.c:57:Level_Section_ReadCamerasAndSinks] fixed cameras/sinks: 0
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/cinematics.c:63:Level_Section_ReadCamerasAndSinks] took 0.01 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/cinematics.c:144:Level_Section_ReadSoundSources] sound sources: 0
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/cinematics.c:150:Level_Section_ReadSoundSources] took 0.01 ms
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/pathing.c:80:Level_Section_ReadPathingData] took 0.00 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/textures.c:301:Level_Section_ReadAnimatedTextureRanges] animated texture ranges: 0
+DBG | 2027-01-02 10:58:17.597 [game/level/sections/textures.c:321:Level_Section_ReadAnimatedTextureRanges] took 0.01 ms
+INF | 2027-01-02 10:58:17.597 [game/level/sections/textures.c:213:Level_Section_ReadObjectTextures] object textures: 691
+DBG | 2027-01-02 10:58:17.598 [game/level/sections/textures.c:226:Level_Section_ReadObjectTextures] took 0.13 ms
+INF | 2027-01-02 10:58:17.598 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 0
+DBG | 2027-01-02 10:58:17.598 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.47 ms
+DBG | 2027-01-02 10:58:17.598 [game/level/sections/textures.c:343:Level_Section_ReadLightMap] took 0.02 ms
+INF | 2027-01-02 10:58:17.598 [game/level/sections/cinematics.c:38:Level_Section_ReadCinematicFrames] cinematic frames: 0
+DBG | 2027-01-02 10:58:17.598 [game/level/sections/cinematics.c:48:Level_Section_ReadCinematicFrames] took 0.01 ms
+INF | 2027-01-02 10:58:17.598 [game/level/sections/cinematics.c:133:Level_Section_ReadDemoData] demo buffer size: 0
+DBG | 2027-01-02 10:58:17.598 [game/level/sections/cinematics.c:135:Level_Section_ReadDemoData] took 0.02 ms
+INF | 2027-01-02 10:58:17.598 [game/level/sections/audio.c:45:Level_Section_ReadSamples] sample infos: 86
+INF | 2027-01-02 10:58:17.598 [game/level/sections/audio.c:122:Level_Section_ReadSamples] samples: 108
+DBG | 2027-01-02 10:58:17.598 [game/level/sections/audio.c:132:Level_Section_ReadSamples] took 0.06 ms
+DBG | 2027-01-02 10:58:17.598 [game/level/format/pipeline.c:113:Level_Format_LoadFromFile] took 18.69 ms
+DBG | 2027-01-02 10:58:17.598 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/font.bin
+DBG | 2027-01-02 10:58:17.600 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_animations.bin
+DBG | 2027-01-02 10:58:17.607 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/pda_model.bin
+INF | 2027-01-02 10:58:17.607 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2027-01-02 10:58:17.607 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/controls_models.bin
+INF | 2027-01-02 10:58:17.608 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2027-01-02 10:58:17.608 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_extra.bin
+INF | 2027-01-02 10:58:17.608 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:17.610 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/misc_sprites.bin
+DBG | 2027-01-02 10:58:17.611 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_outfits.bin
+INF | 2027-01-02 10:58:17.620 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 573 unique meshes constructed
+DBG | 2027-01-02 10:58:17.621 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/pickup_aid.bin
+DBG | 2027-01-02 10:58:17.621 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/winston_model.bin
+INF | 2027-01-02 10:58:17.622 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 26 unique meshes constructed
+DBG | 2027-01-02 10:58:17.622 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/sparks_gfx.bin
+DBG | 2027-01-02 10:58:17.623 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/inv_background.bin
+INF | 2027-01-02 10:58:17.623 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:17.623 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/binoculars.bin
+INF | 2027-01-02 10:58:17.623 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2027-01-02 10:58:17.623 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/crystal.bin
+INF | 2027-01-02 10:58:17.624 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 4 unique meshes constructed
+DBG | 2027-01-02 10:58:17.624 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_rifle_sfx.bin
+DBG | 2027-01-02 10:58:17.624 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/common_pickup_meshes.bin
+INF | 2027-01-02 10:58:17.624 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 4 unique meshes constructed
+DBG | 2027-01-02 10:58:17.624 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/inv_background.bin
+INF | 2027-01-02 10:58:17.624 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:17.624 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/title_textures.bin
+DBG | 2027-01-02 10:58:17.624 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/scripts/bignasty/bfg.bin
+INF | 2027-01-02 10:58:17.626 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 5 unique meshes constructed
+DBG | 2027-01-02 10:58:17.626 [game/inject/common.c:836:Inject_AllInjections] took 28.00 ms
+INF | 2027-01-02 10:58:17.626 [game/anims/frames.c:166:Anim_InitialiseFrames] 15827 anim frames
+DBG | 2027-01-02 10:58:17.634 [game/anims/frames.c:223:Anim_LoadFrames] took 8.06 ms
+DBG | 2027-01-02 10:58:17.635 [game/anims/commands.c:121:Anim_LoadCommands] took 0.07 ms
+DBG | 2027-01-02 10:58:17.639 [game/level/finalize/render_assets.c:231:Level_Finalize_LoadTexturePages] copied texture data: took 2.33 ms
+DBG | 2027-01-02 10:58:17.640 [game/level/finalize/render_assets.c:245:Level_Finalize_LoadTexturePages] premultiplied alpha: took 3.68 ms
+DBG | 2027-01-02 10:58:17.640 [game/level/finalize/render_assets.c:249:Level_Finalize_LoadTexturePages] took 3.72 ms
+DBG | 2027-01-02 10:58:17.641 [game/level/pipeline.c:53:M_InitialiseSamplesFromFile] Loading samples from /tmp/trx/games/tr3/main.sfx
+DBG | 2027-01-02 10:58:17.645 [game/level/pipeline.c:99:M_InitialiseSamplesFromFile] took 4.71 ms
+DBG | 2027-01-02 10:58:17.645 [game/level/pipeline.c:183:M_CompleteSetup] took 46.99 ms
+DBG | 2027-01-02 10:58:17.645 [game/inject/common.c:874:Inject_Cleanup] took 0.02 ms
+DBG | 2027-01-02 10:58:17.645 [game/level/pipeline.c:199:Level_Pipeline_Load] took 76.18 ms
+DBG | 2027-01-02 10:58:17.670 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/cfg/base_strings.json5
+DBG | 2027-01-02 10:58:17.671 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/games/tr3/strings.json5
+DBG | 2027-01-02 10:58:17.671 [game/level/common.c:156:Level_Initialise] took 111.27 ms
+WRN | 2027-01-02 10:58:17.671 [game/music/common.c:483:M_Play] Not playing track 5 because no backend is available
+DBG | 2027-01-02 10:58:17.671 [game/savegame/manager.c:476:SG_Manager_ScanSavedGames] took 0.21 ms
+INF | 2027-01-02 10:58:17.689 [game/output/sources/overlay.c:300:M_ImageCandidates_Scan] Searching for overlay images
+INF | 2027-01-02 10:58:17.689 [game/output/sources/overlay.c:352:M_ImageCandidates_Scan] 1. /tmp/trx/games/tr3/images/title_eu.webp (16:9)
+INF | 2027-01-02 10:58:17.689 [game/output/sources/overlay.c:352:M_ImageCandidates_Scan] 2. /tmp/trx/games/tr3/images/3x2/title_eu.webp (3:2)
+INF | 2027-01-02 10:58:17.689 [game/output/sources/overlay.c:352:M_ImageCandidates_Scan] 3. /tmp/trx/games/tr3/images/4x3/title_eu.webp (4:3)
+DBG | 2027-01-02 10:58:28.271 [core/json/util/file.c:64:JSONFile_Write] saving JSON to /tmp/trx/cfg/TR3X.json5
+INF | 2027-01-02 10:58:37.134 [game/game_flow/sequencer_misc.c:361:GF_RunUntilExit] action=(null) param=0
+DBG | 2027-01-02 10:58:37.134 [game/savegame/manager.c:204:SG_Manager_BindSlot] Binding save slot 0:0
+DBG | 2027-01-02 10:58:37.134 [game/game_flow/sequencer.c:152:GF_InterpretSequence] running sequence for level=1 type=1 seq_ctx=1
+DBG | 2027-01-02 10:58:37.134 [game/level/common.c:81:Level_Initialise] num=1 (/tmp/trx/games/tr3/levels/jungle.tr2)
+INF | 2027-01-02 10:58:37.142 [game/level/pipeline.c:188:Level_Pipeline_Load] 1 (/tmp/trx/games/tr3/levels/jungle.tr2)
+INF | 2027-01-02 10:58:37.146 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/jungle_fd.bin queued for injection
+INF | 2027-01-02 10:58:37.147 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/fish_sprites.bin queued for injection
+INF | 2027-01-02 10:58:37.147 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/lara_guns.bin queued for injection
+INF | 2027-01-02 10:58:37.147 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/india_sky.bin queued for injection
+INF | 2027-01-02 10:58:37.148 [game/inject/common.c:517:M_ReadFile] /tmp/trx/games/tr3/injections/jungle_textures.bin queued for injection
+DBG | 2027-01-02 10:58:37.148 [game/inject/common.c:772:Inject_InitLevel] took 6.06 ms
+DBG | 2027-01-02 10:58:37.159 [game/level/format/pipeline.c:75:Level_Format_GuessLoader] took 0.03 ms
+DBG | 2027-01-02 10:58:37.159 [game/level/sections/textures.c:145:Level_Section_ReadPalettes] took 0.00 ms
+INF | 2027-01-02 10:58:37.159 [game/level/sections/textures.c:158:Level_Section_ReadTexturePages] texture pages: 11
+DBG | 2027-01-02 10:58:37.160 [game/level/sections/textures.c:202:Level_Section_ReadTexturePages] took 1.68 ms
+INF | 2027-01-02 10:58:37.160 [game/level/sections/rooms.c:292:Level_Section_ReadRooms] rooms: 165
+DBG | 2027-01-02 10:58:37.165 [game/level/sections/rooms.c:543:Level_Section_ReadRooms] took 4.66 ms
+INF | 2027-01-02 10:58:37.165 [game/level/sections/meshes.c:164:Level_Section_ReadObjectMeshes] object mesh data: 73940
+INF | 2027-01-02 10:58:37.165 [game/level/sections/meshes.c:171:Level_Section_ReadObjectMeshes] object mesh offsets: 373
+INF | 2027-01-02 10:58:37.166 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 225 unique meshes constructed
+DBG | 2027-01-02 10:58:37.166 [game/level/sections/meshes.c:191:Level_Section_ReadObjectMeshes] took 1.13 ms
+INF | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:46:Level_Section_ReadAnims] anims: 509
+DBG | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:49:Level_Section_ReadAnims] took 0.08 ms
+INF | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:91:Level_Section_ReadAnimChanges] anim changes: 446
+DBG | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:95:Level_Section_ReadAnimChanges] took 0.03 ms
+INF | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:117:Level_Section_ReadAnimRanges] anim ranges: 537
+DBG | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:121:Level_Section_ReadAnimRanges] took 0.03 ms
+INF | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:144:Level_Section_ReadAnimCommands] anim commands: 2113
+DBG | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:149:Level_Section_ReadAnimCommands] took 0.01 ms
+INF | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:168:Level_Section_ReadAnimBones] anim bones: 261
+DBG | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:171:Level_Section_ReadAnimBones] took 0.03 ms
+INF | 2027-01-02 10:58:37.166 [game/level/sections/anims.c:197:Level_Section_ReadAnimFrames] raw anim frames: 185216
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/anims.c:203:Level_Section_ReadAnimFrames] took 0.17 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:49:Level_Section_ReadObjects] objects: 95
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:78:Level_Section_ReadObjects] took 0.04 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:88:Level_Section_ReadStaticObjects] static objects: 17
+INF | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:116:Level_Section_ReadStaticObjects] max static id: 33
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:140:Level_Section_ReadStaticObjects] took 0.02 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/textures.c:264:Level_Section_ReadSpriteTextures] sprite textures: 147
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/textures.c:269:Level_Section_ReadSpriteTextures] took 0.03 ms
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:150:Level_Section_ReadSpriteSequences] sprite sequences: 6
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:190:Level_Section_ReadSpriteSequences] took 0.01 ms
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/cinematics.c:57:Level_Section_ReadCamerasAndSinks] fixed cameras/sinks: 13
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/cinematics.c:63:Level_Section_ReadCamerasAndSinks] took 0.01 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/cinematics.c:144:Level_Section_ReadSoundSources] sound sources: 10
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/cinematics.c:150:Level_Section_ReadSoundSources] took 0.01 ms
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/pathing.c:80:Level_Section_ReadPathingData] took 0.08 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/textures.c:301:Level_Section_ReadAnimatedTextureRanges] animated texture ranges: 16
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/textures.c:321:Level_Section_ReadAnimatedTextureRanges] took 0.04 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/textures.c:213:Level_Section_ReadObjectTextures] object textures: 2462
+DBG | 2027-01-02 10:58:37.167 [game/level/sections/textures.c:226:Level_Section_ReadObjectTextures] took 0.44 ms
+INF | 2027-01-02 10:58:37.167 [game/level/sections/objects.c:200:Level_Section_ReadItems] items: 142
+DBG | 2027-01-02 10:58:37.168 [game/level/sections/objects.c:225:Level_Section_ReadItems] took 0.26 ms
+DBG | 2027-01-02 10:58:37.168 [game/level/sections/textures.c:343:Level_Section_ReadLightMap] took 0.02 ms
+INF | 2027-01-02 10:58:37.168 [game/level/sections/cinematics.c:38:Level_Section_ReadCinematicFrames] cinematic frames: 0
+DBG | 2027-01-02 10:58:37.168 [game/level/sections/cinematics.c:48:Level_Section_ReadCinematicFrames] took 0.02 ms
+INF | 2027-01-02 10:58:37.168 [game/level/sections/cinematics.c:133:Level_Section_ReadDemoData] demo buffer size: 0
+DBG | 2027-01-02 10:58:37.168 [game/level/sections/cinematics.c:135:Level_Section_ReadDemoData] took 0.01 ms
+INF | 2027-01-02 10:58:37.168 [game/level/sections/audio.c:45:Level_Section_ReadSamples] sample infos: 106
+INF | 2027-01-02 10:58:37.168 [game/level/sections/audio.c:122:Level_Section_ReadSamples] samples: 128
+DBG | 2027-01-02 10:58:37.168 [game/level/sections/audio.c:132:Level_Section_ReadSamples] took 0.07 ms
+DBG | 2027-01-02 10:58:37.168 [game/level/format/pipeline.c:113:Level_Format_LoadFromFile] took 17.32 ms
+DBG | 2027-01-02 10:58:37.168 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/font.bin
+DBG | 2027-01-02 10:58:37.170 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_animations.bin
+DBG | 2027-01-02 10:58:37.174 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/pda_model.bin
+INF | 2027-01-02 10:58:37.175 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2027-01-02 10:58:37.175 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/controls_models.bin
+INF | 2027-01-02 10:58:37.176 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 3 unique meshes constructed
+DBG | 2027-01-02 10:58:37.176 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_extra.bin
+INF | 2027-01-02 10:58:37.176 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:37.178 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/misc_sprites.bin
+DBG | 2027-01-02 10:58:37.179 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_outfits.bin
+INF | 2027-01-02 10:58:37.191 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 573 unique meshes constructed
+DBG | 2027-01-02 10:58:37.192 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/pickup_aid.bin
+DBG | 2027-01-02 10:58:37.192 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/winston_model.bin
+INF | 2027-01-02 10:58:37.193 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 26 unique meshes constructed
+DBG | 2027-01-02 10:58:37.194 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/sparks_gfx.bin
+DBG | 2027-01-02 10:58:37.194 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/inv_background.bin
+INF | 2027-01-02 10:58:37.195 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:37.195 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/binoculars.bin
+INF | 2027-01-02 10:58:37.195 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 2 unique meshes constructed
+DBG | 2027-01-02 10:58:37.195 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/crystal.bin
+INF | 2027-01-02 10:58:37.196 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 4 unique meshes constructed
+DBG | 2027-01-02 10:58:37.196 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_rifle_sfx.bin
+DBG | 2027-01-02 10:58:37.196 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/india_sky.bin
+INF | 2027-01-02 10:58:37.197 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:37.197 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/lara_guns.bin
+INF | 2027-01-02 10:58:37.198 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 24 unique meshes constructed
+DBG | 2027-01-02 10:58:37.198 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/common_pickup_meshes.bin
+INF | 2027-01-02 10:58:37.198 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 4 unique meshes constructed
+DBG | 2027-01-02 10:58:37.198 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/fish_sprites.bin
+DBG | 2027-01-02 10:58:37.199 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/jungle_fd.bin
+DBG | 2027-01-02 10:58:37.199 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/games/tr3/injections/jungle_textures.bin
+INF | 2027-01-02 10:58:37.199 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 1 unique meshes constructed
+DBG | 2027-01-02 10:58:37.199 [game/inject/common.c:810:Inject_AllInjections] Processing /tmp/trx/scripts/bignasty/bfg.bin
+INF | 2027-01-02 10:58:37.202 [game/level/sections/meshes.c:264:Level_Section_AppendObjectMeshes] 5 unique meshes constructed
+DBG | 2027-01-02 10:58:37.202 [game/inject/common.c:836:Inject_AllInjections] took 34.24 ms
+INF | 2027-01-02 10:58:37.202 [game/anims/frames.c:166:Anim_InitialiseFrames] 16970 anim frames
+DBG | 2027-01-02 10:58:37.211 [game/anims/frames.c:223:Anim_LoadFrames] took 8.25 ms
+DBG | 2027-01-02 10:58:37.211 [game/anims/commands.c:121:Anim_LoadCommands] took 0.07 ms
+WRN | 2027-01-02 10:58:37.213 [game/level/finalize/rooms.c:339:M_FixStaticsCollision] Collidable statics found to have degenerate hitboxes (their meshes will have no collision):
+  - static #8 (0 x 0 x 0)
+  - static #9 (0 x 0 x 0)
+  - static #10 (0 x 0 x 0)
+  - static #13 (0 x 0 x 0)
+WRN | 2027-01-02 10:58:37.213 [game/level/finalize/rooms.c:179:M_ReportBleeds] Statics found to extend beyond their room:
+  - mesh #6 of static #1 in room #5 extends into room #40
+  - mesh #8 of static #0 in room #5 extends into room #6
+  - mesh #14 of static #2 in room #28 extends into room #39
+  - mesh #15 of static #2 in room #28 extends into room #39
+  - mesh #16 of static #2 in room #28 extends into room #39
+  - mesh #17 of static #2 in room #28 extends into room #39
+  - mesh #28 of static #9 in room #42 extends into room #5
+  - mesh #32 of static #2 in room #44 extends into room #43
+  - mesh #34 of static #9 in room #48 extends into rooms #54, #57
+  - mesh #35 of static #8 in room #48 extends into room #57
+  - mesh #36 of static #9 in room #48 extends into room #57
+  - mesh #37 of static #2 in room #50 extends into room #99
+  - mesh #42 of static #1 in room #57 extends into room #48
+  - mesh #43 of static #6 in room #57 extends into room #48
+  - mesh #44 of static #6 in room #57 extends into room #48
+  - mesh #56 of static #8 in room #66 extends into room #58
+  - mesh #57 of static #8 in room #66 extends into room #58
+  - mesh #60 of static #1 in room #72 extends into room #76
+  - mesh #62 of static #9 in room #75 extends into room #14
+  - mesh #63 of static #0 in room #76 extends into room #72
+  - mesh #73 of static #30 in room #83 extends into room #85
+  - mesh #74 of static #30 in room #83 extends into room #85
+  - mesh #75 of static #30 in room #83 extends into room #85
+  - mesh #80 of static #3 in room #84 extends into room #86
+  - mesh #81 of static #10 in room #93 extends into rooms #94, #133
+  - mesh #90 of static #10 in room #121 extends into rooms #108, #122, #125
+  - mesh #88 of static #10 in room #121 extends into rooms #122, #125, #132
+  - mesh #89 of static #10 in room #121 extends into rooms #122, #125, #132
+  - mesh #91 of static #13 in room #121 extends into rooms #122, #125
+  - mesh #94 of static #2 in room #129 extends into room #147
+  - mesh #95 of static #11 in room #130 extends into room #139
+  - mesh #96 of static #11 in room #130 extends into room #139
+  - mesh #97 of static #12 in room #130 extends into room #139
+  - mesh #98 of static #12 in room #130 extends into room #139
+  - mesh #99 of static #11 in room #130 extends into room #139
+  - mesh #100 of static #11 in room #130 extends into room #139
+  - mesh #101 of static #12 in room #130 extends into room #139
+  - mesh #102 of static #11 in room #130 extends into room #139
+  - mesh #104 of static #2 in room #144 extends into room #80
+  - mesh #105 of static #2 in room #144 extends into room #80
+  - mesh #109 of static #30 in room #146 extends into room #30
+  - mesh #114 of static #2 in room #151 extends into room #63
+  - mesh #115 of static #2 in room #151 extends into room #154
+  - mesh #117 of static #30 in room #163 extends into room #85
+DBG | 2027-01-02 10:58:37.229 [game/level/finalize/render_assets.c:231:Level_Finalize_LoadTexturePages] copied texture data: took 13.82 ms
+DBG | 2027-01-02 10:58:37.230 [game/level/finalize/render_assets.c:245:Level_Finalize_LoadTexturePages] premultiplied alpha: took 15.42 ms
+DBG | 2027-01-02 10:58:37.233 [game/level/finalize/render_assets.c:249:Level_Finalize_LoadTexturePages] took 18.29 ms
+DBG | 2027-01-02 10:58:37.233 [game/level/pipeline.c:53:M_InitialiseSamplesFromFile] Loading samples from /tmp/trx/games/tr3/main.sfx
+DBG | 2027-01-02 10:58:37.236 [game/level/pipeline.c:99:M_InitialiseSamplesFromFile] took 2.42 ms
+DBG | 2027-01-02 10:58:37.236 [game/level/pipeline.c:183:M_CompleteSetup] took 67.63 ms
+DBG | 2027-01-02 10:58:37.236 [game/inject/common.c:874:Inject_Cleanup] took 0.03 ms
+DBG | 2027-01-02 10:58:37.236 [game/level/pipeline.c:199:Level_Pipeline_Load] took 94.07 ms
+DBG | 2027-01-02 10:58:37.301 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/cfg/base_strings.json5
+DBG | 2027-01-02 10:58:37.302 [game/game_strings/table/common.c:50:M_ApplyLayer] applying layer: /tmp/trx/games/tr3/strings.json5
+DBG | 2027-01-02 10:58:37.302 [game/level/common.c:156:Level_Initialise] took 167.50 ms
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=play_fmv(3) data=0x1
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:42:M_RunEvent] event type=play_fmv(3) data=0x1 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=loading_screen(10) data=0x154ce3cba4b0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:42:M_RunEvent] event type=loading_screen(10) data=0x154ce3cba4b0 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=give_item(12) data=0x154ce3cba4f0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:42:M_RunEvent] event type=give_item(12) data=0x154ce3cba4f0 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=give_item(12) data=0x154ce3cba500
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:42:M_RunEvent] event type=give_item(12) data=0x154ce3cba500 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=give_item(12) data=0x154ce3cba510
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:42:M_RunEvent] event type=give_item(12) data=0x154ce3cba510 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=give_item(12) data=0x154ce3cba520
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:42:M_RunEvent] event type=give_item(12) data=0x154ce3cba520 finished, result: action=(null), param=0
+DBG | 2027-01-02 10:58:37.302 [game/game_flow/sequencer.c:26:M_RunEvent] event type=loop_game(1) data=0x1
+DBG | 2027-01-02 10:58:37.307 [game/random.c:22:Random_SeedControl] 126280190
+DBG | 2027-01-02 10:58:37.307 [game/random.c:34:Random_SeedDraw] 233881686
+WRN | 2027-01-02 10:58:37.310 [game/music/common.c:483:M_Play] Not playing track 34 because no backend is available
+DBG | 2027-01-02 10:59:06.121 [game/game_flow/sequencer.c:42:M_RunEvent] event type=loop_game(1) data=0x1 finished, result: action=(null), param=0
+INF | 2027-01-02 10:59:06.121 [game/game_flow/sequencer_misc.c:361:GF_RunUntilExit] action=(null) param=0
+INF | 2027-01-02 10:59:06.187 [gl/renderer.c:397:M_Shutdown] 
